@@ -22,5 +22,12 @@ URL: https://raw.githubusercontent.com/yumewelder/videos-reels/main/sfx/<nombre>
 | clic_contador | 0,12 s | contador, interfaz (Teloexplicoen30) |
 | ding_acierto | 1,2 s | acierto, recompensa |
 | impacto_grave | 1,6 s | impacto grave, revelación |
+| arco_mig_fritura | 4,75 s (bucle) | MIG bien ajustado: chisporroteo de fritura constante |
+| arco_mig_palomitas | 4,75 s (bucle) | MIG con sobra de hilo: chasquidos irregulares tipo palomitas |
+| arco_mig_siseo | 4,75 s (bucle) | MIG con falta de hilo / arco largo: siseo continuo con gotas |
+| arco_mig_irregular | 4,75 s (bucle) | MIG con mucho hilo fuera: cambia de densidad y tono a ratos |
+| escaner_rayos | 2,2 s | barrido de escáner / rayos X (interfaz) |
+
+Los cinco últimos se generan con `generar_sfx_mig.py` (semilla propia, no altera los anteriores).
 
 Los bucles (`_loop`) empalman sin salto: repetir con `-stream_loop` o ffmpeg `aloop`.
