@@ -20,3 +20,6 @@ Requisitos: hyperframes (npm), kokoro-onnx + voces en /home/claude/voces, faster
 - Ejemplos: fruta.py (2D), surtidor.py (2D), boli.py (híbrido 2D + 3D Three.js).
 - Crono: estados wow/point/think/nope/happy en MOODS(T) -> [[inicio, fin, estado], ...].
 - GSAP+SVG: fromTo con immediateRender:false; evita rotation+svgOrigin en el mismo tween.
+
+## Instalación (rutas fijas)
+Copiar esta carpeta a /home/claude/noche (cp -r plantilla_telo_v7/. /home/claude/noche/) y hf_test/ a /home/claude/hf_test. Voces Kokoro en /home/claude/voces (kokoro-v1.0.onnx y voices-v1.0.bin, ver skill). Escena nueva: añadir el guion a guiones.json, `TARGET=22.5 python3 voz6.py <id>`, escribir escenas/<id>.py, `python3 mezcla7.py <id>`, `python3 build7.py <id>`, lint + snapshot, `bash rq.sh <id>` (en segundo plano), loudnorm a -14 LUFS, coverbg.sh + portada.py.
