@@ -1,0 +1,169 @@
+{
+ "airbag": {
+  "intro": "Te explico en treinta segundos por qué un airbag se infla más rápido que un parpadeo.",
+  "body": [
+   "Cualquier choque dura unas dos décimas de segundo.",
+   "En ese tiempo, un sensor, un acelerómetro, decide en unos veinte milisegundos si el golpe es de verdad.",
+   "Si lo es, manda una chispa al generador de gas.",
+   "Dentro, unas pastillas arden de golpe y se convierten en nitrógeno.",
+   "Y ese gas infla la bolsa de nailon en unos treinta milisegundos, a más de trescientos kilómetros por hora.",
+   "Pero no es un globo duro: tiene agujeros, y se va desinflando al chocar para frenarte poco a poco.",
+   "Por eso el cinturón es clave: sin él, el airbag te golpea en vez de frenarte."
+  ],
+  "outro": "¿Lo sabías? Comenta sí o no, y mándaselo a quien conduce sin cinturón."
+ },
+ "nudillos": {
+  "intro": "Te explico en treinta segundos qué pasa dentro de tu dedo cuando te crujes los nudillos.",
+  "body": [
+   "Entre hueso y hueso hay una cápsula llena de líquido que lubrica la articulación.",
+   "Cuando estiras el dedo, separas los huesos y la presión dentro de la cápsula cae de golpe.",
+   "El gas del líquido forma una burbuja de golpe: el crac es la burbuja apareciendo, no explotando.",
+   "Lo grabaron en dos mil quince, con una resonancia en directo.",
+   "Por eso no puedes crujirte el mismo dedo seguido: el gas tarda unos veinte minutos en disolverse otra vez.",
+   "¿Y la artrosis? Un médico se crujió solo una mano durante sesenta años, y acabó con las dos igual.",
+   "Y los estudios grandes tampoco ven relación."
+  ],
+  "outro": "¿Tú te los crujes? Comenta sí o no, y mándaselo a quien te dice que te va a salir artrosis."
+ },
+ "tunel": {
+  "intro": "Te explico en treinta segundos qué pasaría si saltaras a un agujero que atraviesa la Tierra.",
+  "body": [
+   "Imagina un túnel recto, de un lado del planeta al otro, sin aire y sin el calor del núcleo.",
+   "Saltas, y caes cada vez más rápido.",
+   "Al pasar por el centro vas a casi veintiocho mil kilómetros por hora.",
+   "Y justo ahí la gravedad es cero: tienes el planeta entero a tu alrededor, tirando de ti por igual.",
+   "Después empiezas a frenar, y llegas justo al borde del otro lado en unos treinta y ocho minutos.",
+   "Pero si nadie te agarra, vuelves a caer… y así para siempre, como un péndulo."
+  ],
+  "outro": "¿Saltarías? Comenta sí o no, y mándaselo a quien siempre dice que va a cavar hasta China."
+ },
+ "estornudo": {
+  "intro": "Te explico en treinta segundos qué pasa dentro de tu cuerpo cuando estornudas.",
+  "body": [
+   "Todo empieza con una molestia en la nariz: polvo, polen o pimienta.",
+   "Un nervio avisa al tronco del encéfalo, y este lanza una orden automática que ya no puedes parar.",
+   "Primero coges aire de golpe. Luego el pecho y el diafragma aprietan, con la garganta cerrada.",
+   "Y de repente se abre: el aire sale por la nariz y la boca, y los ojos se te cierran solos.",
+   "¿Los famosos ciento sesenta kilómetros por hora? Las cámaras rápidas miden bastante menos.",
+   "Lo que sorprende es la distancia: la nube de gotitas puede llegar a siete u ocho metros."
+  ],
+  "outro": "¿Te tapas con el codo? Comenta sí o no, y mándaselo a quien estornuda sin taparse."
+ },
+ "cerradura": {
+  "intro": "Te explico en treinta segundos cómo tu llave abre una cerradura.",
+  "body": [
+   "Dentro del bombín hay un cilindro que gira, y encima, columnas de pernos con muelles.",
+   "Cada columna tiene dos piezas: un perno de abajo, de largo distinto, y uno de arriba que bloquea el giro.",
+   "Sin llave, los muelles empujan los pernos de arriba hasta dentro del cilindro, y no gira.",
+   "Los dientes de tu llave suben cada columna a la altura exacta.",
+   "Así, el corte entre los dos pernos queda justo en la línea donde gira el cilindro.",
+   "Con una llave equivocada, basta un solo perno mal colocado para que no abra."
+  ],
+  "outro": "¿Lo sabías? Comenta sí o no, y mándaselo a quien siempre pierde las llaves."
+ },
+ "hielo": {
+  "intro": "Te explico en treinta segundos por qué el hielo flota, cuando casi todo lo sólido se hunde.",
+  "body": [
+   "Casi todo, al congelarse, se aprieta y se hunde. El agua hace lo contrario.",
+   "Cada molécula de agua se engancha a sus vecinas con puentes de hidrógeno.",
+   "En el agua líquida esos puentes se rompen sin parar, y las moléculas van apretadas.",
+   "Al congelarse, se fijan en una red de hexágonos con huecos en medio.",
+   "Por eso el hielo ocupa un nueve por ciento más, y flota: de un iceberg solo asoma una décima parte.",
+   "Y por eso los lagos se congelan por arriba, y abajo el agua sigue a unos cuatro grados, con vida."
+  ],
+  "outro": "¿Lo sabías? Comenta sí o no, y mándaselo a quien cree que el hielo pesa más."
+ },
+ "agujero": {
+  "intro": "Te explico en treinta segundos qué pasaría si cayeras a un agujero negro.",
+  "body": [
+   "Depende de su tamaño, y lo raro es que los pequeños son los más peligrosos.",
+   "Cerca de uno como el Sol, la gravedad tira mucho más de tus pies que de tu cabeza.",
+   "Te estira como un espagueti, y los científicos lo llaman así: espaguetización.",
+   "En uno gigante, como el del centro de nuestra galaxia, ese tirón es suave: cruzarías el borde sin notar nada.",
+   "Pero quien te mire desde fuera te verá ir cada vez más lento, más rojo, y apagarte sin llegar a entrar.",
+   "Y una vez dentro, no hay vuelta atrás: ni la luz puede salir."
+  ],
+  "outro": "¿Entrarías? Comenta sí o no, y mándaselo a quien quiere ser astronauta."
+ },
+ "sol": {
+  "intro": "Te explico en treinta segundos qué pasaría si el Sol desapareciera ahora mismo.",
+  "body": [
+   "Durante ocho minutos y veinte segundos no notarías nada: es lo que tarda su luz en llegar.",
+   "Y la Tierra seguiría girando ese mismo tiempo, porque la gravedad también viaja a la velocidad de la luz.",
+   "Después, oscuridad total, y la Tierra saldría disparada en línea recta, como una piedra al soltar la honda.",
+   "Las plantas dejarían de hacer la fotosíntesis.",
+   "En una semana, la media del planeta bajaría a unos dieciocho grados bajo cero. En un año, a setenta y tres.",
+   "Los océanos se helarían por arriba, pero el calor del interior de la Tierra mantendría líquido el fondo."
+  ],
+  "outro": "¿Sobrevivirías? Comenta sí o no, y mándaselo a quien siempre tiene frío."
+ },
+ "nevera": {
+  "intro": "Te explico en treinta segundos por qué tu nevera no fabrica frío: saca el calor.",
+  "body": [
+   "Por unos tubos de la nevera corre un líquido especial: el refrigerante.",
+   "Al entrar en los tubos de dentro, baja la presión, se evapora y se queda muy frío.",
+   "Así absorbe el calor de la comida, igual que el alcohol te enfría la piel al evaporarse.",
+   "Luego el compresor, el motor que suena, lo aprieta, y el gas se calienta más que tu cocina.",
+   "En la rejilla de atrás suelta ese calor al aire y vuelve a ser líquido.",
+   "Por eso detrás de la nevera está caliente: es el calor que le ha quitado a tu comida."
+  ],
+  "outro": "¿Lo sabías? Comenta sí o no, y mándaselo a quien abre la nevera para refrescar la cocina."
+ },
+ "barco": {
+  "intro": "Te explico en treinta segundos por qué un barco de acero flota, si el acero se hunde.",
+  "body": [
+   "El acero pesa unas ocho veces más que el agua. Un bloque macizo se va al fondo.",
+   "Pero al entrar en el agua, cualquier cosa aparta agua para hacerse sitio.",
+   "Y el agua empuja hacia arriba con una fuerza igual al peso del agua apartada: es el principio de Arquímedes.",
+   "Un barco es casi todo aire: su casco hueco aparta muchísima agua.",
+   "Se hunde justo hasta que el agua apartada pesa lo mismo que el barco entero, con carga incluida.",
+   "Y si le entra agua y pierde el aire de dentro, ya no puede apartar suficiente, y se hunde."
+  ],
+  "outro": "¿Lo sabías? Comenta sí o no, y mándaselo a quien tiene miedo a los barcos."
+ },
+ "estela": {
+  "intro": "Te explico en treinta segundos qué son las rayas blancas que dejan los aviones.",
+  "body": [
+   "No son humo: son nubes de hielo. Se llaman estelas de condensación.",
+   "Al quemar combustible, el motor suelta gases calientes con mucho vapor de agua y partículas diminutas.",
+   "A la altura de crucero, a unos diez kilómetros, el aire suele estar a cuarenta grados bajo cero o menos.",
+   "El vapor se condensa sobre esas partículas y se congela casi al instante en cristales de hielo.",
+   "Si el aire de arriba está seco, el hielo desaparece en segundos y la raya es corta.",
+   "Si está húmedo, la estela dura horas y se extiende, como una nube más."
+  ],
+  "outro": "¿Lo sabías? Comenta sí o no, y mándaselo a quien cree que es humo."
+ },
+ "fruta": {
+  "intro": "La pegatina de tu fruta no dice si lleva químicos. Te lo explico en treinta segundos.",
+  "body": [
+   "Esa pegatina lleva un código P L U de cuatro o cinco cifras.",
+   "Solo sirve para que la caja reconozca la fruta y su variedad.",
+   "Esas cuatro cifras se reparten al azar: ninguna avisa de pesticidas ni de cera.",
+   "La única pista real: cinco cifras empezando por nueve significa ecológica.",
+   "Pero el código es voluntario. Para fiarte, busca la hoja verde del sello europeo."
+  ],
+  "outro": "Mándaselo a quien compra fruta sin mirar la pegatina. Una cosa de tu día a día, cada día. Sígueme."
+ },
+ "surtidor": {
+  "intro": "Tu salpicadero te dice de qué lado está la tapa de la gasolina. Te lo explico en treinta segundos.",
+  "body": [
+   "Mira el cuadro de instrumentos: el icono del surtidor lleva un triangulito al lado.",
+   "Ese triángulo es una flecha, y apunta hacia el lado donde está la tapa del depósito.",
+   "Si apunta a la izquierda, la tapa está a la izquierda. Si apunta a la derecha, a la derecha.",
+   "Así, antes de entrar en la gasolinera, ya sabes de qué lado poner el coche.",
+   "Ojo, la manguera del dibujo no cuenta: solo importa el triángulo."
+  ],
+  "outro": "Mándaselo a quien siempre se equivoca de lado. Una cosa de tu día a día, cada día. Sígueme."
+ },
+ "boli": {
+  "intro": "Tu boli tiene un agujerito en la tapa que puede salvarte la vida. Te lo explico en treinta segundos.",
+  "body": [
+   "Mira la tapa de cualquier bolígrafo: tiene un agujerito en la punta.",
+   "No es un fallo de fábrica: es un conducto de aire hecho a propósito.",
+   "Los niños se llevan los bolis a la boca, y a veces se tragan la tapa.",
+   "Si se atasca en la garganta, una tapa sin agujero cortaría del todo el aire.",
+   "Con el agujero pasa algo de aire y se gana tiempo. Por eso la norma ISO once mil quinientos cuarenta lo exige."
+  ],
+  "outro": "Mándaselo a quien muerde el boli. Una cosa de tu día a día, cada día. Sígueme."
+ }
+}
