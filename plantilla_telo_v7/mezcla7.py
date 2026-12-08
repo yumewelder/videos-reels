@@ -134,6 +134,28 @@ if hasattr(_E, 'CUTS'):
         for tt_ in (CU[2] + .2,): put(fx, pop(900), tt_)
         x = tt(1.4); put(fx, np.sin(2 * np.pi * np.cumsum(90 + 60 * np.minimum(1, x)) / SR) * np.minimum(1, x / .3) * .12, CU[6] + .1)
         put(fx, ding(), CU[6] + 2.2, .9); put(fx, impact(), CU[7] + .7, .7); put(fx, ding(), CU[8] + .5, .9)
+    if vid == 'saltar':
+        W_ = T['words']
+        def wtm(pat, after):
+            for w_ in W_:
+                if w_[1] >= after - .05 and w_[0].lower().strip('.,¿?¡!') in pat: return w_[1]
+            return None
+        Jt = wtm(('saltan',), CU[2]) or CU[2] + 2.0
+        for n_, pat in enumerate((('tres', '3'), ('dos', '2'), ('uno', '1'))):
+            tc_ = wtm(pat, CU[2]) or Jt - 1.2 + n_ * .4
+            put(fx, pop(500 + 120 * n_), tc_, 1.0)
+        for i_ in range(16): put(fx, tick(), CU[1] + .5 + i_ * ((CU[2] - CU[1] - 1.2) / 16), .9)          # contador de personas
+        x = tt(.6); put(fx, bp(rng.standard_normal(len(x)), 200, 2500) * np.minimum(1, x / .3) * .35, Jt - .3)   # impulso
+        put(fx, whoosh(.7, .5), Jt)
+        put(fx, impact(), Jt + .75, 1.3)                                                                        # aterrizaje
+        x = tt(CU[4] - CU[3]); put(fx, lp(rng.standard_normal(len(x)), 140) * 2.0 * np.minimum(1, x / .6) * np.minimum(1, (len(x) / SR - x) / .1), CU[3])  # retumbar
+        x = tt(CU[4] - CU[3] - .3); put(fx, np.sin(2 * np.pi * np.cumsum(120 + 700 * (x / x[-1]) ** 2) / SR) * .08 * np.minimum(1, x / .5), CU[3] + .2)    # alejarse
+        put(fx, impact(), CU[3] + .9, .7)
+        put(fx, ding(), CU[4] + .3, .6)                                                                         # calma
+        x = tt(1.2); put(fx, np.sin(2 * np.pi * np.cumsum(180 * np.exp(x * 2.6)) / SR) * np.minimum(1, x / .2) * .09, CU[6] + .0)   # zoom al átomo
+        put(fx, whoosh(.8, .6), CU[6] + .1); put(fx, pop(1100), CU[6] + 1.1, 1.2)
+        for a_ in (CU[6] + 2.0, CU[6] + 2.5): put(fx, pop(500), a_, .7)
+        put(fx, ding(), CU[7] + .5, 1.0)
 mix = voz * 1.0 + mus * 0.9 + fx * 0.8
 mix = np.tanh(mix * 1.2) / np.tanh(1.2)
 sf.write(f'{D}/assets/audio_pre.wav', (mix / np.abs(mix).max() * .9).astype(np.float32), SR)

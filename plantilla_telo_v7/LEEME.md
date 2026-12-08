@@ -23,3 +23,10 @@ Requisitos: hyperframes (npm), kokoro-onnx + voces en /home/claude/voces, faster
 
 ## Instalación (rutas fijas)
 Copiar esta carpeta a /home/claude/noche (cp -r plantilla_telo_v7/. /home/claude/noche/) y hf_test/ a /home/claude/hf_test. Voces Kokoro en /home/claude/voces (kokoro-v1.0.onnx y voices-v1.0.bin, ver skill). Escena nueva: añadir el guion a guiones.json, `TARGET=22.5 python3 voz6.py <id>`, escribir escenas/<id>.py, `python3 mezcla7.py <id>`, `python3 build7.py <id>`, lint + snapshot, `bash rq.sh <id>` (en segundo plano), loudnorm a -14 LUFS, coverbg.sh + portada.py.
+
+## v8 (08/12/2026): formato «qué pasaría si» con personajes (escenas/saltar.py)
+- Escena 2D en un solo canvas (`#cj`, 1080x1920) dibujado por `host.update(t)`; sin Three.js. Se construye igual que las demás (voz6, mezcla7, build7, rq.sh).
+- Kit de personajes de palitos: `fig(x,y,s,crouch,up,tuck,col,skin,mouth,ph)` y `pstate(i,t)` (agacharse, saltar, caer) con multitud en filas con perspectiva (`crowd`). Pueblo/plaza (`town`, `house`), cielo con sol y nubes (`sky`).
+- Cámara continua: `world(t)` mueve cámara y planeta (R de 6000 a 380); al alejarse la gente y el pueblo se funden y el cielo pasa a espacio con estrellas.
+- Ondas de choque (anillos) desde el aterrizaje; tiembla la pantalla con `shakeAmp`. Tiempos de las palabras (cuenta atrás, salto) leídos de `T.words`.
+- Estructura de «qué pasaría si»: gancho + situación espectacular («cómo lo imaginas») + corte seco a «la realidad» con el dato comprobado (zoom hasta lo pequeño o grande) + vuelta a la calma. Rotula siempre la exageración.
