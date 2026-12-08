@@ -156,6 +156,46 @@ if hasattr(_E, 'CUTS'):
         put(fx, whoosh(.8, .6), CU[6] + .1); put(fx, pop(1100), CU[6] + 1.1, 1.2)
         for a_ in (CU[6] + 2.0, CU[6] + 2.5): put(fx, pop(500), a_, .7)
         put(fx, ding(), CU[7] + .5, 1.0)
+    if vid == 'luna':
+        x = tt(CU[3] - CU[2] - 0.4); put(fx, np.sin(2 * np.pi * np.cumsum(110 + 520 * (x / x[-1]) ** 2) / SR) * .08 * np.minimum(1, x / .4), CU[2] + .4)   # la Luna se acerca
+        put(fx, pop(1000), CU[2] + 1.7, .8)
+        x = tt(CU[4] - CU[3]); put(fx, lp(rng.standard_normal(len(x)), 170) * 2.2 * np.minimum(1, x / 1.0) * np.minimum(1, (len(x) / SR - x) / .12), CU[3])   # retumbar de la ola
+        put(fx, whoosh(1.2, .6), CU[3] + .6); put(fx, impact(), CU[3] + 2.0, 1.1)
+        x = tt(CU[6] - CU[4]); put(fx, lp(rng.standard_normal(len(x)), 900) * (0.12 + 0.1 * np.sin(2 * np.pi * x / 3.2)) * np.minimum(1, x / .6), CU[4])   # mar en calma
+        put(fx, ding(), CU[4] + .25, .7); put(fx, pop(1200), CU[4] + 2.4, .8)
+        for d_ in range(27): put(fx, tick(), CU[6] + .2 + d_ * ((CU[7] - CU[6] - .6) / 27), .8)                   # días del mes
+        put(fx, pop(900), CU[6] + .4, .8); put(fx, ding(), CU[7] + .4, .8)
+    if vid == 'tierra':
+        x = tt(CU[2] - CU[1]); put(fx, np.sin(2 * np.pi * np.cumsum(90 + 60 * x / x[-1]) / SR) * .06 * np.minimum(1, x / .5), CU[1])      # giro
+        Jt = None
+        for w_ in T['words']:
+            if w_[1] >= CU[2] - .05 and w_[0].lower().strip('.,¿?¡!') == 'frena': Jt = w_[1]; break
+        Jt = Jt or CU[2] + 1.0
+        put(fx, impact(), Jt, 1.5); put(fx, whoosh(.5, .5), Jt - .1)
+        x = tt(CU[5] - CU[3]); put(fx, bp(rng.standard_normal(len(x)), 300, 3500) * (0.1 + 0.28 * np.minimum(1, x / 5.0)) * np.minimum(1, (len(x) / SR - x) / .2), CU[3] - .1)    # viento
+        x = tt(CU[6] - CU[5]); put(fx, lp(rng.standard_normal(len(x)), 180) * 2.4 * np.minimum(1, x / 1.2) * np.minimum(1, (len(x) / SR - x) / .15), CU[5]); put(fx, whoosh(1.4, .7), CU[5] + .4)
+        put(fx, impact(), CU[5] + 1.6, 1.0)
+        put(fx, ding(), CU[6] + .3, .8)
+        for m_ in range(12): put(fx, tick(), CU[6] + .2 + m_ * ((CU[7] - CU[6] - .6) / 12), .9)
+        put(fx, pop(900), CU[6] + .5, .8); put(fx, ding(), CU[7] + .4, .8)
+    if vid == 'hormiga':
+        x = tt(1.8); put(fx, np.sin(2 * np.pi * np.cumsum(200 + 900 * (x / x[-1]) ** 2) / SR) * .09 * np.minimum(1, x / .2), 2.0 + 0.0); put(fx, whoosh(.9, .6), 2.0); put(fx, pop(1300), 2.0, 1.0)
+        x = tt(CU[3] - CU[2]); put(fx, bp(rng.standard_normal(len(x)), 3000, 9000) * .06 * np.minimum(1, x / 1.5), CU[2])    # lluvia
+        Ht = None
+        for w_ in T['words']:
+            if w_[1] >= CU[2] - .05 and w_[0].lower().strip('.,¿?¡!') == 'bomba': Ht = w_[1] + .35; break
+        Ht = Ht or CU[2] + 2.8
+        x = tt(1.2); put(fx, np.sin(2 * np.pi * np.cumsum(900 - 600 * x / x[-1]) / SR) * .06, Ht - 1.3); put(fx, impact(), Ht, 1.3); put(fx, bp(rng.standard_normal(int(.6 * SR)), 500, 5000) * np.linspace(1, 0, int(.6 * SR)) * .3, Ht)
+        Jm = CU[3] + .9
+        x = tt(1.5); put(fx, np.sin(2 * np.pi * np.cumsum(700 - 350 * x / x[-1]) / SR) * .05, Jm); put(fx, whoosh(1.4, .35), Jm)
+        put(fx, impact(), Jm + 1.5, .6); put(fx, ding(), Jm + 1.7, .7)
+        put(fx, pop(500), CU[4] + .1, 1.0); put(fx, ding(), CU[4] + .35, .8)
+        x = tt(CU[5] - CU[4]); put(fx, np.sin(2 * np.pi * np.cumsum(180 + 120 * np.minimum(1, x / 1.0)) / SR) * .07 * np.minimum(1, x / .4), CU[4])
+        put(fx, ding(), CU[5] + .25, .6)
+        for j_ in range(7): put(fx, pop(300 + 80 * (j_ % 3)), CU[5] + .6 + j_ * .4, .9)
+        x = tt(CU[7] - CU[6]); put(fx, bp(rng.standard_normal(len(x)), 250, 2500) * .13 * np.minimum(1, x / .6), CU[6])
+        for j_ in range(36): put(fx, tick(), CU[6] + .2 + j_ * ((CU[7] - CU[6] - .5) / 36), 1.1)
+        put(fx, pop(900), CU[6] + .4, .8); put(fx, ding(), CU[7] + .4, .8)
 mix = voz * 1.0 + mus * 0.9 + fx * 0.8
 mix = np.tanh(mix * 1.2) / np.tanh(1.2)
 sf.write(f'{D}/assets/audio_pre.wav', (mix / np.abs(mix).max() * .9).astype(np.float32), SR)

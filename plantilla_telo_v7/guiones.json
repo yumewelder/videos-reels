@@ -178,5 +178,41 @@
    "Y cuando caemos, vuelve a su sitio, como si nada."
   ],
   "outro": "¿Qué habrías dicho? Mándaselo a quien cree que la Tierra temblaría. Una cosa que no sabías, cada día. Sígueme."
+ },
+ "luna": {
+  "intro": "¿Qué pasaría si la Luna estuviera a la mitad de distancia? Te lo explico en treinta segundos.",
+  "body": [
+   "Ahora mismo está a casi cuatrocientos mil kilómetros.",
+   "Ponla a la mitad y se verá el doble de ancha.",
+   "Tú te imaginas un mar enorme que se traga las ciudades.",
+   "Pero la realidad es otra: las mareas serían unas ocho veces más fuertes.",
+   "El mar subiría mucho más cada día, pero el mundo seguiría en pie.",
+   "Y lo más raro: el mes pasaría de veintisiete días a unos diez."
+  ],
+  "outro": "¿Más cerca o donde está? Mándaselo a quien cree que la Luna es solo un adorno. Una cosa que no sabías, cada día. Sígueme."
+ },
+ "tierra": {
+  "intro": "¿Qué pasaría si la Tierra dejara de girar de golpe? Te lo explico en treinta segundos.",
+  "body": [
+   "En el ecuador giras a mil seiscientos setenta kilómetros por hora.",
+   "Imagina que el suelo frena en seco.",
+   "El aire y el mar no frenan: siguen a esa velocidad.",
+   "Un viento más rápido que cualquier huracán arrasa con todo.",
+   "Y el océano cruza los continentes como un muro.",
+   "Cuando todo se calma, un día dura un año: seis meses de sol y seis de noche."
+  ],
+  "outro": "¿Dónde te meterías? Mándaselo a quien cree que la Tierra gira despacio. Una cosa que no sabías, cada día. Sígueme."
+ },
+ "hormiga": {
+  "intro": "¿Qué pasaría si te encogieras al tamaño de una hormiga? Te lo explico en treinta segundos.",
+  "body": [
+   "Imagina que mides solo cinco milímetros.",
+   "El césped es un bosque y una gota de lluvia, una bomba de agua.",
+   "Caes desde un tejado y no te pasa nada.",
+   "Tú te imaginas que serías un superhéroe diminuto.",
+   "Pero la realidad es otra: el agua te atrapa.",
+   "Y con tan poco cuerpo, te enfriarías rapidísimo."
+  ],
+  "outro": "¿Te encogerías? Mándaselo a quien se encogería sin pensarlo. Una cosa que no sabías, cada día. Sígueme."
  }
 }
