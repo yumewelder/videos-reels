@@ -214,5 +214,38 @@
    "Y con tan poco cuerpo, te enfriarías rapidísimo."
   ],
   "outro": "¿Te encogerías? Mándaselo a quien se encogería sin pensarlo. Una cosa que no sabías, cada día. Sígueme."
+ },
+ "mar": {
+  "intro": "¿Qué pasaría si todos los humanos nos metiéramos en el mar? Te lo explico en treinta segundos.",
+  "body": [
+   "Imagina a los ocho mil millones de personas saltando al agua a la vez.",
+   "Tú te imaginas una inundación que se traga las costas.",
+   "Pero la realidad es otra: toda la humanidad cabe en un cubo de unos setecientos setenta metros.",
+   "Un cubo así, en un océano gigantesco, casi no se nota.",
+   "El mar subiría menos que el grosor de un pelo."
+  ],
+  "outro": "¿Te meterías? Mándaselo a quien cree que el mar se desbordaría. Una cosa que no sabías, cada día. Sígueme."
+ },
+ "coches": {
+  "intro": "¿Qué pasaría si pusiéramos todos los coches del mundo en fila? Te lo explico en treinta segundos.",
+  "body": [
+   "Hay unos mil quinientos millones de coches en el mundo.",
+   "Ponlos parachoques con parachoques, en una sola fila.",
+   "Darían unas ciento setenta vueltas a la Tierra.",
+   "Llegarían a la Luna, y seguirían.",
+   "Harían unos diecisiete viajes hasta ella."
+  ],
+  "outro": "¿Cuántas vueltas dirías? Mándaselo a quien cree que hay pocos coches. Una cosa que no sabías, cada día. Sígueme."
+ },
+ "oro": {
+  "intro": "¿Qué pasaría si fundiéramos todo el oro del mundo en un solo bloque? Te lo explico en treinta segundos.",
+  "body": [
+   "Hablo de todo el oro minado en la historia: anillos, monedas, lingotes y reservas.",
+   "Tú te imaginas una montaña de oro enorme.",
+   "Pero la realidad es otra: cabría en un cubo de unos veintitrés metros.",
+   "Es la altura de un edificio de siete pisos.",
+   "Y casi todo sigue existiendo, porque el oro no se oxida ni se gasta."
+  ],
+  "outro": "¿Más grande o más pequeño de lo que pensabas? Mándaselo a quien sueña con una montaña de oro. Una cosa que no sabías, cada día. Sígueme."
  }
 }

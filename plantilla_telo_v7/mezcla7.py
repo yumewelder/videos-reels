@@ -196,6 +196,42 @@ if hasattr(_E, 'CUTS'):
         x = tt(CU[7] - CU[6]); put(fx, bp(rng.standard_normal(len(x)), 250, 2500) * .13 * np.minimum(1, x / .6), CU[6])
         for j_ in range(36): put(fx, tick(), CU[6] + .2 + j_ * ((CU[7] - CU[6] - .5) / 36), 1.1)
         put(fx, pop(900), CU[6] + .4, .8); put(fx, ding(), CU[7] + .4, .8)
+    if vid == 'mar':
+        for i_ in range(14): put(fx, bp(rng.standard_normal(int(.22 * SR)), 400, 5000) * env(int(.22 * SR), .004, .07) * .5, CU[1] + .3 + i_ * .12 + .03 * (i_ % 3), .8)   # chapuzones
+        put(fx, whoosh(.8, .5), CU[1] + .2)
+        x = tt(CU[3] - CU[2]); put(fx, lp(rng.standard_normal(len(x)), 170) * 2.2 * np.minimum(1, x / 1.0) * np.minimum(1, (len(x) / SR - x) / .12), CU[2])   # ola imaginada
+        put(fx, whoosh(1.2, .6), CU[2] + .6); put(fx, impact(), CU[2] + 2.0, 1.1)
+        put(fx, ding(), CU[3] + .3, .8); put(fx, pop(1100), CU[3] + 1.9, .9); put(fx, impact(), CU[3] + .0, .7)
+        x = tt(2.6); put(fx, np.sin(2 * np.pi * np.cumsum(180 * np.exp(x * 1.8)) / SR) * np.minimum(1, x / .2) * .08, CU[4])    # zoom out
+        put(fx, whoosh(1.0, .5), CU[4] + .1); put(fx, pop(1300), CU[4] + 2.7, 1.0)
+        put(fx, whoosh(.6, .4), CU[5] + .1); put(fx, pop(800), CU[5] + .3, .8); put(fx, ding(), CU[5] + 1.7, .9)
+        put(fx, ding(), CU[6] + .4, .8)
+    if vid == 'coches':
+        for i_ in range(30): put(fx, tick(), CU[1] + .3 + i_ * (2.3 / 30), .8)
+        x = tt(CU[3] - CU[2]); put(fx, bp(rng.standard_normal(len(x)), 120, 900) * .12 * np.minimum(1, x / .8), CU[2])      # motores
+        put(fx, whoosh(.9, .5), CU[2] + .2); put(fx, ding(), CU[2] + 1.8, .6)
+        put(fx, whoosh(.8, .5), CU[3] + .0)
+        for i_ in range(34): put(fx, tick(), CU[3] + .5 + i_ * ((CU[4] - CU[3] - 1.2) / 34), .8)
+        put(fx, impact(), CU[3] + .6, .6); put(fx, ding(), CU[4] - .4, .7)
+        put(fx, whoosh(1.2, .6), CU[4] + .0)
+        x = tt(2.4); put(fx, np.sin(2 * np.pi * np.cumsum(140 + 500 * (x / x[-1]) ** 2) / SR) * .07 * np.minimum(1, x / .4), CU[4] + .2)
+        put(fx, pop(1000), CU[4] + 2.7, .9)
+        put(fx, whoosh(.6, .4), CU[5] + .0)
+        for j_ in range(17): put(fx, pop(500 + 35 * j_), CU[5] + .3 + j_ * .15, .7)
+        put(fx, ding(), CU[5] + 2.9, .9); put(fx, ding(), CU[6] + .4, .8)
+    if vid == 'oro':
+        for j_ in range(5): put(fx, ding(), CU[0] + .5 + j_ * .5, .35)
+        for k_, off_ in enumerate((.9, 1.8, 2.7, 3.6)): put(fx, pop(700 + 150 * k_), CU[1] + off_, .9)
+        put(fx, whoosh(.7, .5), CU[2] - .7); put(fx, ding(), CU[2] - .1, .8)
+        x = tt(1.4); put(fx, np.sin(2 * np.pi * np.cumsum(90 + 120 * np.minimum(1, x)) / SR) * np.minimum(1, x / .3) * .1, CU[2] + .1)
+        x = tt(CU[3] - CU[2]); put(fx, lp(rng.standard_normal(len(x)), 160) * 1.8 * np.minimum(1, x / 1.0), CU[2])
+        put(fx, impact(), CU[2] + 1.4, .9)
+        put(fx, impact(), CU[3] + .0, .8); put(fx, ding(), CU[3] + .3, .9); put(fx, pop(1100), CU[3] + 1.9, .9)
+        put(fx, whoosh(.6, .4), CU[4] + .0)
+        for j_ in range(7): put(fx, tick(), CU[4] + .3 + j_ * .33, 1.0)
+        put(fx, ding(), CU[4] + 2.7, .8)
+        for j_ in range(8): put(fx, pop(600 + 70 * j_), CU[5] + .2 + j_ * .31, .6)
+        put(fx, ding(), CU[5] + 2.8, .9); put(fx, ding(), CU[6] + .4, .8)
 mix = voz * 1.0 + mus * 0.9 + fx * 0.8
 mix = np.tanh(mix * 1.2) / np.tanh(1.2)
 sf.write(f'{D}/assets/audio_pre.wav', (mix / np.abs(mix).max() * .9).astype(np.float32), SR)
