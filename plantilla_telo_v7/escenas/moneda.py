@@ -1,5 +1,5 @@
 import math
-HOOK_KEYS = ['moneda','empire','state','dejas','caer']
+HOOK_KEYS = ['moneda','rascacielos','dejas','caer']
 ASK = '¿QUÉ HABRÍAS DICHO?'
 BTN = ['MATARÍA','NO']
 NUM = 11
@@ -17,7 +17,7 @@ def MOODS(T):
 def pill(i, txt, bg, fg='#0a0f1f', fs=50):
     return f'<div id="pl{i}" class="lab" style="left:50%;top:600px;background:{bg};color:{fg};font-size:{fs}px">{txt}</div>'
 HTML = '<canvas id="cj" width="1080" height="1920"></canvas>' + ''.join([
-    pill(0, '320 METROS', '#ffd23f', '#0a0f1f', 56),
+    pill(0, '300 METROS', '#ffd23f', '#0a0f1f', 56),
     pill(1, 'COMO LO IMAGINAS', '#ff3b4e', '#fff'),
     pill(2, 'LA REALIDAD', '#3ddc84', '#0a0f1f', 56),
     pill(3, '≈ 40-60 KM/H, NO MÁS', '#4fd8ff', '#0a0f1f', 44),

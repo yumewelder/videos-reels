@@ -249,9 +249,9 @@
   "outro": "¿Más grande o más pequeño de lo que pensabas? Mándaselo a quien sueña con una montaña de oro. Una cosa que no sabías, cada día. Sígueme."
  },
  "moneda": {
-  "intro": "¿Qué pasaría si dejas caer una moneda desde el Empire State? Te lo explico en treinta segundos.",
+  "intro": "¿Qué pasaría si dejas caer una moneda desde un rascacielos? Te lo explico en treinta segundos.",
   "body": [
-   "Estás arriba del Empire State, a trescientos veinte metros, y sueltas una moneda.",
+   "Estás en lo alto de un rascacielos, a trescientos metros, y sueltas una moneda.",
    "Tú te imaginas una bala cada vez más rápida, que atraviesa lo que pille debajo.",
    "Pero la realidad es otra: el aire la frena y la moneda gira, como una hoja.",
    "En pocos metros deja de acelerar, y cae a menos de sesenta kilómetros por hora.",
