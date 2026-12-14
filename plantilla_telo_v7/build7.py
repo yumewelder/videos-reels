@@ -3,7 +3,10 @@ import sys, json, html, re, importlib.util, shutil, os
 vid = sys.argv[1]; D = f'/home/claude/noche/{vid}'
 T = json.load(open(f'{D}/timeline.json'))
 spec = importlib.util.spec_from_file_location('esc', f'/home/claude/noche/escenas/{vid}.py'); E = importlib.util.module_from_spec(spec); spec.loader.exec_module(E)
-W = T['words']
+W0 = T['words']; W = []
+for w in W0:
+    if W and w[0].startswith('.') and W[-1][0].strip(',.').isdigit(): W[-1] = [W[-1][0] + w[0], W[-1][1], w[2]]
+    else: W.append(list(w))
 iend = T['intro'][1] + 0.2
 intro_w = [w for w in W if w[1] < iend]
 rest = [w for w in W if w[1] >= iend]

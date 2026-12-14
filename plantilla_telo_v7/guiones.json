@@ -247,5 +247,29 @@
    "Y casi todo sigue existiendo, porque el oro no se oxida ni se gasta."
   ],
   "outro": "¿Más grande o más pequeño de lo que pensabas? Mándaselo a quien sueña con una montaña de oro. Una cosa que no sabías, cada día. Sígueme."
+ },
+ "moneda": {
+  "intro": "¿Qué pasaría si dejas caer una moneda desde el Empire State? Te lo explico en treinta segundos.",
+  "body": [
+   "Estás arriba del Empire State, a trescientos veinte metros, y sueltas una moneda.",
+   "Tú te imaginas una bala cada vez más rápida, que atraviesa lo que pille debajo.",
+   "Pero la realidad es otra: el aire la frena y la moneda gira, como una hoja.",
+   "En pocos metros deja de acelerar, y cae a menos de sesenta kilómetros por hora.",
+   "Para romper la piel haría falta ir a unos doscientos setenta.",
+   "Resultado: un golpecito que escuece, y poco más."
+  ],
+  "outro": "¿Qué habrías dicho? Mándaselo a quien cree que una moneda podría matar. Una cosa que no sabías, cada día. Sígueme."
+ },
+ "ciudad": {
+  "intro": "¿Qué pasaría si todos los humanos nos juntáramos en una sola ciudad? Te lo explico en treinta segundos.",
+  "body": [
+   "Imagina a más de ocho mil millones de personas, hombro con hombro.",
+   "Tú te imaginas un planeta lleno hasta arriba, con gente hasta el horizonte.",
+   "Pero la realidad es otra: cabríamos en un sitio del tamaño de Los Ángeles.",
+   "Son unos mil quinientos kilómetros cuadrados.",
+   "Y el resto de la Tierra se quedaría casi vacío.",
+   "Ocuparíamos menos de una milésima del uno por ciento de la tierra firme."
+  ],
+  "outro": "¿Qué habrías dicho? Mándaselo a quien cree que no cabemos todos. Una cosa que no sabías, cada día. Sígueme."
  }
 }

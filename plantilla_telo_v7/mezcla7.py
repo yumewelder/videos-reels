@@ -232,6 +232,18 @@ if hasattr(_E, 'CUTS'):
         put(fx, ding(), CU[4] + 2.7, .8)
         for j_ in range(8): put(fx, pop(600 + 70 * j_), CU[5] + .2 + j_ * .31, .6)
         put(fx, ding(), CU[5] + 2.8, .9); put(fx, ding(), CU[6] + .4, .8)
+    if vid == 'moneda':
+        rel = CU[1] + 1.2
+        x = tt(CU[3] - .5 - CU[2]); put(fx, np.sin(2 * np.pi * np.cumsum(200 + 900 * (x / x[-1]) ** 2) / SR) * .08 * np.minimum(1, x / .3), CU[2])
+        put(fx, impact(), CU[3] - .5, 1.3); put(fx, whoosh(.6, .5), CU[3] - .55)
+        x = tt(CU[4] - CU[3]); put(fx, bp(rng.standard_normal(len(x)), 300, 2500) * .07 * np.minimum(1, x / .6), CU[3]); put(fx, ding(), CU[3] + .3, .6)
+        put(fx, pop(900), CU[4] + .4, .8); put(fx, pop(1200), CU[5] + 1.6, .8); put(fx, impact(), CU[6] + 1.2, .5); put(fx, pop(1500), CU[6] + 1.3, 1.0); put(fx, ding(), CU[7] - .2, .8)
+    if vid == 'ciudad':
+        for j_ in range(14): put(fx, tick(), CU[1] + .4 + j_ * ((CU[2] - CU[1] - 1.0) / 14), .9)
+        for j_ in range(10): put(fx, pop(500 + 60 * j_), CU[2] + .3 + j_ * ((CU[3] - CU[2] - .9) / 10), .5)
+        put(fx, impact(), CU[2] + .1, .6); put(fx, ding(), CU[3] + .3, .8)
+        x = tt(CU[4] - CU[3] - 1.2); put(fx, np.sin(2 * np.pi * np.cumsum(140 + 500 * (x / x[-1]) ** 2) / SR) * .07 * np.minimum(1, x / .4), CU[3] + 1.1)
+        put(fx, pop(1000), CU[4] + .4, .9); put(fx, pop(800), CU[5] + .5, .8); put(fx, ding(), CU[5] + 2.0, .8); put(fx, ding(), CU[6] + 1.2, .9)
 mix = voz * 1.0 + mus * 0.9 + fx * 0.8
 mix = np.tanh(mix * 1.2) / np.tanh(1.2)
 sf.write(f'{D}/assets/audio_pre.wav', (mix / np.abs(mix).max() * .9).astype(np.float32), SR)
