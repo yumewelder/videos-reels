@@ -248,57 +248,89 @@ if hasattr(_E, 'CUTS'):
         a_, sr_ = sf.read(f'/home/claude/noche/sfx/{n}.wav')
         return resample_poly(a_, 160, 147)
     if vid == 'pelota':
-        x = tt(C1 := CU[1]); put(fx, lp(rng.standard_normal(len(x)), 160) * 1.6 * np.minimum(1, x / .3) * (1 - x / x[-1]), 0)   # rumor al encogerse
-        put(fx, whoosh(.8, .6), .1); put(fx, lib('impacto_grave'), CU[1] - .1, .35); put(fx, ding(), CU[1] + .9, .5)                  # se convierte en pelota + regla
-        x = tt(.35); put(fx, np.sin(2 * np.pi * np.cumsum(300 + 500 * x / .35) / SR) * env(len(x), .005, .2) * .3, CU[2] + .1)   # boing
-        put(fx, whoosh(.4, .5), CU[3]); put(fx, lib('impacto_grave'), CU[3] + .33, .9); put(fx, impact(), CU[3] + .35, 1.1)        # ¡PUM! en la arena
-        for j_ in range(12): put(fx, lib('clic_contador'), CU[3] + .4 + j_ * .075, .5)                                             # contador de kilos
-        for j_ in range(5): put(fx, pop(500 + 90 * j_), CU[4] + .15 + .22 * j_, .9)                                               # personas que suben
-        put(fx, lib('ding_acierto'), CU[4] + 1.35, .5)
-        x = tt(CU[6] - CU[5]); put(fx, bp(rng.standard_normal(len(x)), 80, 400) * .25 * np.minimum(1, x / .2) * (1 + .5 * np.sin(2 * np.pi * 7 * x)), CU[5])  # esfuerzo
-        put(fx, impact(), CU[5] + .1, .4)
-        put(fx, whoosh(1.0, .5), CU[7] + .1); put(fx, lib('ding_acierto'), CU[7] + 1.1, .6)                                        # zoom a la flecha diminuta
-        for j_ in range(6): put(fx, lib('clic_contador'), CU[8] + .2 + j_ * .33, .5)                                               # cronómetro lento
-        for j_ in range(40): put(fx, lib('clic_contador'), CU[9] + .05 + j_ * (CU[10] - CU[9] - .4) * .85 / 40, .45)                  # cronómetro rápido
-        put(fx, pop(400), CU[9] + (CU[10] - CU[9]) * .86, 1.0)                                                                    # ¡plof!
-        x = tt(1.4); put(fx, bp(rng.standard_normal(len(x)), 500, 3500) * np.minimum(1, x / .15) * np.exp(-x * 1.5) * .45, CU[10] + .15)   # soplido
-        put(fx, whoosh(1.4, .5), CU[11]); x = tt(1.6); put(fx, np.sin(2 * np.pi * np.cumsum(900 - 500 * x / 1.6) / SR) * env(len(x), .05, .7) * .06, CU[11] + .1)
-        put(fx, lib('escaner_rayos'), CU[12] + .2, .35); put(fx, lib('ding_acierto'), CU[12] + 1.2, .6)                           # lupa sobre el Everest
+        Wd = T['words']
+        def wtm(pat, after, fb):
+            import re as _re
+            for w_ in Wd:
+                if w_[1] >= after - .05 and _re.fullmatch(pat, _re.sub(r'[^\wáéíóúñ]', '', w_[0].lower())): return w_[1]
+            return fb
+        x = tt(CU[1]); put(fx, lp(rng.standard_normal(len(x)), 160) * 1.4 * np.minimum(1, x / .3) * (1 - x / x[-1]), 0)            # la Tierra se encoge
+        put(fx, whoosh(.9, .6), .1); put(fx, lib('ding_acierto'), 1.5, .4)                                                          # regla 50 cm
+        for j_ in range(3): put(fx, lp(rng.standard_normal(int(.08 * SR)), 900) * env(int(.08 * SR), .002, .03) * .5, CU[1] + .2 + j_ * .3)   # pasos en la arena
+        k2 = CU[2] + .22; x = tt(.4); put(fx, np.sin(2 * np.pi * np.cumsum(250 + 700 * x / .4) / SR) * env(len(x), .005, .25) * .35, k2)  # ¡boing! (imaginado)
+        put(fx, whoosh(.6, .6), k2 + .05)
+        k3 = CU[3] + .2; put(fx, lib('impacto_grave'), k3, 1.0); put(fx, impact(), k3, .9)                                         # patada contra 360 kg
+        w360 = wtm('360|trescientos', CU[2], CU[3] + 1.2)
+        for j_ in range(10): put(fx, lib('clic_contador'), w360 - .45 + j_ * .045, .5)
+        put(fx, lib('ding_acierto'), w360 + .02, .7)
+        put(fx, lib('impacto_grave'), CU[4] + .05, .4); x = tt(1.8); put(fx, lp(rng.standard_normal(len(x)), 120) * .5 * np.minimum(1, x / .3) * (1 - x / x[-1]), CU[4])   # núcleo
+        put(fx, pop(900), CU[4] + .6, .8); put(fx, pop(700), CU[4] + .9, .8)
+        x = tt(.6); put(fx, bp(rng.standard_normal(len(x)), 1500, 5000) * env(len(x), .01, .2) * .3, CU[5] + .1)                    # cinta métrica
+        put(fx, pop(1100), wtm('medio', CU[5], CU[5] + .7), 1.0)
+        put(fx, pop(500), CU[6] + .7, .6); w25 = wtm('25|veinticinco', CU[6], CU[6] + 1.2)
+        for j_ in range(12): put(fx, lib('clic_contador'), w25 + j_ * .042, .45)
+        put(fx, lib('ding_acierto'), w25 + .5, .6)
+        wg = wtm('grano', CU[7], CU[7] + .5); put(fx, pop(1600), wg + .2, .7)                                                    # suelta el grano
+        tch = wtm('caer', CU[8], CU[9] - .6) + .3
+        for j_ in range(22): put(fx, lib('clic_contador'), CU[8] + .1 + j_ * (tch - CU[8] - .2) / 22, .4)                           # cronómetro
+        put(fx, pop(350), tch, 1.0)
+        put(fx, pop(1800), CU[9] + .35, .9); x = tt(CU[10] - CU[9] - .5); put(fx, np.sin(2 * np.pi * np.cumsum(900 - 500 * x / x[-1]) / SR) * env(len(x), .05, 1.2) * .07, CU[9] + .4)   # se escapa
+        put(fx, ding(), wtm('pierde', CU[9], CU[9] + 2.5), .5)
+        put(fx, lib('escaner_rayos'), CU[10] + .2, .35); put(fx, lib('ding_acierto'), wtm('tercio', CU[10], CU[10] + 2), .6)       # lupa
     if vid == 'voyager':
-        x = tt(CU[1]); put(fx, bp(rng.standard_normal(len(x)), 300, 3000) * .18 * np.minimum(1, x / .3) * (1 - x / x[-1]), 0)      # viaje por el espacio
-        put(fx, whoosh(1.0, .6), .2); put(fx, lib('escaner_rayos'), CU[1] + .1, .25)
-        put(fx, pop(1200), CU[2] + .15, 1.0); x = tt(.25); put(fx, np.sin(2 * np.pi * np.cumsum(800 + 3000 * x / .25) / SR) * env(len(x), .002, .1) * .2, CU[2] + .4)  # enviado + zip
-        put(fx, pop(1500), CU[2] + .55, .8); put(fx, pop(1700), CU[2] + .62, .8)                                                   # doble check instantáneo
-        put(fx, impact(), CU[3] + .02, .9)
-        for j_ in range(24): put(fx, lib('clic_contador'), CU[3] + .2 + j_ * (CU[4] - CU[3] - .4) / 24, .5)                          # reloj de 24 h
-        put(fx, whoosh(.9, .5), CU[4] + .1); put(fx, ding(), CU[4] + (CU[5] - CU[4]) * .5, .5)                                   # pulso pasa la Luna
-        for j_ in range(4): put(fx, pop(700 + 180 * j_), CU[5] + .1 + j_ * (CU[6] - CU[5]) * .92 / 3, .8)                          # hitos de la luz
-        x = tt(CU[8] - CU[6]); put(fx, np.sin(2 * np.pi * np.cumsum(150 + 600 * (x / x[-1]) ** 2) / SR) * .06 * np.minimum(1, x / .4), CU[6])  # zoom fuera
-        for j_ in range(18): put(fx, lib('clic_contador'), CU[6] + .2 + j_ * (CU[8] - CU[6] - .8) / 18, .4)                          # contador de km
-        put(fx, lib('ding_acierto'), CU[8] - .5, .5)
-        put(fx, whoosh(.8, .4), CU[8] + .1); put(fx, pop(600), CU[8] + (CU[9] - CU[8]) * .45, .9)                                # vuelta + hoja de calendario
-        put(fx, pop(1500), CU[9] + .25, 1.0); put(fx, pop(1700), CU[9] + .32, 1.0); put(fx, lib('ding_acierto'), CU[9] + .4, .6)       # doble check, dos días después
-        put(fx, whoosh(.6, .6), CU[10] + .1); put(fx, ding(), CU[10] + (CU[11] - CU[10]) * .7, .6)                                # la luz llega en 1 día
-        for j_ in range(49): put(fx, lib('clic_contador'), CU[11] + j_ * (CU[12] - CU[11]) * .9 / 49, .35)                         # años 1977 -> 2026
-        put(fx, lib('impacto_grave'), CU[12] - .1, .4)
-        x = tt(O_ := CU[14] - CU[12]); put(fx, bp(rng.standard_normal(len(x)), 200, 1800) * .12 * np.minimum(1, x / .5) * np.minimum(1, (x[-1] - x) / .5), CU[12])   # se aleja
-        put(fx, ding(), CU[13] + 1.0, .5)
+        Wd = T['words']
+        def wtm(pat, after, fb):
+            import re as _re
+            for w_ in Wd:
+                if w_[1] >= after - .05 and _re.fullmatch(pat, _re.sub(r'[^\wáéíóúñ]', '', w_[0].lower())): return w_[1]
+            return fb
+        x = tt(CU[1]); put(fx, bp(rng.standard_normal(len(x)), 200, 2500) * .16 * np.minimum(1, x / .3) * (1 - x / x[-1]), 0)      # espacio profundo
+        put(fx, whoosh(1.2, .6), .2); put(fx, pop(1300), .3, .8)                                                                  # sale el mensaje
+        for j_ in range(6): put(fx, lp(rng.standard_normal(int(.03 * SR)), 4000) * env(int(.03 * SR), .001, .01) * .4, CU[1] + .5 + j_ * .14)   # tecleo
+        put(fx, pop(1400), CU[2] + .15, .9); put(fx, pop(1700), CU[2] + .3, .9); put(fx, lib('ding_acierto'), CU[2] + .9, .6)       # doble check instantáneo (imaginado)
+        put(fx, impact(), CU[3] + .02, .8)
+        for j_ in range(14): put(fx, lib('clic_contador'), CU[3] + .2 + j_ * (CU[4] - CU[3] - .4) / 14, .45)                         # reloj 24 h
+        put(fx, lib('ding_acierto'), wtm('día', CU[3], CU[3] + 1.2), .6)
+        put(fx, whoosh(.8, .6), CU[4] + .1); x = tt(CU[6] - CU[4] - .2); put(fx, np.sin(2 * np.pi * np.cumsum(600 + 900 * x / x[-1]) / SR) * .05 * np.minimum(1, x / .2), CU[4] + .1)   # pulso de luz
+        put(fx, ding(), wtm('luna', CU[5], CU[5] + .7) + .15, .6)
+        put(fx, lib('impacto_grave'), CU[6] + .05, .3); put(fx, ding(), wtm('sol', CU[6], CU[7] - .6), .5)
+        put(fx, whoosh(.7, .5), CU[7] + .05); put(fx, lib('ding_acierto'), wtm('horas', CU[7], CU[7] + .3), .6)
+        put(fx, pop(500), wtm('20|veinte', CU[8], CU[9] - .8), 1.0)
+        put(fx, whoosh(1.0, .6), CU[9] + .05); put(fx, impact(), wtm('voyager', CU[9], CU[9] + .6), .7)                            # llega a la antena
+        w26 = wtm('26|veintiséis', CU[9], CU[9] + 1.9)
+        for j_ in range(16): put(fx, lib('clic_contador'), w26 + j_ * .044, .45)
+        for k_, tt_ in enumerate((CU[10] + .6, wtm('pasado', CU[10], CU[10] + 1.5) - .1)): x = tt(.25); put(fx, bp(rng.standard_normal(len(x)), 1500, 6000) * env(len(x), .005, .08) * .5, tt_)   # hoja de calendario
+        wl = wtm('lees', CU[10], CU[10] + 1.2)
+        for j_ in range(3): x = tt(.12); put(fx, np.sin(2 * np.pi * 180 * x) * np.sign(np.sin(2 * np.pi * 30 * x)) * env(len(x), .005, .08) * .35, wl + j_ * .16)   # vibra el móvil
+        put(fx, lib('ding_acierto'), wl + .5, .6)
+        x = tt(T['duration'] - CU[11]); put(fx, bp(rng.standard_normal(len(x)), 200, 1500) * .1 * np.minimum(1, x / .5) * np.minimum(1, (x[-1] - x) / .5), CU[11])
     if vid == 'estacion':
-        x = tt(CU[1]); put(fx, lp(rng.standard_normal(len(x)), 300) * .35 + np.sin(2 * np.pi * 60 * x) * .02, 0)                    # zumbido de la estación
-        put(fx, impact(), .05, .5); put(fx, pop(300), .6, .7)                                                                   # «0 G?»
-        put(fx, whoosh(1.2, .6), CU[1]); put(fx, lib('impacto_grave'), CU[2] + .05, .35)                                         # sale por la ventana
-        for j_ in range(3): put(fx, pop(500), CU[2] + .3 + j_ * .55, .5)                                                          # flechas de gravedad
-        for j_ in range(16): put(fx, lib('clic_contador'), CU[3] + .1 + j_ * (CU[4] - CU[3]) * .75 / 16, .45)                       # aguja al 90 %
-        put(fx, lib('ding_acierto'), CU[3] + (CU[4] - CU[3]) * .8, .6)
-        x = tt(CU[5] - CU[4]); put(fx, np.sin(2 * np.pi * np.cumsum(120 + 500 * (x / x[-1])) / SR) * .07 * np.minimum(1, x / .3), CU[4])   # subida por la torre
-        for j_ in range(8): put(fx, lib('clic_contador'), CU[5] + .4 + j_ * .14, .5); put(fx, ding(), CU[5] + 1.6, .6)                # báscula
-        put(fx, pop(1000), CU[6] + .3, .6); put(fx, pop(1200), CU[6] + .6, .6)
-        put(fx, impact(), CU[7] + .02, .6); x = tt(CU[8] - CU[7]); put(fx, bp(rng.standard_normal(len(x)), 300, 3000) * .22 * np.minimum(1, x / .2), CU[7])   # caída
-        x = tt(CU[10] - CU[8]); put(fx, bp(rng.standard_normal(len(x)), 200, 2000) * .14 * np.minimum(1, x / .3) * np.minimum(1, (x[-1] - x) / .3), CU[8])  # vuelo rasante
-        for j_ in range(14): put(fx, lib('clic_contador'), CU[9] + .1 + j_ * (CU[10] - CU[9]) * .6 / 14, .45); put(fx, ding(), CU[9] + (CU[10] - CU[9]) * .62, .6)
-        put(fx, impact(), CU[10] + .1, .5); put(fx, impact(), CU[10] + (CU[11] - CU[10]) * .5, .5)                                 # cañonazos
-        put(fx, whoosh(1.6, .5), CU[11] + .1); put(fx, lib('ding_acierto'), CU[11] + (CU[12] - CU[11]) * .9, .6)                    # órbita cerrada
-        put(fx, lib('ding_acierto'), CU[13] + .3, .7)
+        Wd = T['words']
+        def wtm(pat, after, fb):
+            import re as _re
+            for w_ in Wd:
+                if w_[1] >= after - .05 and _re.fullmatch(pat, _re.sub(r'[^\wáéíóúñ]', '', w_[0].lower())): return w_[1]
+            return fb
+        x = tt(CU[1]); put(fx, lp(rng.standard_normal(len(x)), 300) * .3 + np.sin(2 * np.pi * 60 * x) * .015, 0)            # zumbido de la estación
+        put(fx, impact(), .05, .5); put(fx, lib('impacto_grave'), .5, .4)                                                       # «¿0 G?»
+        x = tt(CU[2] - CU[1]); put(fx, lp(rng.standard_normal(len(x)), 500) * .18 + np.sin(2 * np.pi * 120 * x) * .01, CU[1])   # dentro del módulo
+        put(fx, pop(500), CU[2] + .3, .7); put(fx, whoosh(.6, .5), wtm('tierra', CU[2], CU[2] + 1.1) - .1)                       # la Tierra tira
+        w90 = wtm('90|noventa', CU[3], CU[4] - 1.2)
+        for j_ in range(10): put(fx, lib('clic_contador'), w90 - .55 + j_ * .055, .5)                                          # báscula 100 -> 90
+        put(fx, lib('ding_acierto'), w90, .7)
+        stop = CU[4] + .75; x = tt(.7); put(fx, bp(rng.standard_normal(len(x)), 1200, 5000) * np.minimum(1, x / .05) * np.exp(-x * 4) * .5, stop - .5)   # frenazo
+        put(fx, impact(), stop, .7)
+        x = tt(CU[6] - CU[5]); put(fx, np.sin(2 * np.pi * np.cumsum(900 - 600 * x / x[-1]) / SR) * .07 * np.minimum(1, x / .2), CU[5])   # caída
+        x = tt(CU[7] - CU[6]); put(fx, bp(rng.standard_normal(len(x)), 300, 3000) * .22 * np.minimum(1, x / .2) * np.minimum(1, (x[-1] - x) / .3), CU[6])   # velocidad
+        w28 = wtm('28000|28|veintiocho', CU[6], CU[6] + 1.6)
+        for j_ in range(14): put(fx, lib('clic_contador'), CU[6] + .1 + j_ * (w28 - CU[6] - .1) / 14, .45)
+        put(fx, lib('ding_acierto'), w28, .6)
+        for k_, d_ in enumerate((.1, .55, 1.0)): put(fx, impact(), CU[7] + d_, .55)                                            # cañonazos
+        put(fx, pop(300), CU[7] + .9, .7); put(fx, whoosh(1.4, .5), CU[8] + .1); put(fx, lib('ding_acierto'), CU[8] + 1.2, .5)
+        put(fx, pop(800), CU[9] + .4, .6); put(fx, pop(800), CU[9] + .45, .6)
+        wc = wtm('cable', CU[10], CU[10] + 1.1); x = tt(.12); put(fx, bp(rng.standard_normal(len(x)), 2000, 8000) * env(len(x), .001, .03) * .9, wc)   # se corta el cable
+        x = tt(CU[11] - CU[10]); put(fx, lp(rng.standard_normal(len(x)), 700) * .25 * np.minimum(1, x / .3), CU[10])           # ascensor cayendo
+        put(fx, lib('ding_acierto'), wtm('caída', CU[11], CU[11] + 2.2), .7)
 mix = voz * 1.0 + mus * 0.9 + fx * 0.8
 mix = np.tanh(mix * 1.2) / np.tanh(1.2)
 sf.write(f'{D}/assets/audio_pre.wav', (mix / np.abs(mix).max() * .9).astype(np.float32), SR)

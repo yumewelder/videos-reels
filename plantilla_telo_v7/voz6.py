@@ -21,7 +21,8 @@ for _ in range(4):                       # ajusta la velocidad para que la expli
 gap = max(0.12, (TARGET - 0.6 - sum(len(b) for b in body) / SR) / (len(body) - 1))
 gap = min(gap, 0.6)
 IOSP = float(__import__('os').environ.get('IOSP', '1.15'))
-intro = tts(G['intro'], min(IOSP, sp)); outro = tts(G['outro'], min(IOSP, sp))
+_io = IOSP if __import__('os').environ.get('IOFORCE') else min(IOSP, sp)
+intro = tts(G['intro'], _io); outro = tts(G['outro'], _io)
 parts = []; t = 0.0; tl = {'speed': round(sp, 3)}
 def add(a, key):
     global t

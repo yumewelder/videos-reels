@@ -7,6 +7,11 @@ W0 = T['words']; W = []
 for w in W0:
     if W and w[0].startswith('.') and W[-1][0].strip(',.').isdigit(): W[-1] = [W[-1][0] + w[0], W[-1][1], w[2]]
     else: W.append(list(w))
+for _seq, _rep in getattr(E, 'MERGE', []):
+    _i = 0
+    while _i + len(_seq) <= len(W):
+        if [x[0] for x in W[_i:_i + len(_seq)]] == _seq: W[_i:_i + len(_seq)] = [[_rep, W[_i][1], W[_i + len(_seq) - 1][2]]]
+        _i += 1
 iend = T['intro'][1] + 0.2
 intro_w = [w for w in W if w[1] < iend]
 rest = [w for w in W if w[1] >= iend]
