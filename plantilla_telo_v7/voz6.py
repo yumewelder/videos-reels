@@ -10,7 +10,7 @@ SR = 24000
 def tts(t, sp):
     a, sr = k.create(t, voice=ST, speed=sp, lang="es")
     nz = np.where(np.abs(a) > 0.004)[0]
-    return a[max(0, nz[0] - 1500): nz[-1] + 900]
+    return a[max(0, nz[0] - int(__import__('os').environ.get('PRE', '1500'))): nz[-1] + 900]
 TARGET = float(__import__('os').environ.get('TARGET','22.5'))
 sp = 1.12
 for _ in range(4):                       # ajusta la velocidad para que la explicación dure ~30 s
@@ -20,7 +20,8 @@ for _ in range(4):                       # ajusta la velocidad para que la expli
     sp = max(1.0, min(1.32, sp * dur / TARGET))
 gap = max(0.12, (TARGET - 0.6 - sum(len(b) for b in body) / SR) / (len(body) - 1))
 gap = min(gap, 0.6)
-intro = tts(G['intro'], min(1.15, sp)); outro = tts(G['outro'], min(1.15, sp))
+IOSP = float(__import__('os').environ.get('IOSP', '1.15'))
+intro = tts(G['intro'], min(IOSP, sp)); outro = tts(G['outro'], min(IOSP, sp))
 parts = []; t = 0.0; tl = {'speed': round(sp, 3)}
 def add(a, key):
     global t

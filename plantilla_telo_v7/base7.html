@@ -157,9 +157,9 @@
         });
         // despedida
         tl.set("#ask", { xPercent: -50, rotation: -3 }, 0);
-        tl.fromTo("#ask", { xPercent: -50, scale: 0.3, opacity: 0, rotation: -10 }, { xPercent: -50, scale: 1, opacity: 1, rotation: -3, duration: 0.3, ease: "back.out(2.5)" }, OS + 0.05);
-        tl.fromTo("#yesno", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, OS + 0.5);
-        tl.fromTo("#share", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, OS + 1.3);
+        tl.fromTo("#ask", { xPercent: -50, scale: 0.3, opacity: 0, rotation: -10 }, { xPercent: -50, scale: 1, opacity: 1, rotation: -3, duration: 0.3, ease: "back.out(2.5)" }, OS + {{T_ASK}});
+        tl.fromTo("#yesno", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, OS + {{T_BTN}});
+        tl.fromTo("#share", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, OS + {{T_SHARE}});
         tl.fromTo("#endbrand", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, T.outro[1] - 0.2);
         tl.set("#series", { xPercent: -50 }, 0);
         tl.fromTo("#series", { opacity: 0, scale: 0.5, rotation: 6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.35, ease: "back.out(2.5)" }, OS + (T.outro[1]-OS)*0.55);

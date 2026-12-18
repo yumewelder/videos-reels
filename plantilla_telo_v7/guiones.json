@@ -271,5 +271,41 @@
    "Ocuparíamos menos de una milésima del uno por ciento de la tierra firme."
   ],
   "outro": "¿Qué habrías dicho? Mándaselo a quien cree que no cabemos todos. Una cosa que no sabías, cada día. Sígueme."
+ },
+ "pelota": {
+  "intro": "¿Qué pasaría si la Tierra fuera una pelota de playa? Te lo explico en treinta segundos.",
+  "body": [
+   "Tú la imaginas ligera, pero pesaría unos trescientos sesenta kilos.",
+   "Una pelota de medio metro con el peso de cinco personas. No podrías levantarla.",
+   "Su gravedad sería unos veinticinco millones de veces más débil.",
+   "Un grano de arena tardaría casi cuatro minutos en caer un centímetro.",
+   "Soplas una mota de polvo, y se escapa al espacio para siempre.",
+   "Y el Everest sería un granito de un tercio de milímetro."
+  ],
+  "outro": "Mándaselo a quien se cree capaz de levantar el mundo. ¿Lo sabías? Una cosa que no sabías, cada día. Sígueme."
+ },
+ "voyager": {
+  "intro": "¿Qué pasaría si escribes a la nave más lejana? Te lo explico en treinta segundos.",
+  "body": [
+   "Crees que llega al instante, pero tardaría un día entero.",
+   "Y eso que tu mensaje viaja a la velocidad de la luz.",
+   "La Voyager uno está a más de veinticinco mil millones de kilómetros.",
+   "Y su respuesta tarda otro día. El doble check, dos días después.",
+   "La luz hace ese viaje en un día. La nave tardó cuarenta y nueve años.",
+   "Y sigue alejándose, a sesenta y un mil kilómetros por hora."
+  ],
+  "outro": "Mándaselo a quien tarda un día en contestarte. ¿Lo sabías? Una cosa que no sabías, cada día. Sígueme."
+ },
+ "estacion": {
+  "intro": "Los astronautas no flotan por falta de gravedad. Te lo explico en treinta segundos.",
+  "body": [
+   "La gravedad allí arriba sigue siendo casi el noventa por ciento.",
+   "Si subieras por una torre de cuatrocientos kilómetros, pesarías casi lo mismo.",
+   "¿Y por qué flotan? Porque están cayendo, todo el rato.",
+   "La estación vuela de lado, a veintiocho mil kilómetros por hora.",
+   "Siempre cae hacia la Tierra, pero avanza tan rápido que nunca llega al suelo.",
+   "Nave y astronautas caen juntos. Por eso parece que flotan."
+  ],
+  "outro": "Mándaselo a quien cree que en el espacio no hay gravedad. ¿Lo sabías? Una cosa que no sabías, cada día. Sígueme."
  }
 }

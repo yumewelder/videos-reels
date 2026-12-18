@@ -40,6 +40,9 @@ s = open('/home/claude/noche/base7.html').read()
 rep = {'{{DUR}}': str(T['duration']), '{{SCENE_CSS}}': E.CSS, '{{SCENE_HTML}}': E.HTML, '{{SCENE_JS}}': E.JS.replace('__CUTS__', json.dumps(E.CUTS(T))),'{{MOODS}}': json.dumps(E.MOODS(T)), '{{SCENE_MODULE}}': E.MODULE,
        '{{HOOK}}': hook_html, '{{CAPS}}': caps_html, '{{ASK}}': E.ASK, '{{BTN1}}': E.BTN[0], '{{BTN2}}': E.BTN[1], '{{NUM}}': str(E.NUM), '{{SHARE}}': E.SHARE, '{{TJSON}}': json.dumps(T, ensure_ascii=False),
        '{{CAPSJSON}}': json.dumps(CAPS, ensure_ascii=False), '{{HOOKJSON}}': json.dumps(intro_w, ensure_ascii=False), '{{HAS3D}}': 'true' if E.MODULE.strip() else 'false'}
+TM = {'ask': 0.05, 'btn': 0.5, 'share': 1.3}
+if hasattr(E, 'TIMING'): TM.update(E.TIMING(T))
+rep.update({'{{T_ASK}}': str(round(TM['ask'], 2)), '{{T_BTN}}': str(round(TM['btn'], 2)), '{{T_SHARE}}': str(round(TM['share'], 2))})
 for k, v in rep.items(): s = s.replace(k, v)
 open(f'{D}/index.html', 'w').write(s)
 for f in ('package.json', 'hyperframes.json', 'meta.json'):

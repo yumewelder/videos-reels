@@ -244,6 +244,61 @@ if hasattr(_E, 'CUTS'):
         put(fx, impact(), CU[2] + .1, .6); put(fx, ding(), CU[3] + .3, .8)
         x = tt(CU[4] - CU[3] - 1.2); put(fx, np.sin(2 * np.pi * np.cumsum(140 + 500 * (x / x[-1]) ** 2) / SR) * .07 * np.minimum(1, x / .4), CU[3] + 1.1)
         put(fx, pop(1000), CU[4] + .4, .9); put(fx, pop(800), CU[5] + .5, .8); put(fx, ding(), CU[5] + 2.0, .8); put(fx, ding(), CU[6] + 1.2, .9)
+    def lib(n):  # sonidos de la librería sfx/ del repo (44,1 kHz) -> 48 kHz
+        a_, sr_ = sf.read(f'/home/claude/noche/sfx/{n}.wav')
+        return resample_poly(a_, 160, 147)
+    if vid == 'pelota':
+        x = tt(C1 := CU[1]); put(fx, lp(rng.standard_normal(len(x)), 160) * 1.6 * np.minimum(1, x / .3) * (1 - x / x[-1]), 0)   # rumor al encogerse
+        put(fx, whoosh(.8, .6), .1); put(fx, lib('impacto_grave'), CU[1] - .1, .35); put(fx, ding(), CU[1] + .9, .5)                  # se convierte en pelota + regla
+        x = tt(.35); put(fx, np.sin(2 * np.pi * np.cumsum(300 + 500 * x / .35) / SR) * env(len(x), .005, .2) * .3, CU[2] + .1)   # boing
+        put(fx, whoosh(.4, .5), CU[3]); put(fx, lib('impacto_grave'), CU[3] + .33, .9); put(fx, impact(), CU[3] + .35, 1.1)        # ¡PUM! en la arena
+        for j_ in range(12): put(fx, lib('clic_contador'), CU[3] + .4 + j_ * .075, .5)                                             # contador de kilos
+        for j_ in range(5): put(fx, pop(500 + 90 * j_), CU[4] + .15 + .22 * j_, .9)                                               # personas que suben
+        put(fx, lib('ding_acierto'), CU[4] + 1.35, .5)
+        x = tt(CU[6] - CU[5]); put(fx, bp(rng.standard_normal(len(x)), 80, 400) * .25 * np.minimum(1, x / .2) * (1 + .5 * np.sin(2 * np.pi * 7 * x)), CU[5])  # esfuerzo
+        put(fx, impact(), CU[5] + .1, .4)
+        put(fx, whoosh(1.0, .5), CU[7] + .1); put(fx, lib('ding_acierto'), CU[7] + 1.1, .6)                                        # zoom a la flecha diminuta
+        for j_ in range(6): put(fx, lib('clic_contador'), CU[8] + .2 + j_ * .33, .5)                                               # cronómetro lento
+        for j_ in range(40): put(fx, lib('clic_contador'), CU[9] + .05 + j_ * (CU[10] - CU[9] - .4) * .85 / 40, .45)                  # cronómetro rápido
+        put(fx, pop(400), CU[9] + (CU[10] - CU[9]) * .86, 1.0)                                                                    # ¡plof!
+        x = tt(1.4); put(fx, bp(rng.standard_normal(len(x)), 500, 3500) * np.minimum(1, x / .15) * np.exp(-x * 1.5) * .45, CU[10] + .15)   # soplido
+        put(fx, whoosh(1.4, .5), CU[11]); x = tt(1.6); put(fx, np.sin(2 * np.pi * np.cumsum(900 - 500 * x / 1.6) / SR) * env(len(x), .05, .7) * .06, CU[11] + .1)
+        put(fx, lib('escaner_rayos'), CU[12] + .2, .35); put(fx, lib('ding_acierto'), CU[12] + 1.2, .6)                           # lupa sobre el Everest
+    if vid == 'voyager':
+        x = tt(CU[1]); put(fx, bp(rng.standard_normal(len(x)), 300, 3000) * .18 * np.minimum(1, x / .3) * (1 - x / x[-1]), 0)      # viaje por el espacio
+        put(fx, whoosh(1.0, .6), .2); put(fx, lib('escaner_rayos'), CU[1] + .1, .25)
+        put(fx, pop(1200), CU[2] + .15, 1.0); x = tt(.25); put(fx, np.sin(2 * np.pi * np.cumsum(800 + 3000 * x / .25) / SR) * env(len(x), .002, .1) * .2, CU[2] + .4)  # enviado + zip
+        put(fx, pop(1500), CU[2] + .55, .8); put(fx, pop(1700), CU[2] + .62, .8)                                                   # doble check instantáneo
+        put(fx, impact(), CU[3] + .02, .9)
+        for j_ in range(24): put(fx, lib('clic_contador'), CU[3] + .2 + j_ * (CU[4] - CU[3] - .4) / 24, .5)                          # reloj de 24 h
+        put(fx, whoosh(.9, .5), CU[4] + .1); put(fx, ding(), CU[4] + (CU[5] - CU[4]) * .5, .5)                                   # pulso pasa la Luna
+        for j_ in range(4): put(fx, pop(700 + 180 * j_), CU[5] + .1 + j_ * (CU[6] - CU[5]) * .92 / 3, .8)                          # hitos de la luz
+        x = tt(CU[8] - CU[6]); put(fx, np.sin(2 * np.pi * np.cumsum(150 + 600 * (x / x[-1]) ** 2) / SR) * .06 * np.minimum(1, x / .4), CU[6])  # zoom fuera
+        for j_ in range(18): put(fx, lib('clic_contador'), CU[6] + .2 + j_ * (CU[8] - CU[6] - .8) / 18, .4)                          # contador de km
+        put(fx, lib('ding_acierto'), CU[8] - .5, .5)
+        put(fx, whoosh(.8, .4), CU[8] + .1); put(fx, pop(600), CU[8] + (CU[9] - CU[8]) * .45, .9)                                # vuelta + hoja de calendario
+        put(fx, pop(1500), CU[9] + .25, 1.0); put(fx, pop(1700), CU[9] + .32, 1.0); put(fx, lib('ding_acierto'), CU[9] + .4, .6)       # doble check, dos días después
+        put(fx, whoosh(.6, .6), CU[10] + .1); put(fx, ding(), CU[10] + (CU[11] - CU[10]) * .7, .6)                                # la luz llega en 1 día
+        for j_ in range(49): put(fx, lib('clic_contador'), CU[11] + j_ * (CU[12] - CU[11]) * .9 / 49, .35)                         # años 1977 -> 2026
+        put(fx, lib('impacto_grave'), CU[12] - .1, .4)
+        x = tt(O_ := CU[14] - CU[12]); put(fx, bp(rng.standard_normal(len(x)), 200, 1800) * .12 * np.minimum(1, x / .5) * np.minimum(1, (x[-1] - x) / .5), CU[12])   # se aleja
+        put(fx, ding(), CU[13] + 1.0, .5)
+    if vid == 'estacion':
+        x = tt(CU[1]); put(fx, lp(rng.standard_normal(len(x)), 300) * .35 + np.sin(2 * np.pi * 60 * x) * .02, 0)                    # zumbido de la estación
+        put(fx, impact(), .05, .5); put(fx, pop(300), .6, .7)                                                                   # «0 G?»
+        put(fx, whoosh(1.2, .6), CU[1]); put(fx, lib('impacto_grave'), CU[2] + .05, .35)                                         # sale por la ventana
+        for j_ in range(3): put(fx, pop(500), CU[2] + .3 + j_ * .55, .5)                                                          # flechas de gravedad
+        for j_ in range(16): put(fx, lib('clic_contador'), CU[3] + .1 + j_ * (CU[4] - CU[3]) * .75 / 16, .45)                       # aguja al 90 %
+        put(fx, lib('ding_acierto'), CU[3] + (CU[4] - CU[3]) * .8, .6)
+        x = tt(CU[5] - CU[4]); put(fx, np.sin(2 * np.pi * np.cumsum(120 + 500 * (x / x[-1])) / SR) * .07 * np.minimum(1, x / .3), CU[4])   # subida por la torre
+        for j_ in range(8): put(fx, lib('clic_contador'), CU[5] + .4 + j_ * .14, .5); put(fx, ding(), CU[5] + 1.6, .6)                # báscula
+        put(fx, pop(1000), CU[6] + .3, .6); put(fx, pop(1200), CU[6] + .6, .6)
+        put(fx, impact(), CU[7] + .02, .6); x = tt(CU[8] - CU[7]); put(fx, bp(rng.standard_normal(len(x)), 300, 3000) * .22 * np.minimum(1, x / .2), CU[7])   # caída
+        x = tt(CU[10] - CU[8]); put(fx, bp(rng.standard_normal(len(x)), 200, 2000) * .14 * np.minimum(1, x / .3) * np.minimum(1, (x[-1] - x) / .3), CU[8])  # vuelo rasante
+        for j_ in range(14): put(fx, lib('clic_contador'), CU[9] + .1 + j_ * (CU[10] - CU[9]) * .6 / 14, .45); put(fx, ding(), CU[9] + (CU[10] - CU[9]) * .62, .6)
+        put(fx, impact(), CU[10] + .1, .5); put(fx, impact(), CU[10] + (CU[11] - CU[10]) * .5, .5)                                 # cañonazos
+        put(fx, whoosh(1.6, .5), CU[11] + .1); put(fx, lib('ding_acierto'), CU[11] + (CU[12] - CU[11]) * .9, .6)                    # órbita cerrada
+        put(fx, lib('ding_acierto'), CU[13] + .3, .7)
 mix = voz * 1.0 + mus * 0.9 + fx * 0.8
 mix = np.tanh(mix * 1.2) / np.tanh(1.2)
 sf.write(f'{D}/assets/audio_pre.wav', (mix / np.abs(mix).max() * .9).astype(np.float32), SR)
