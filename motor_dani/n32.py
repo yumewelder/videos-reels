@@ -159,42 +159,79 @@ reg("h_diam", "Diámetro del electrodo y amperaje", [
 ], None)
 
 # ================================================================ h_tobera
-CUPS = ((4, "1/4\"", "6,4"), (5, "5/16\"", "8"), (6, "3/8\"", "9,5"), (7, "7/16\"", "11"), (8, "1/2\"", "12,7"))
+CUPS = ((4, "1/4\"", 6.35, "6,4"), (5, "5/16\"", 7.94, "8"), (6, "3/8\"", 9.53, "9,5"), (7, "7/16\"", 11.1, "11"), (8, "1/2\"", 12.7, "12,7"))
+CER = [skia.Color(214, 118, 142), skia.Color(255, 206, 214), skia.Color(246, 160, 178), skia.Color(200, 100, 126)]
 
-def _cup(c, x, y, w, T, gas=1.0, a=1.0, num=None):
-    """tobera TIG de frente en corte: boca ancha w, tungsteno al centro"""
+def _cup(c, x, yb, w, T, gas=1.0, a=1.0, num=None, h=190, cut=False):
+    """tobera TIG en corte: cerámica brillante, cuerpo del difusor, tungsteno y gas; x centro, yb boca"""
     c.save()
-    pa = skia.Path(); pa.moveTo(x - w * .5, y); pa.lineTo(x - w * .3, y - 150); pa.lineTo(x + w * .3, y - 150); pa.lineTo(x + w * .5, y); pa.close()
-    c.drawPath(pa, P((236, 170, 190), a)); c.drawPath(pa, P(INK, a, stroke=6))
-    rrect(c, x - 8, y - 130, x + 8, y + 40, 4, P((196, 198, 208), a))
+    wt = w * .62
+    pa = skia.Path(); pa.moveTo(x - w / 2, yb); pa.lineTo(x - wt / 2, yb - h); pa.lineTo(x + wt / 2, yb - h); pa.lineTo(x + w / 2, yb); pa.close()
+    g = skia.Paint(); g.setShader(skia.GradientShader.MakeLinear([(x - w / 2, 0), (x + w / 2, 0)], CER, [0, .3, .65, 1])); g.setAlphaf(a)
+    c.drawPath(pa, g)
+    if cut:
+        ins = 15; pi = skia.Path(); pi.moveTo(x - w / 2 + ins * 1.3, yb); pi.lineTo(x - wt / 2 + ins, yb - h + ins); pi.lineTo(x + wt / 2 - ins, yb - h + ins); pi.lineTo(x + w / 2 - ins * 1.3, yb); pi.close()
+        c.drawPath(pi, P((20, 24, 38), a))
+        rrect(c, x - wt / 2 + ins - 2, yb - h + ins, x + wt / 2 - ins + 2, yb - h + ins + 40, 4, P((130, 136, 150), a))      # difusor
+        if gas > 0:
+            for i in range(7):
+                off = (i - 3) / 3 * (w * .36); ph = (T * 1.2 + i * .15) % 1
+                c.drawLine(x + off * .8, yb - h + 70 + ph * (h * .9), x + off, yb - h + 100 + ph * (h * .9), P((150, 215, 255), .75 * a * gas * (1 - ph * .5), stroke=6))
+        c.save(); c.clipPath(pi, True); rrect(c, x - 8, yb - h + ins, x + 8, yb + 34, 4, P((222, 224, 234), a)); c.restore()
+        rrect(c, x - 8, yb - 70, x + 8, yb + 34, 4, P((222, 224, 234), a))
+    c.drawPath(pa, P(INK, a, stroke=6))
+    if not cut:
+        for fr in (.18, .3):
+            yy = yb - h * (1 - fr) ; wr = wt + (w - wt) * fr
+            c.drawLine(x - wr / 2 + 4, yy, x + wr / 2 - 4, yy, P((150, 70, 96), .55 * a, stroke=3))
+        c.drawLine(x - w * .30, yb - 14, x - wt * .30, yb - h + 14, P((255, 240, 244), .55 * a, stroke=max(5, w * .035)))
+    c.drawOval(R(x - w / 2 - 6, yb - 14, x + w / 2 + 6, yb + 12), P((246, 164, 182), a)); c.drawOval(R(x - w / 2 - 6, yb - 14, x + w / 2 + 6, yb + 12), P(INK, a, stroke=5))
+    if not cut:
+        c.drawOval(R(x - w / 2 + 12, yb - 8, x + w / 2 - 12, yb + 8), P((46, 20, 32), a)); rrect(c, x - 7, yb - 4, x + 7, yb + 46, 3, P((226, 228, 238), a))
     if gas > 0:
-        for i in range(7):
-            off = (i - 3) / 3 * w * .42; ph = (T * 1.4 + i * .17) % 1
-            c.drawLine(x + off, y + 20 + ph * 70, x + off * 1.15, y + 60 + ph * 70, P((140, 210, 255), .6 * a * gas * (1 - ph), stroke=7))
-    if num is not None: text(c, f"#{num}", x, y - 70, font("black", 44), INK, a, align="c", stroke=0)
+        for i in range(6):
+            off = (i - 2.5) / 2.5 * w * .44; ph = (T * 1.3 + i * .17) % 1
+            c.drawLine(x + off, yb + 20 + ph * 70, x + off * 1.1, yb + 56 + ph * 70, P((150, 215, 255), .65 * a * gas * (1 - ph), stroke=7))
+    if num is not None: text(c, f"#{num}", x, yb - h * .38 + 10, font("black", int(max(34, min(70, w * .28)))), INK, a, align="c", stroke=0)
     c.restore()
+
+def _dim(c, x, y, w, label, col=ORANGE, size=40, a=1.0):
+    if a <= 0: return
+    c.saveLayerAlpha(None, int(255 * a))
+    c.drawLine(x - w / 2, y, x + w / 2, y, P(col, 1, stroke=5))
+    for sx in (-1, 1): c.drawLine(x + sx * w / 2, y - 16, x + sx * w / 2, y + 16, P(col, 1, stroke=5))
+    text(c, label, x, y + 58, font("black", size), WHITE, 1, align="c", stroke=7); c.restore()
 
 def to_hook(c, t, T, D, s):
     c.save(); _bg(c, T)
     k = pop(t, 0, .4)
-    c.save(); c.translate(540, 1000); c.scale(2.2 * k, 2.2 * k); c.translate(-540, -1000); _cup(c, 540, 1020, 190, T, num=6); c.restore()
+    c.save(); c.translate(540, 900); c.scale(k, k); c.translate(-540, -900)
+    _cup(c, 540, 960, 300, T, num=6, h=330)
+    c.restore()
     tb = vw(D, s, 1, 0)
     if t > tb - .05:
-        b = pop(t, tb, .3); pill(c, "6/16 DE PULGADA", 540, 1270, b, 50, rgb=(255, 214, 40), border=ORANGE)
+        b = clamp((t - tb) / .5); w = 300
+        rrect(c, 390, 1060, 390 + w * b, 1100, 6, P((60, 70, 96)))
+        for i in range(7):
+            x = 390 + i * 50
+            if x - 390 <= w * b + 1: c.drawLine(x, 1050, x, 1112, P(WHITE if i in (0, 6) else (150, 160, 190), 1, stroke=4))
+        _lab(c, "6 × 1/16\"", 540, 1180, 52, ORANGE, clamp(b * 2 - .3))
     c.restore()
 
 def to_escala(c, t, T, D, s):
     c.save(); _bg(c, T); title_bar(c, t, "DEL 4 AL 8", ORANGE)
-    for i, (n, inch, mm) in enumerate(CUPS):
-        x = 130 + i * 205; a = pop(t, .15 + i * .25, .3)
+    for i, (n, inch, mm, lb) in enumerate(CUPS):
+        x = 112 + i * 214; a = pop(t, .15 + i * .25, .3)
         if a <= 0: continue
-        c.save(); c.translate(x, 1000); c.scale(a, a); c.translate(-x, -1000)
-        _cup(c, x, 1000, float(mm.replace(',', '.')) * 13.5, T, gas=0, num=n)
+        c.save(); c.translate(x, 960); c.scale(a, a); c.translate(-x, -960)
+        _cup(c, x, 980, mm * 15.5, T, gas=0, num=n, h=190)
         c.restore()
-        _lab(c, mm, x, 1130, 40, WHITE, a); _lab(c, "mm", x, 1180, 28, GRY, a)
+        _dim(c, x, 1080, mm * 15.5, lb + " mm", WHITE, 34, a)
     tb = vw(D, s, 1, 0)
     if t > tb - .1: pill(c, "MÁS ALTO, MÁS ANCHA", 540, 1290, pop(t, tb, .3), 44, rgb=(255, 214, 40), border=ORANGE)
     c.restore()
+
+def _plate_h(c, x0, x1, y, th=26, a=1.0): rrect(c, x0, y, x1, y + th, 6, P((150, 158, 174), a)); c.drawLine(x0, y, x1, y, P((226, 230, 240), a, stroke=3))
 
 def to_uso(c, t, T, D, s):
     c.save(); _bg(c, T); title_bar(c, t, "¿CUÁL USO?", ORANGE)
@@ -203,15 +240,25 @@ def to_uso(c, t, T, D, s):
         if a <= 0: continue
         c.save(); c.translate(x, 960); c.scale(a, a); c.translate(-x, -960)
         card(c, x - 230, 640, x + 230, 1290, 1, tint=(24, 30, 44), edge=(90, 100, 130))
-        _cup(c, x, 960, w, T, gas=1.0)
-        _lab(c, nm, x, 740, 44, WHITE); _lab(c, sub, x, 1230, 30, ORANGE)
+        if i == 0:
+            _plate_h(c, x - 210, x + 130, 1130); rrect(c, x + 120, 880, x + 146, 1156, 6, P((150, 158, 174)))
+            _cup(c, x + 30, 1112, w, T, gas=1.0, h=170)
+            glow(c, x + 30, 1118, 50, (255, 235, 190), .5 * pulse(T, 30, .2))
+        else:
+            _plate_h(c, x - 210, x + 210, 1130)
+            _cup(c, x, 1112, w, T, gas=1.0, h=170)
+            c.drawOval(R(x - 120, 1118, x + 120, 1146), P((120, 190, 255), .35))
+            for sd in (-1, 1): c.drawLine(x + sd * 112, 1108, x + sd * 112, 1142, P((140, 210, 255), .9, stroke=4))
+        _lab(c, nm, x, 740, 44, WHITE); _lab(c, sub, x, 1232, 30, ORANGE)
         c.restore()
     c.restore()
 
 def to_caudal(c, t, T, D, s):
     c.save(); _bg(c, T); title_bar(c, t, "MÁS ANCHA, MÁS GAS", (140, 210, 255))
     k = pop(t, 0, .4)
-    c.save(); c.translate(540, 1000); c.scale(1.6 * k, 1.6 * k); c.translate(-540, -1000); _cup(c, 540, 1040, 210, T, gas=1.0); c.restore()
+    c.save(); c.translate(540, 1000); c.scale(1.2 * k, 1.2 * k); c.translate(-540, -1000)
+    _cup(c, 540, 1000, 250, T, gas=1.4, h=200); _plate_h(c, 190, 890, 1090)
+    c.restore()
     p = pop(t, vw(D, s, 0, .4), .3)
     if p > 0: pill(c, "ALGO MÁS DE CAUDAL", 540, 1290, p, 44, rgb=(140, 210, 255), border=(90, 170, 255))
     c.restore()
