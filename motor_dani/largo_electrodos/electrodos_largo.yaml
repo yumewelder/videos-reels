@@ -1,0 +1,142 @@
+id: electrodos_largo
+tipo: largo_youtube
+titulo: Electrodos explicados - qué significa cada número y cuál elegir (6010, 6013, 7018 e inox)
+duracion_objetivo: ~5-6 min (estimado por palabras; comprobar con la voz real)
+duracion_max: 480
+estado: guion pendiente de visto del usuario (no animar todavía)
+reglas:
+- largo de consulta - qué significa, cuándo usar cada uno, diámetro y amperaje, conservación
+- cambio de plano cada 4-6 s; chip de pregunta a ~8 s y en el cierre
+- lo que sale en tarjetas no se repite en voz; la voz da el porqué
+- datos contrastados con AWS A5.1, A5.4 y fabricantes (Lincoln, Böhler); marcar a contrastar lo que varía por fabricante
+nuevos_planos:
+- anatomia_codigo
+- tabla_electrodos
+- escala_amperaje
+- estufa_secado
+planos:
+- id: hook
+  plano: hook
+  visual: caja_electrodos_numeros
+  voz:
+  - Una caja de electrodos lleva un número impreso, seis mil trece, siete mil dieciocho, seis mil diez, y casi nadie sabe leerlo, así que se compra el que recomienda el vendedor y luego el cordón sale con poros o el electrodo se queda pegado a la chapa.
+  - En los próximos minutos vamos a ver qué significa cada cifra, para qué sirve cada tipo y con cuántos amperios se trabaja según el diámetro.
+  chip:
+    texto: 'Comenta: ¿cuál usas?'
+    en: 8.0
+- id: leer
+  plano: callout
+  visual: anatomia_codigo
+  rotulos:
+  - texto: E = ELECTRODO
+    cuando: electrodo
+  - texto: 70 = TRACCIÓN
+    cuando: setenta
+  - texto: 1 = POSICIONES
+    cuando: posiciones
+  - texto: 18 = REVESTIMIENTO Y CORRIENTE
+    cuando: revestimiento
+  voz:
+  - Mira, tomando como ejemplo el siete mil dieciocho, la primera letra indica que es un electrodo, y los dos primeros números, el setenta, son la resistencia mínima a la tracción del cordón en miles de libras por pulgada cuadrada, unos cuatrocientos ochenta megapascales.
+  - El tercer número indica las posiciones en las que se puede soldar, de modo que un uno vale para todas y un dos solo para plano y horizontal.
+  - Y el tercero y el cuarto juntos dicen de qué es el revestimiento y con qué corriente funciona, que es lo que de verdad cambia el comportamiento del electrodo.
+- id: celulosicos
+  plano: tarjetas
+  visual: corte_electrodo_celulosico
+  tarjetas:
+  - ok: Penetra a fondo
+  - ok: Tubería y raíz
+  - mal: Cordón más tosco
+  - mal: 6010 solo en continua
+  voz:
+  - El seis mil diez y el seis mil once son celulósicos, con un revestimiento que al quemarse da mucho gas y un arco muy penetrante, y por eso se usan en tubería y en pasadas de raíz.
+  - Ojo, porque el seis mil diez solo funciona en continua con el electrodo en positivo, mientras que el seis mil once admite también alterna, y a cambio los dos salpican bastante y dejan un cordón más tosco.
+- id: seis_mil_trece
+  plano: tarjetas
+  visual: pov_electrodo
+  tarjetas:
+  - ok: Arco suave
+  - ok: Escoria fácil
+  - ok: Alterna y continua
+  - mal: Penetra menos
+  voz:
+  - El seis mil trece es el de quien empieza, porque tiene un arco suave, salpica poco y la escoria se desprende casi sola, y además funciona con alterna y con continua en cualquier polaridad.
+  - Penetra menos que los anteriores, así que va bien con chapa limpia y no tanto cuando hay óxido o la unión necesita una fusión profunda.
+- id: siete_mil_dieciocho
+  plano: callout
+  visual: corte_electrodo_basico
+  rotulos:
+  - texto: BAJO HIDRÓGENO
+    cuando: hidrógeno
+  - texto: POLVO DE HIERRO
+    cuando: hierro
+  voz:
+  - El siete mil dieciocho es el de las estructuras, con un revestimiento básico de bajo hidrógeno y polvo de hierro, arco y penetración medios, y un cordón más resistente, que es lo que piden los trabajos estructurales.
+  - Funciona en alterna y en continua con el electrodo en positivo, pero tiene una exigencia, y es que tiene que estar seco.
+- id: humedad
+  plano: callout
+  visual: estufa_secado
+  rotulos:
+  - texto: ~300 °C
+    cuando: trescientos
+  voz:
+  - Ojo, porque ese revestimiento absorbe la humedad del aire y el hidrógeno que entra en el baño provoca poros y grietas, de manera que se guarda en una estufa o en su lata cerrada y, si estuvo al aire, se reseca a unos trescientos grados, siguiendo siempre lo que indique el fabricante.
+- id: inox
+  plano: tarjetas
+  visual: pov_electrodo_inox
+  tarjetas:
+  - ok: Inox tipo 304
+  - ok: Poco carbono (L)
+  - mal: No sirve para acero al carbono
+  voz:
+  - Para acero inoxidable existe el trescientos ocho ele, con revestimiento rutilo, que sirve para el inoxidable tipo trescientos cuatro, y la ele indica poco carbono, lo que evita que el cordón pierda resistencia a la corrosión.
+- id: error_inox
+  plano: dani
+  anim:
+  - sorpresa: 0.6
+  - facepalm: 1.6
+  voz:
+  - Un error muy habitual es soldar inoxidable con un electrodo de acero al carbono, y el resultado es un cordón que parece inoxidable pero acaba oxidándose.
+- id: diametro
+  plano: callout
+  visual: escala_amperaje
+  rotulos:
+  - texto: DIÁMETRO DEL ALMA
+    cuando: alma
+  voz:
+  - El diámetro que aparece después de la clasificación es el del alma de acero, sin contar el revestimiento, y los habituales en taller van de dos coma cinco a cuatro milímetros.
+  - Cuanto más grueso, más corriente necesita, y con un seis mil trece se suele ir de sesenta a noventa amperios con el de dos coma cinco, de noventa a ciento treinta con el de tres coma dos y de ciento treinta a ciento ochenta con el de cuatro, aunque lo que ponga la caja del fabricante manda siempre.
+- id: regla_chapa
+  plano: mal_bien
+  visual: electrodo_grueso_chapa_fina
+  voz:
+  - Como regla práctica, el electrodo no debería ser más grueso que la chapa que se une, porque con chapa fina un electrodo grueso y mucha corriente la agujerea, y con chapa gorda uno fino tarda y funde mal.
+- id: ajuste
+  plano: callout
+  visual: arco_poca_mucha_corriente
+  rotulos:
+  - texto: POCA CORRIENTE
+    cuando: pega
+  - texto: DEMASIADA
+    cuando: rojo
+  voz:
+  - Para ajustar el amperaje hay una señal clara, y es que si el electrodo se pega y el arco se corta falta corriente, mientras que si el electrodo se pone al rojo y el revestimiento se desprende, sobra.
+- id: matriz
+  plano: matriz_materiales
+  visual: tabla_electrodos
+  voz:
+  - Para decidir, si se está aprendiendo lo mejor es el seis mil trece, que perdona más, si la pieza es estructural el siete mil dieciocho bien seco, y para penetrar a fondo en tubería los celulósicos, dejando aparte el inoxidable, que tiene su propio electrodo.
+- id: cierre
+  plano: sh_close
+  pregunta: ¿Qué electrodo usas tú?
+  voz:
+  - Guárdalo por si estás pensando en comprar electrodos, y cuéntame en comentarios cuál usas.
+  - Tienes la guía gratis para empezar en mi perfil.
+publicacion:
+  titulo: Electrodos explicados - qué significa 6013, 7018 y 6010 y cuál elegir
+  descripcion: Qué significa cada número de un electrodo revestido, para qué sirve cada tipo (6010, 6011, 6013, 7018 e inox 308L), cómo elegir el diámetro y el amperaje y cómo conservarlos. Capítulos con tiempos reales tras generar la voz. Guía gratis para empezar en el enlace del perfil.
+  hashtags: [soldadura, electrodo, aprenderasoldar, soldador]
+notas_a_contrastar:
+- temperatura y tiempo de resecado del 7018 (varía por fabricante, ~260-315 °C según tablas AWS-tipo)
+- rangos de amperaje por diámetro (orientativos, los de la caja mandan)
+- 308L - efecto de bajo carbono sobre corrosión (confirmar fraseo con ficha del fabricante)
