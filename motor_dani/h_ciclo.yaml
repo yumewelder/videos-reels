@@ -1,0 +1,41 @@
+id: h_ciclo
+tipo: consejo
+duracion_max: 45
+gancho: ¿Sesenta por ciento de qué?
+planos:
+- id: hook
+  plano: hook
+  voz:
+  - Tu máquina dice sesenta por ciento.
+  - ¿Sesenta por ciento de qué?
+- id: medir
+  plano: callout
+  voz:
+  - Mira, el ciclo de trabajo se mide en bloques de diez minutos.
+  - A doscientos amperios y al sesenta por ciento, son seis minutos soldando y cuatro de descanso.
+- id: bajar
+  plano: callout
+  voz:
+  - Si bajas el amperaje, la máquina aguanta más tiempo seguida.
+  - A poca corriente, hasta puede trabajar sin parar.
+- id: pasar
+  plano: callout
+  voz:
+  - Ojo, si te pasas, salta la protección térmica y la máquina se para hasta que se enfría.
+- id: res
+  plano: callout
+  voz:
+  - Antes de comprar, mira el amperaje que vas a usar y el ciclo que te da la máquina a ese amperaje.
+- id: cierre
+  plano: sh_close
+  voz:
+  - Mándaselo a quien va a comprar una máquina.
+  - Tienes la guía gratis para empezar en mi perfil. Te leo en comentarios, y sígueme para más.
+publicacion:
+  titulo: Qué significa el ciclo de trabajo de tu soldadora
+  hashtags:
+  - soldadura
+  - soldadora
+  - ciclodetrabajo
+  - soldador
+  - tipsdani

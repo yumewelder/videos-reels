@@ -1,0 +1,38 @@
+id: h_diam
+tipo: consejo
+duracion_max: 45
+gancho: El grosor del electrodo manda el amperaje
+planos:
+- id: hook
+  plano: hook
+  voz:
+  - El grosor del electrodo manda el amperaje.
+  - Y lo trae escrito la caja.
+- id: rangos
+  plano: callout
+  voz:
+  - Un electrodo de dos coma cinco admite de sesenta a noventa amperios.
+  - Uno de tres coma dos, de noventa a ciento treinta.
+  - Y uno de cuatro milímetros, de ciento treinta a ciento ochenta.
+- id: chapa
+  plano: callout
+  voz:
+  - Chapa fina, electrodo fino. Pieza gruesa, electrodo grueso.
+- id: fallo
+  plano: callout
+  voz:
+  - Si te quedas corto de amperaje, el electrodo se pega.
+  - Si te pasas, se pone rojo y el revestimiento se degrada.
+- id: cierre
+  plano: sh_close
+  voz:
+  - Mándaselo a quien compra electrodos sin mirar la caja.
+  - Tienes la guía gratis para empezar en mi perfil. Te leo en comentarios, y sígueme para más.
+publicacion:
+  titulo: Qué amperaje lleva cada electrodo
+  hashtags:
+  - soldadura
+  - electrodo
+  - amperaje
+  - soldador
+  - tipsdani

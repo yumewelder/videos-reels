@@ -1,0 +1,37 @@
+id: h_tobera
+tipo: consejo
+duracion_max: 45
+gancho: El número de tu tobera TIG
+planos:
+- id: hook
+  plano: hook
+  voz:
+  - El número de tu tobera tig no es un código raro.
+  - Son dieciseisavos de pulgada.
+- id: escala
+  plano: callout
+  voz:
+  - "Una del seis mide seis dieciseisavos: unos nueve milímetros y medio de boca."
+  - "Del cuatro al ocho, cada número sube un dieciseisavo: cuanto más alto, más ancha."
+- id: uso
+  plano: callout
+  voz:
+  - La estrecha te deja ver y llegar a las esquinas.
+  - La ancha protege con gas una zona más grande.
+- id: caudal
+  plano: callout
+  voz:
+  - Y una boca ancha suele pedir algo más de caudal.
+- id: cierre
+  plano: sh_close
+  voz:
+  - Mándaselo a quien no sabe qué tobera lleva su antorcha.
+  - Tienes la guía gratis para empezar en mi perfil. Te leo en comentarios, y sígueme para más.
+publicacion:
+  titulo: Qué significa el número de la tobera TIG
+  hashtags:
+  - soldadura
+  - tig
+  - tobera
+  - soldador
+  - tipsdani
