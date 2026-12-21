@@ -30,16 +30,22 @@ planos:
   rotulos:
   - texto: E = ELECTRODO
     cuando: electrodo
-  - texto: 70 = TRACCIÓN
+  - texto: 70 = TRACCIÓN MÍNIMA GARANTIZADA
     cuando: setenta
   - texto: 1 = POSICIONES
     cuando: posiciones
   - texto: 18 = REVESTIMIENTO Y CORRIENTE
     cuando: revestimiento
   voz:
-  - Mira, tomando como ejemplo el siete mil dieciocho, la primera letra indica que es un electrodo, y los dos primeros números, el setenta, son la resistencia mínima a la tracción del cordón en miles de libras por pulgada cuadrada, unos cuatrocientos ochenta megapascales.
+  - Mira, tomando como ejemplo el siete mil dieciocho, la primera letra indica que es un electrodo, y los dos primeros números, el setenta, son la resistencia a la tracción del cordón, es decir, lo máximo que aguanta antes de romper, con un mínimo garantizado de setenta mil libras por pulgada cuadrada, unos cuatrocientos ochenta megapascales.
   - El tercer número indica las posiciones en las que se puede soldar, de modo que un uno vale para todas y un dos solo para plano y horizontal.
   - Y el tercero y el cuarto juntos dicen de qué es el revestimiento y con qué corriente funciona, que es lo que de verdad cambia el comportamiento del electrodo.
+- id: traccion
+  plano: escena_caso
+  visual: dos_coches_cadenas_pletina_soldada
+  voz:
+  - Para hacerse una idea de lo que son cuatrocientos ochenta megapascales, una pletina de diez por cincuenta milímetros soldada a tope con siete mil dieciocho aguantaría más de veinte toneladas de tracción.
+  - Dos coches tirando en sentidos contrarios, enganchados con cadenas a esa unión, no la romperían ni de lejos.
 - id: celulosicos
   plano: tarjetas
   visual: corte_electrodo_celulosico
@@ -137,6 +143,8 @@ publicacion:
   descripcion: Qué significa cada número de un electrodo revestido, para qué sirve cada tipo (6010, 6011, 6013, 7018 e inox 308L), cómo elegir el diámetro y el amperaje y cómo conservarlos. Capítulos con tiempos reales tras generar la voz. Guía gratis para empezar en el enlace del perfil.
   hashtags: [soldadura, electrodo, aprenderasoldar, soldador]
 notas_a_contrastar:
+- traccion: 480 MPa x 500 mm2 = 240 kN (~24 t); se dice 'más de veinte toneladas' por el acero base; fuerza de dos coches ~2 t (calculo propio, orientativo)
+- AWS A5.1: el numero es resistencia a la traccion MINIMA del metal depositado; el valor maximo que aguanta es la rotura
 - temperatura y tiempo de resecado del 7018 (varía por fabricante, ~260-315 °C según tablas AWS-tipo)
 - rangos de amperaje por diámetro (orientativos, los de la caja mandan)
 - 308L - efecto de bajo carbono sobre corrosión (confirmar fraseo con ficha del fabricante)

@@ -2,24 +2,25 @@ TÍTULO
 Electrodos explicados: qué significa 6013, 7018 y 6010 y cuál elegir
 
 DESCRIPCIÓN
-Qué significa cada número de un electrodo revestido y cuál elegir según el trabajo: cómo se lee el código (E7018), para qué sirve cada tipo (6010, 6011, 6013, 7018 e inox 308L), cómo conservarlos y qué diámetro y amperaje usar.
+Qué significa cada número de un electrodo revestido y cuál elegir según el trabajo: cómo se lee el código (E7018), para qué sirve cada tipo (6010, 6011, 6013, 7018 e inox 308L), cuánta tracción aguanta un cordón de 7018, cómo conservarlos y qué diámetro y amperaje usar.
 
 Para quien va a comprar electrodos o quiere dejar de elegirlos a ciegas. Los amperajes son orientativos: manda siempre lo que indique el fabricante en la caja.
 
 Capítulos
 0:00 El número de la caja
 0:24 Cómo leer un electrodo
-0:58 Celulósicos: 6010 y 6011
-1:21 El 6013
-1:41 El 7018
-2:02 Humedad y resecado
-2:19 Inoxidable: 308L
-2:33 Error con inox
-2:43 Diámetro y amperaje
-3:12 Chapa fina o gruesa
-3:24 Cuánta corriente
-3:37 Cuál elegir
-3:52 Cierre
+1:01 Celulósicos: 6010 y 6011
+1:25 El 6013
+1:45 El 7018
+2:06 Cuánto aguanta una soldadura de 7018
+2:26 Humedad y resecado
+2:42 Inoxidable: 308L
+2:57 Error con inox
+3:07 Diámetro y amperaje
+3:35 Chapa fina o gruesa
+3:48 Cuánta corriente
+4:00 Cuál elegir
+4:16 Cierre
 
 Guía gratis para empezar a soldar: enlace en mi perfil.
 

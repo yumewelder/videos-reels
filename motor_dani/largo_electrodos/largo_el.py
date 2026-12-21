@@ -11,6 +11,7 @@ import largo_lib as LL
 from largo_lib import (skia, P, R, col, clamp, eo, eio, lerp, font, text, rrect, glow, pop, ORANGE, WHITE, GREEN, RED, CHALK,
                        Cam, with_cam, actor, chalk_path, chalk_text, chalk_arrow, chalk_check, chalk_fill, chalk_rect, FLOOR, word_t, INK)
 import escenas_largo as EL
+from largo_lib import lerpc
 import dani_lib as DL
 import world as Wd
 from series import make_grain
@@ -21,7 +22,7 @@ WORDS = json.load(open(L + "words.json"))
 LEAD = EL.LEAD
 YEL, BLU, RED_C, GRN_C = (250, 210, 140), (150, 205, 255), (255, 140, 130), (150, 235, 160)
 
-ORDER = ["hook", "leer", "celulosicos", "seis_mil_trece", "siete_mil_dieciocho", "humedad", "inox", "error_inox", "diametro", "regla_chapa", "ajuste", "matriz", "cierre"]
+ORDER = ["hook", "leer", "celulosicos", "seis_mil_trece", "siete_mil_dieciocho", "traccion", "humedad", "inox", "error_inox", "diametro", "regla_chapa", "ajuste", "matriz", "cierre"]
 TAIL = {"cierre": 1.6, "hook": .6, "humedad": .6}
 SC = []; _T = 0.0
 for sid in ORDER:
@@ -132,10 +133,139 @@ def section(c, t, ti, cx, y, w, depth, rgb=(255, 170, 80)):
     chalk_path(c, p, G(t, ti + .3, .7), rgb, 6); chalk_fill(c, p, G(t, ti + .5, .8), rgb, .35)
     b = skia.Path(); b.addOval(R(cx - w * .5, y - 26, cx + w * .5, y + 2)); chalk_path(c, b, G(t, ti + .2, .6), rgb, 5)
 
+
+# ================================================================== tomas dinámicas v2: monitor de arco, coches y cadenas
+def arcmon(c, t, T, box, mode="lowh", t0=0.0, a=1.0, period=4.2):
+    """mini monitor lateral: electrodo soldando sobre chapa. modos: deep slag lowh hot stuck burn thick"""
+    if a <= .01: return
+    l, tp, r, b = box; w, h = r - l, b - tp; tt = max(0.0, t - t0)
+    pth = skia.Path(); pth.addRoundRect(R(l, tp, r, b), 30, 30)
+    c.drawPath(pth, P((0, 0, 0), .45 * a, blur=22))
+    c.saveLayerAlpha(R(l - 6, tp - 6, r + 6, b + 6), int(255 * clamp(a))); c.clipPath(pth, True)
+    c.drawRect(R(l, tp, r, b), P((16, 18, 28)))
+    thick = mode == "thick"; burn = mode == "burn"
+    ys = tp + h * (.52 if thick else .66); th = (h * .40 if thick else (13 if burn else h * .22))
+    per = 7.5 if thick else period
+    mv = mode != "stuck"; ph = (tt % per) / per
+    x0 = l + w * .10; xe = (x0 + w * (.40 if thick else .76) * ph) if mv else l + w * .50
+    c.drawRect(R(l, ys, r, ys + th), P((104, 112, 132))); c.drawRect(R(l, ys, r, ys + 4), P((170, 178, 196)))
+    tipy = ys - (3 if mode == "stuck" else 11)
+    dd = dict(deep=h * .20, lowh=h * .11, slag=h * .08, hot=h * .14, thick=h * .05, burn=0).get(mode, h * .1)
+    if mv and not burn:
+        for x in range(int(x0), int(xe), 6):
+            heat = clamp(1 - (xe - x) / 210); cc = lerpc((150, 110, 100), (255, 150, 60), heat)
+            c.drawRect(R(x, ys, x + 6, ys + dd * (.7 + .3 * heat)), P(cc, .88))
+        c.drawOval(R(xe - 70, ys - 4, xe + 30, ys + dd * 1.15), P((255, 170, 70), .9))
+        LL.bead(c, x0, xe + .01, ys - 5, 1.0, slag=(.82 if mode == "slag" else 0))
+    if burn and mv:
+        c.drawRect(R(x0, ys - 3, xe, ys + th + 3), P((16, 18, 28)))
+        for xx in (x0, xe): pass
+        c.drawLine(x0, ys - 1, xe, ys - 1, P((255, 140, 50), .9, stroke=3)); c.drawLine(x0, ys + th + 1, xe, ys + th + 1, P((255, 140, 50), .9, stroke=3))
+        c.drawOval(R(xe - 60, ys - 8, xe + 20, ys + th + 10), P((255, 190, 90), .9))
+        for k in range(7):
+            ag = (tt * 1.6 + k / 7) % 1; yy = ys + th + 6 + 330 * ag * ag
+            c.drawCircle(xe - 20 + 16 * math.sin(k * 3.1), yy, 9 * (1 - .4 * ag), P((255, 170 - 80 * ag, 60), 1 - .8 * ag))
+    L = h * .62; ux, uy = -.55, -.835
+    tx, ty = xe, tipy; topx, topy = tx + ux * L, ty + uy * L
+    c.drawLine(tx, ty, topx, topy, P((175, 180, 196), stroke=6))
+    segs = 8
+    for i in range(segs):
+        s0, s1 = i / segs, (i + 1) / segs; hotk = clamp(1 - s0 * 1.5) if mode == "hot" else 0
+        cc = lerpc((190, 158, 118), (255, 70, 40), hotk)
+        c.drawLine(tx + ux * (L * s0 + 16), ty + uy * (L * s0 + 16), tx + ux * (L * s1 + 16), ty + uy * (L * s1 + 16), P(cc, stroke=17))
+    c.drawLine(topx, topy, topx + ux * 90, topy + uy * 90, P((40, 42, 52), stroke=30))
+    if mode == "stuck": arcon = math.sin(tt * 37) * math.sin(tt * 13) > .6
+    else: arcon = True
+    if arcon:
+        LL.arc_glow(c, tx, ty + 2, T, (255, 225, 170) if mode != "deep" else (230, 235, 255), 1.0, .75)
+        rate = dict(deep=48, lowh=34, slag=26, hot=64, stuck=10, burn=60, thick=22).get(mode, 30)
+        LL.sparks(c, tx, ty + 2, tt, rate=rate, seed=11, wind=0)
+    else: glow(c, tx, ty, 50, (255, 70, 40), .35)
+    if mode == "hot":
+        for k in range(5):
+            ag = (tt * 1.3 + k / 5) % 1; c.drawRect(R(tx + ux * L * .4 - 30 * ag + 14 * k, ty + uy * L * .4 + 260 * ag * ag, tx + ux * L * .4 - 30 * ag + 14 * k + 12, ty + uy * L * .4 + 260 * ag * ag + 8), P((200, 170, 130), 1 - ag))
+    c.restore()
+    rrect(c, l, tp, r, b, 30, P(WHITE, .14 * a, stroke=3))
+
+def car(c, x, y, face, t, T, pull=0.0, rgb=(210, 60, 60), seed=1):
+    """coche lateral de perfil; (x,y)=centro sobre el suelo; face=-1 mira a la izquierda; pull>0 vibra y gira ruedas"""
+    sh = pull * (3 * math.sin(t * 47 + seed) + 2 * math.sin(t * 29))
+    c.save(); c.translate(x + sh, y); c.scale(face, 1)
+    rrect(c, -180, -105, 180, -30, 24, P(rgb)); cab = skia.Path(); cab.moveTo(-90, -105); cab.lineTo(-55, -170); cab.lineTo(70, -170); cab.lineTo(115, -105); cab.close()
+    c.drawPath(cab, P(rgb)); c.drawPath(cab, P((20, 24, 36), .0))
+    w1 = skia.Path(); w1.moveTo(-72, -108); w1.lineTo(-48, -160); w1.lineTo(2, -160); w1.lineTo(2, -108); w1.close(); c.drawPath(w1, P((150, 200, 230)))
+    w2 = skia.Path(); w2.moveTo(14, -108); w2.lineTo(14, -160); w2.lineTo(62, -160); w2.lineTo(100, -108); w2.close(); c.drawPath(w2, P((150, 200, 230)))
+    c.drawRect(R(170, -95, 182, -70), P((255, 230, 150))); c.drawRect(R(-182, -90, -170, -70), P((200, 40, 40)))
+    c.drawRect(R(-182, -50, 182, -36), P((30, 32, 42)))
+    for wx in (-105, 110):
+        c.drawCircle(wx, -34, 40, P((22, 24, 30))); c.drawCircle(wx, -34, 20, P((170, 176, 190)))
+        ang = t * (40 if pull > 0 else 0) * 1.0
+        for k in range(5): c.drawLine(wx, -34, wx + 18 * math.cos(ang + k * 1.2566), -34 + 18 * math.sin(ang + k * 1.2566), P((90, 96, 110), stroke=4))
+    c.restore()
+    if pull > 0:                                    # humo de goma y polvo detrás
+        for k in range(6):
+            ag = (t * 1.5 + k / 6 + seed * .13) % 1
+            c.drawCircle(x - face * (190 + 70 * ag) + 8 * math.sin(k), y - 20 - 50 * ag, 20 + 40 * ag, P((210, 205, 195), .5 * (1 - ag) * pull))
+
+def chain(c, p0, p1, T, k=1.0):
+    n = 16; dx, dy = (p1[0] - p0[0]), (p1[1] - p0[1]); L = math.hypot(dx, dy); ang = math.degrees(math.atan2(dy, dx))
+    for i in range(int(n * k)):
+        f = (i + .5) / n; cx, cy = p0[0] + dx * f, p0[1] + dy * f; ln = L / n
+        c.save(); c.translate(cx, cy); c.rotate(ang)
+        if i % 2: c.drawOval(R(-ln * .42, -6, ln * .42, 6), P((160, 168, 184), stroke=5, style=1) if False else P((160, 168, 184)))
+        else: rrect(c, -ln * .5, -9, ln * .5, 9, 8, P((120, 128, 146), stroke=5))
+        c.restore()
+
+def barra(c, x0, x1, y, h, frac, rgb, lab, val, a=1.0):
+    if a <= .01: return
+    rrect(c, x0 - 8, y - 8, x1 + 8, y + h + 8, 20, P((14, 16, 26), .8 * a))
+    rrect(c, x0, y, x1, y + h, 14, P((50, 54, 70), a))
+    if frac > .005: rrect(c, x0, y, lerp(x0, x1, clamp(frac)), y + h, 14, P(rgb, a))
+    text(c, lab, x0 + 14, y + h * .5 + 14, font("black", 34), WHITE, a, stroke=7)
+    text(c, val, x1 - 14, y + h * .5 + 14, font("black", 40), WHITE, a, align="r", stroke=8)
+
+def sc_traccion(c, t, T, dur):
+    tpl, ttr, tvei, tdos, tco, ten, tca, tro = wt("pletina"), wt("tracción"), wt("veinte"), wt("Dos"), wt("coches"), wt("enganchados"), wt("cadenas"), wt("romperían")
+    PX, PY = 2250, 1150
+    cam = Cam([(0, PX, 1040, 1.55), (tvei, PX, 1030, 1.35), (tdos + .2, PX, 1000, .98), (tro, PX + 10, 1000, 1.02), (dur, PX + 20, 1005, 1.06)], shake=4, seed=17)
+    pull = clamp((t - tco - .8) / .8) if t > tco else 0.0
+    def world(c):
+        LL.set_exterior(c, T, wind=.4)
+        kc = eo(clamp((t - tco) / 1.0)) if t > tdos else 0
+        xl = lerp(800, 1560, kc) if t > tdos else -900; xr = lerp(3700, 2940, kc) if t > tdos else 5000
+        eyeL, eyeR = (PX - 255, PY), (PX + 255, PY)
+        if t > tco:
+            car(c, xl, FLOOR - 18, -1, t, T, pull, (210, 60, 60), 1); car(c, xr, FLOOR - 18, 1, t, T, pull, (60, 110, 200), 2)
+            if t > ten: 
+                kk = clamp((t - ten) / .6)
+                chain(c, (xl + 185, FLOOR - 70), eyeL, T, kk); chain(c, (xr - 185, FLOOR - 70), eyeR, T, kk)
+        # pletina con la unión soldada
+        ps = pop(t, .15, .4) if t >= .15 else 0
+        c.save(); c.translate(PX, PY); c.scale(max(.001, ps), max(.001, ps))
+        rrect(c, -250, -22, 0, 22, 4, P((130, 138, 158))); rrect(c, 0, -22, 250, 22, 4, P((130, 138, 158)))
+        c.drawRect(R(-250, -22, 250, -14), P((190, 196, 212), .8))
+        for ex in (-228, 228): c.drawCircle(ex, 0, 11, P((20, 22, 30))); c.drawCircle(ex, 0, 17, P((200, 205, 220), stroke=4, style=1) if False else P((90, 96, 112), .0))
+        gl = .5 + .5 * math.sin(T * 5)
+        c.drawRect(R(-16, -26, 16, 26), P(lerpc((120, 126, 140), (255, 150, 60), .55 + .2 * gl)))
+        glow(c, 0, 0, 120, (255, 150, 60), .25)
+        c.restore()
+        if t > .8 and t < tvei:
+            c.drawLine(PX, PY + 70, PX, PY + 26, P((255, 255, 255), .9, stroke=5)); text(c, "UNIÓN SOLDADA", PX, PY + 120, font("black", 44), (255, 210, 140), 1, align="c", stroke=9)
+    with_cam(c, cam, t, world)
+    pill(c, t, "PLETINA 10 × 50 mm  +  SOLDADURA 7018", tpl, tdos - .1, ORANGE, 960, 170, 44)
+    pill(c, t, "DOS COCHES TIRANDO CON CADENAS", tdos, tro + 1.4, ORANGE, 960, 170, 44)
+    kb = eo(clamp((t - tvei + .2) / .5))
+    barra(c, 380, 1540, 250, 64, 1.0 if t > tvei else 0, (110, 210, 140), "RESISTE EL CORDÓN", "> 20 t", kb)
+    kc2 = clamp((t - tco) / 1.2)
+    barra(c, 380, 1540, 335, 64, .12 * kc2 * (1 + .08 * math.sin(t * 9)) if t > tco else 0, (255, 160, 90), "TIRAN LOS 2 COCHES", "≈ 2–3 t", eo(clamp((t - tco + .2) / .5)))
+    if t > tro:
+        k = pop(t, tro, .35); c.save(); c.translate(960, 560); c.scale(k, k); text(c, "NO SE ROMPE", 0, 0, font("black", 100), (150, 235, 160), 1, align="c", stroke=14); c.restore()
+
 def sc_hook(c, t, T, dur):
     tt13, t18, t10, tpo, tpe, tpr, tco = wt("trece"), wt("dieciocho"), wt("diez"), wt("poros"), wt("pegado"), wt("próximos"), wt("casi")
     X = [2230, 2750, 3270]; N = ["6013", "7018", "6010"]; TI = [tt13, t18, t10]
     def draw(c, t, T):
+        arcmon(c, t, T, (2060, 430, 3440, 980), "deep", 0, 1 - G(t, tt13 - .5, .4), period=3.0)
         for x, n, ti in zip(X, N, TI):
             k = G(t, ti - .5, .7); chalk_rect(c, x - 200, 520, x + 200, 700, k)
             chalk_text(c, n, x, 640, 110, G(t, ti - .3, .5), YEL, align="c")
@@ -160,7 +290,7 @@ def sc_leer(c, t, T, dur):
         chalk_text(c, "70", 2290, 640, 150, G(t, ti_all - .2, .4), YEL)
         chalk_text(c, "1", 2590, 640, 150, G(t, tpo - .6, .3), GRN_C)
         chalk_text(c, "8", 2680, 640, 150, G(t, tre - .6, .3), BLU)
-        rows = [(te, "E", "electrodo", CHALK, 760), (t7, "70", "resistencia mínima 70 ksi (≈ 480 MPa)", YEL, 840),
+        rows = [(te, "E", "electrodo", CHALK, 760), (t7, "70", "resistencia a la tracción: mínimo 70 ksi (≈ 480 MPa)", YEL, 840),
                 (tpo, "1", "todas las posiciones  ·  2 = plano y horizontal", GRN_C, 920), (tre, "18", "revestimiento + corriente", BLU, 1000)]
         for ti, k_, txt, rgb, y in rows:
             chalk_text(c, k_, 2080, y, 44, G(t, ti, .3), rgb); chalk_text(c, "→  " + txt, 2200, y, 40, G(t, ti + .2, .8), GRY)
@@ -176,6 +306,7 @@ def sc_celulosicos(c, t, T, dur):
     def draw(c, t, T):
         title(c, t, "CELULÓSICOS  6010 · 6011", tce, 470, 44, YEL, 2650)
         clist(c, t, it, 2080, 590, 100, 42, check_x=2900)
+        arcmon(c, t, T, (3010, 400, 3490, 710), "deep", tpe - 1.6, G(t, tpe - 1.6, .5), period=3.4)
         section(c, t, tpe - .4, 3230, 780, 190, 120)
         chalk_text(c, "PENETRA A FONDO", 3230, 960, 38, G(t, tpe, .5), (255, 170, 80), align="c")
         for i in range(5):
@@ -189,7 +320,8 @@ def sc_seis_mil_trece(c, t, T, dur):
     def draw(c, t, T):
         chalk_text(c, "6013", 2200, 490, 70, G(t, tn, .5), YEL)
         chalk_text(c, "el de quien empieza", 2480, 490, 36, G(t, tn + .8, .8), GRY)
-        clist(c, t, it, 2080, 610, 100, 40, check_x=3150)
+        clist(c, t, it, 2080, 610, 100, 40, check_x=2800)
+        arcmon(c, t, T, (2900, 430, 3490, 840), "slag", tsu - .5, G(t, tsu - .5, .5), period=3.6)
         section(c, t, tpe - .3, 3300, 960, 150, 28)
     seq = [(tn, (2230, 470))] + [(x[1], (2120, 596 + i * 100)) for i, x in enumerate(it)]
     board_scene(c, t, T, dur, draw, seq, cam=wide(dur))
@@ -203,7 +335,8 @@ def sc_siete_mil(c, t, T, dur):
     def draw(c, t, T):
         chalk_text(c, "7018", 2200, 490, 70, G(t, tn, .5), YEL)
         chalk_text(c, "el de las estructuras", 2480, 490, 36, G(t, tn + .8, .8), GRY)
-        clist(c, t, it, 2080, 610, 86, 40, check_x=3100)
+        clist(c, t, it, 2080, 610, 86, 40, check_x=2760)
+        arcmon(c, t, T, (2960, 430, 3490, 800), "lowh", thi - .5, G(t, thi - .5, .5), period=3.6)
         chalk_rect(c, 2300, 960, 3200, 1010, G(t, tex - .2, .8), RED_C, 6)
         chalk_text(c, "¡TIENE QUE ESTAR SECO!", 2750, 998, 38, G(t, tex + .3, .6), RED_C, align="c")
     seq = [(tn, (2230, 470))] + [(x[1], (2120, 596 + i * 86)) for i, x in enumerate(it)] + [(tse, (2750, 980))]
@@ -246,8 +379,9 @@ def sc_inox(c, t, T, dur):
         chalk_text(c, "→  inox tipo 304", 2900, 580, 46, G(t, tcu, .6), GRY)
         chalk_text(c, "revestimiento rutilo", 2150, 730, 42, G(t, tru, .6), GRY)
         chalk_text(c, "L", 2160, 900, 90, G(t, tca - .5, .4), GRN_C); chalk_text(c, "= poco carbono", 2260, 900, 46, G(t, tca, .6), GRY)
-        chalk_text(c, "cordón resistente a la corrosión", 2150, 990, 38, G(t, tco, .8), GRN_C); chalk_check(c, 3350, 975, G(t, tco + .7, .3), ok=True, s=.8)
+        chalk_text(c, "cordón resistente a la corrosión", 2150, 990, 38, G(t, tco, .8), GRN_C); chalk_check(c, 2900, 975, G(t, tco + .7, .3), ok=True, s=.8)
         q = skia.Path(); q.addCircle(2185, 880, 55); chalk_path(c, q, G(t, tca, .5), GRN_C, 5)
+        arcmon(c, t, T, (2960, 640, 3490, 940), "lowh", tru - .5, G(t, tru - .5, .5), period=3.8)
     seq = [(tin, (2450, 570)), (tru, (2400, 720)), (tca, (2190, 880)), (tco, (2600, 980))]
     board_scene(c, t, T, dur, draw, seq, cam=wide(dur))
 
@@ -283,16 +417,11 @@ def sc_regla_chapa(c, t, T, dur):
     def draw(c, t, T):
         title(c, t, "REGLA: ELECTRODO ≤ CHAPA", tre, 470, 44, YEL, 2750)
         p = skia.Path(); p.moveTo(2750, 540); p.lineTo(2752, 1000); chalk_path(c, p, G(t, tre + .3, .6), CHALK, 5)
-        # izquierda: chapa fina + electrodo grueso -> agujero
-        hline(c, 2100, 2680, 800, G(t, tfi - .3, .6), CHALK, 7)
-        q = skia.Path(); q.addOval(R(2290, 780, 2420, 830)); chalk_path(c, q, G(t, tag, .5), RED_C, 7)
-        p = skia.Path(); p.moveTo(2300, 560); p.lineTo(2360, 770); chalk_path(c, p, G(t, tfi, .6), YEL, 22)
-        chalk_text(c, "CHAPA FINA", 2390, 890, 38, G(t, tfi, .4), GRY, align="c"); chalk_text(c, "AGUJERO", 2390, 940, 38, G(t, tag, .4), RED_C, align="c")
+        arcmon(c, t, T, (2080, 520, 2700, 900), "burn", tfi - .8, G(t, tfi - .8, .5), period=3.2)
+        chalk_text(c, "CHAPA FINA", 2390, 960, 38, G(t, tfi, .4), GRY, align="c"); chalk_text(c, "AGUJERO", 2390, 1010, 38, G(t, tag, .4), RED_C, align="c")
         chalk_check(c, 2610, 700, G(t, tag + .3, .3), ok=False, s=1.2)
-        # derecha: chapa gorda + electrodo fino -> tarda
-        chalk_rect(c, 2830, 770, 3420, 850, G(t, tgo - .3, .6), CHALK, 6)
-        p = skia.Path(); p.moveTo(3100, 570); p.lineTo(3140, 760); chalk_path(c, p, G(t, tfn, .6), YEL, 8)
-        chalk_text(c, "CHAPA GORDA", 3130, 905, 38, G(t, tgo, .4), GRY, align="c"); chalk_text(c, "TARDA Y FUNDE MAL", 3130, 955, 34, G(t, tta, .4), RED_C, align="c")
+        arcmon(c, t, T, (2800, 520, 3440, 900), "thick", tgo - .8, G(t, tgo - .8, .5))
+        chalk_text(c, "CHAPA GORDA", 3130, 960, 38, G(t, tgo, .4), GRY, align="c"); chalk_text(c, "TARDA Y FUNDE MAL", 3130, 1010, 34, G(t, tta, .4), RED_C, align="c")
         chalk_check(c, 3350, 700, G(t, tta + .3, .3), ok=False, s=1.2)
     seq = [(tre, (2750, 450)), (tfi, (2330, 700)), (tag, (2350, 800)), (tgo, (3130, 810)), (tfn, (3120, 680)), (tta, (3130, 930))]
     board_scene(c, t, T, dur, draw, seq, cam=wide(dur))
@@ -303,17 +432,10 @@ def sc_ajuste(c, t, T, dur):
     def draw(c, t, T):
         title(c, t, "¿CUÁNTA CORRIENTE?", tse, 470, 44, YEL, 2750)
         p = skia.Path(); p.moveTo(2750, 540); p.lineTo(2752, 1000); chalk_path(c, p, G(t, tse + .3, .6), CHALK, 5)
-        hline(c, 2100, 2680, 900, G(t, tse, .6))
-        p = skia.Path(); p.moveTo(2300, 560); p.lineTo(2400, 890); chalk_path(c, p, G(t, tpe - .5, .6), YEL, 14)
-        chalk_text(c, "SE PEGA", 2390, 980, 46, G(t, tpe, .4), BLU, align="c")
-        chalk_text(c, "el arco se corta", 2560, 700, 36, G(t, tco, .5), GRY, align="c")
-        chalk_text(c, "FALTA", 2200, 530, 46, G(t, tfa, .4), BLU)
-        hline(c, 2820, 3400, 900, G(t, tse, .6))
-        p = skia.Path(); p.moveTo(3030, 560); p.lineTo(3100, 860); chalk_path(c, p, G(t, tro - .5, .6), RED_C, 16)
-        glow(c, 3070, 720, 70, (255, 80, 60), .25 * G(t, tro, .6))
-        for i in range(3):
-            k = G(t, tde + .15 * i, .4); q = skia.Path(); q.addCircle(3150 + 40 * i, 780 + 40 * i + 12 * math.sin(T * 5 + i), 12); chalk_path(c, q, k, (214, 140, 80), 6)
-        chalk_text(c, "AL ROJO", 3120, 980, 46, G(t, tro, .4), RED_C, align="c")
+        chalk_text(c, "FALTA", 2200, 520, 46, G(t, tfa, .4), BLU)
+        arcmon(c, t, T, (2080, 560, 2700, 930), "stuck", tpe - 1.0, G(t, tpe - 1.0, .5))
+        arcmon(c, t, T, (2800, 560, 3440, 930), "hot", tro - 1.0, G(t, tro - 1.0, .5), period=3.4)
+        chalk_text(c, "AL ROJO", 3120, 1000, 46, G(t, tro, .4), RED_C, align="c")
         chalk_text(c, "SOBRA", 2900, 530, 46, G(t, tso, .4), RED_C)
     seq = [(tse, (2750, 460)), (tpe, (2400, 880)), (tco, (2390, 800)), (tro, (3070, 780)), (tde, (3190, 800))]
     board_scene(c, t, T, dur, draw, seq, cam=wide(dur))
@@ -356,7 +478,7 @@ def sc_cierre(c, t, T, dur):
     if t > dur - .6: c.drawRect(R(0, 0, LW, LH), P((0, 0, 0), (t - (dur - .6)) / .6))
 
 FN = {"hook": sc_hook, "leer": sc_leer, "celulosicos": sc_celulosicos, "seis_mil_trece": sc_seis_mil_trece, "siete_mil_dieciocho": sc_siete_mil,
-      "humedad": sc_humedad, "inox": sc_inox, "error_inox": sc_error_inox, "diametro": sc_diametro, "regla_chapa": sc_regla_chapa, "ajuste": sc_ajuste,
+      "traccion": sc_traccion, "humedad": sc_humedad, "inox": sc_inox, "error_inox": sc_error_inox, "diametro": sc_diametro, "regla_chapa": sc_regla_chapa, "ajuste": sc_ajuste,
       "matriz": sc_matriz, "cierre": sc_cierre}
 
 SURF = skia.Surface(LW, LH)
