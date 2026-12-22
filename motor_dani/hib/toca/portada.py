@@ -1,6 +1,7 @@
 import sys; sys.path.insert(0,"/home/claude/video/hib"); sys.argv=["x","n"]; exec(open("/home/claude/video/hib/toca/video.py").read())
 im=cv2.imread("/home/claude/video/b3d/bib/t_cov/p000.jpg"); im=cv2.warpAffine(im,np.float32([[1,0,0],[0,1,-230]]),(W,H),borderMode=cv2.BORDER_REPLICATE); a,s,c=lienzo(im)
 p=skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(0,0),skia.Point(0,700)],[skia.Color(4,7,16,235),skia.Color(4,7,16,0)])); c.drawRect(skia.Rect(0,0,W,700),p)
+c.drawRect(skia.Rect(0,1420,W,H),skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(0,1420),skia.Point(0,1685)],[skia.Color(8,10,20,0),skia.Color(8,10,20,255)])))
 tx(c,"SI TOCAS EL BAÑO",W/2,400,108,WHITE); tx(c,"PARA",W/2,560,190,YEL)
 for i,(ok,y) in enumerate(((False,1180),(True,1180))):
     x=270 if i==0 else 810; c.save(); c.translate(x,1400); R_=190; c.drawCircle(0,10,R_+10,PT((0,0,0),.6,blur=16)); c.drawCircle(0,0,R_,PT((24,30,48))); q=skia.Path(); q.addCircle(0,0,R_); c.save(); c.clipPath(q,True); c.rotate(0)
