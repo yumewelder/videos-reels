@@ -1,0 +1,12 @@
+id: toca_tungsteno
+duracion_max: 45
+gancho: "¿Has tocado el baño con el tungsteno? Para."
+planos:
+- {id: hook, voz: ["¿Has tocado el baño con el tungsteno?", "Para ahí, no sigas soldando."]}
+- {id: punta, voz: ["Mira la punta: se le ha pegado metal,", "y por eso el arco baila."]}
+- {id: dentro, voz: ["Y ojo, que puede quedar un trocito de tungsteno dentro del cordón.", "En la radiografía sale como un punto blanco."]}
+- {id: fix1, voz: ["Primero, corta la parte sucia de la punta."]}
+- {id: fix2, voz: ["Luego afila a lo largo, nunca en círculo,", "y con una muela solo para tungsteno."]}
+- {id: fix3, voz: ["Y sanea el cordón con la radial antes de continuar."]}
+- {id: evitar, voz: ["Para que no te pase, apoya bien la mano", "y deja dos o tres milímetros hasta la pieza."]}
+- {id: cierre, voz: ["Guárdalo para la próxima vez.", "¿Cuántas veces lo tocas tú al día?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

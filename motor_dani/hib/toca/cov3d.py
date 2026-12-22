@@ -1,0 +1,3 @@
+import sys; sys.argv=["c","100","24","x"]; exec(open("/home/claude/video/b3d/clips.py").read().rsplit('if __name__=="__main__":',1)[0]); O="/home/claude/video/hib/toca/cv/"
+hideall(); place(None); tiglight(); hd=.35; px=hd-.36; PT.pose(hd,dep=.05,tint=1.,decay=.35); TG.pose((px,0,.40),-28); BB.hide_render=False; BB.scale=(.25,.24,.29); BB.location=(px-.03,0,.50); heatz(BB,lambda z:.72-.14*z); tarc((px,0,.34),.05,3.,1.,.22,1.5)
+camset((-1.2,-6.6,2.3),(.10,0,.80),62,4.5,(px,-.2,.4)); key.data.energy=1300; bpy.context.view_layer.update(); m=cam.matrix_world.inverted(); json.dump(dict(view=[list(r) for r in m],lens=cam.data.lens,arcs=INFO["arcs"],rate=0,gas=None,shot="c"),open(O+"00000.json","w")); S.render.filepath=O+"00000.png"; bpy.ops.render.render(write_still=True)
