@@ -27,3 +27,8 @@ add(ld("ding_acierto"),B+5.10,.6); add(ld("ding_acierto"),F+1.45,.32); add(ld("w
 for i in range(3): add(ld("clic_contador"),F+.05+.09*i,.5); add(ld("clic_contador"),F+1.65+.12*i,.5)
 v,s0=sf.read("voz.wav"); v=resample_poly(v,2,1)[:N]; v=np.pad(v,(0,N-len(v)))
 sf.write("sfx.wav",np.clip(m[:N],-1,1).astype(np.float32),SR); sf.write("voz48.wav",v.astype(np.float32),SR); print(TOT,abs(m).max(),abs(v).max())
+# Mención fija de la guía en la cola de la tabla (el rótulo sale en ficha+5.9)
+from kokoro_onnx import Kokoro
+k=Kokoro("/home/claude/voces/kokoro-v1.0.onnx","/home/claude/voces/voices-v1.0.bin"); st=.5*k.get_voice_style("am_adam")+.5*k.get_voice_style("em_alex")
+g,_=k.create("Tienes la guía gratis en mi perfil.",voice=st,speed=1.12,lang="es"); q=np.where(abs(g)>.006)[0]; g=g[max(0,q[0]-800):q[-1]+1200]; g=resample_poly(g,2,1)
+rms=lambda x:np.sqrt(np.mean(x[abs(x)>.02]**2)); g*=rms(v)/rms(g); i=int((F+5.88)*SR); print("guia",len(g)/SR,"fin",i/SR+len(g)/SR); n=min(len(g),N-i); v[i:i+n]+=g[:n]; sf.write("voz48.wav",np.clip(v,-1,1).astype(np.float32),SR)

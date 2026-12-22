@@ -19,7 +19,7 @@ planos:
 - {id: a45, voz: ["El A, a cuarenta y cinco. El arco va a tirones y la punta se pega con más facilidad.", "Por dentro, el cordón queda abombado y apenas entra en la chapa."]}
 - {id: c120, voz: ["El C, a ciento veinte. La varilla se pone al rojo, salpica,", "y el baño se come los bordes. Eso son mordeduras."]}
 - {id: b80, voz: ["El B, a ochenta. Arco corto y estable. Entra en la chapa,", "y al picar la escoria, sale un cordón parejo."]}
-- {id: ficha, voz: ["¿Cuál te sale a ti? Aquí tienes la tabla del seis mil trece.", "Mándasela al que siempre lo pega."]}
+- {id: ficha, voz: ["¿Cuál te sale a ti? Aquí tienes la tabla del seis mil trece.", "Mándasela al que siempre lo pega.", "Tienes la guía gratis en mi perfil."]}
 notas_a_contrastar:
 - Rangos 6013 orientativos (fichas ESAB, Lincoln Omnia 46); 2,0 50-70; 2,5 70-90; 3,2 100-125; manda la caja
 - Pocos amperios es UNA causa de que se pegue; a 45 A penetra muy poco, no "nada"

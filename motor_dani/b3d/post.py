@@ -64,6 +64,7 @@ def addsp(L,x,y,r,col,k):
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); VIG=np.clip(1.06-.42*(((xx-W/2)/(W*.78))**2+((yy-H*.48)/(H*.68))**2),.45,1)
 VIG*= (1-.42*np.clip(1-yy/470,0,1)**1.2)*(1-.50*np.clip((yy-1380)/380,0,1)); VIGU=cv2.merge([(VIG*255).astype(np.uint8)]*3)
 GR=[np.repeat(np.random.default_rng(i).normal(0,2.6,(H,W,1)).astype(np.int16),3,2) for i in range(4)]
+KNEE=np.array([i if i<150 else 150+(i-150)*.72 for i in range(256)],np.uint8)
 def fx(im,f):
     T=f/FPS; I=IN[f]; s=seg(f); q=4; small=np.zeros((H//q,W//q,3),np.float32); sp=np.zeros((H,W,3),np.uint8)
     for k,a in I["arcs"].items():
@@ -78,8 +79,8 @@ def fx(im,f):
         a=proj(I,spos(S,x)); b=proj(I,spos(S,max(0,x-.034))); l=x/S[4]; br=(1-l)**.7
         c=(int((40+150*(1-l)**2)*br),int((130+110*(1-l))*br),int(255*br)); w=max(1,int(round(S[5]*a[2]*.0115)))
         if all(abs(v)<6000 for v in(*a[:2],*b[:2])): cv2.line(sp,(int(a[0]*8),int(a[1]*8)),(int(b[0]*8),int(b[1]*8)),c,w,cv2.LINE_AA,3)
-    im=cv2.add(im,sp); sm=cv2.resize(im,(W//q,H//q),interpolation=cv2.INTER_AREA).astype(np.float32); th=np.clip(sm-185,0,70)*2.4
-    glow=cv2.GaussianBlur(th,(0,0),5)*.36+cv2.GaussianBlur(th,(0,0),20)*.46+small+cv2.GaussianBlur(cv2.resize(sp,(W//q,H//q),interpolation=cv2.INTER_AREA).astype(np.float32),(0,0),4)*1.6
+    arcon=any(a[3]>.02 for a in I['arcs'].values()); im=cv2.add(im if arcon or s in(0,) else cv2.LUT(im,KNEE),sp); sm=cv2.resize(im,(W//q,H//q),interpolation=cv2.INTER_AREA).astype(np.float32); th=np.clip(sm-185,0,70)*2.4
+    th*=1. if arcon else .25; glow=cv2.GaussianBlur(th,(0,0),5)*.36+cv2.GaussianBlur(th,(0,0),20)*.46+small+cv2.GaussianBlur(cv2.resize(sp,(W//q,H//q),interpolation=cv2.INTER_AREA).astype(np.float32),(0,0),4)*1.6
     g=cv2.resize(np.clip(glow,0,255).astype(np.uint8),(W,H),interpolation=cv2.INTER_LINEAR); return 255-cv2.multiply(255-im,255-g,scale=1/255.)
 F=lambda s,k="black":font(k,s)
 def tx(c,s,x,y,sz,col=WHITE,a=1.,al="c",st=None,k="black"):
@@ -166,7 +167,7 @@ def ov(c,f):
             if k>0:
                 for w,cl in((14,(6,9,18)),(7,GREEN)):
                     z=PT(cl,1,stroke=w); m=(p[1]+q[1])/2; y0,y1=m+(p[1]-m)*k,m+(q[1]-m)*k; c.drawLine(p[0],y0,p[0],y1,z); c.drawLine(p[0]-24,y0,p[0]+24,y0,z); c.drawLine(p[0]-24,y1,p[0]+24,y1,z)
-                pill(c,"2–3 mm",p[0]+150,(p[1]+q[1])/2,50,GREEN,(10,30,18),pop(t,1.2))
+                pill(c,"2–3 mm",min(p[0]+150,925),(p[1]+q[1])/2,50,GREEN,(10,30,18),pop(t,1.2))
         if 2.35<=t<3.88 and t>2.6:
             hd=.55+.26*(t-2.35); a=proj(I,(hd-.75,-.01,0)); b=proj(I,(hd-.75,-.01,-.205)); k=eo((t-2.62)/.25)
             for w,cl in((15,(6,9,18)),(8,GREEN)):
@@ -193,7 +194,7 @@ def ficha(c,t,T):
         c.drawString("Ø "+d,112-40*(1-k),yy+8,F(68),PT((16,20,34),a*k)); w=F(80).measureText(r); c.drawString(r,968-w+40*(1-k),yy+12,F(80),PT((214,92,0),a*k))
     s="Orientativo: manda lo que ponga la caja"; f=F(35,"bold"); c.drawString(s,540-f.measureText(s)/2,1290,f,PT((70,76,92),a)); c.restore()
     pill(c,"GUÁRDALA",300,1410,64,YEL,(16,20,34),pop(t,2.3)*(1+.03*math.sin(t*6)*(t>2.7)))
-    if t>3.9: pill(c,"MÁNDASELA AL QUE SIEMPRE LO PEGA",420,1520,36,(16,20,34),WHITE,pop(t,3.96))
+    if t>3.9: pill(c,"MÁNDASELA AL QUE SIEMPRE LO PEGA",392,1520,31,(16,20,34),WHITE,pop(t,3.96))
     if t>5.9: pill(c,"Guía gratis en mi perfil",330,1610,36,ORANGE,(16,20,34),pop(t,5.9))
     if t>2: sticker(c,"explicar" if t<3.9 else "senalar",t,935,1790+560*(1-eo((t-2.0)/.4)),.80,face=-1)
 def frame(f):
