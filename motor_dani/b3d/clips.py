@@ -159,9 +159,9 @@ def e_escoria(t,T):
     k=eo(t/D); camset((lerp(3.9,.4,k),lerp(-7.2,-5.6,k),lerp(3.4,2.6,k)),(shk*nz(T*30,1)+lerp(-.35,0,k),0,.10+shk),lerp(52,58,k),3.8,(0,-.2,.2)); key.data.energy=1150; rim.data.energy=700; rim.data.color=(1,.78,.58); aim(rim,(lerp(5,-6,ss(t,1.9,4)),7,6),(0,0,0))
 def tiglight(): rim.data.color=(.35,.60,1); rim.data.energy=750; key.data.energy=900; fill.data.energy=260
 def t_aporte(t,T):
-    place(None); tiglight(); per=.80; c=(t/per)%1; n=int(t/per); hd=.10+.30*per*(n+ss(c,.45,1.))-.1; dab=ss(c,.10,.28)*(1-ss(c,.36,.58)); k=CX(t)
-    PT.pose(hd,dep=.055*(1-dab*.6),tint=1.,decay=.30); px=hd-.36; TG.pose((px,0,.42)); tarc((px,0,.42),.05,T); filler((px+lerp(.98,.40,dab),-.05,lerp(.30,.12,dab)),hot=.35+.65*dab)
-    g=clamp((c-.24)/.10); FD.hide_render=not(.27<c<.40); FD.scale=[.085*(1-g*.7)]*3; FD.location=(px+.38-.10*g,-.05,.11-.05*g)
+    place(None); tiglight(); per=.80; c=(t/per)%1; n=int(t/per); hd=.10+.30*per*(n+ss(c,.45,1.))-.1; dab=ss(c,.08,.28)*(1-ss(c,.42,.62)); k=CX(t)
+    PT.pose(hd,dep=.055*(1-dab*.6),tint=1.,decay=.30); px=hd-.36; TG.pose((px,0,.42)); tarc((px,0,.42),.05,T); filler((px+lerp(.98,.31,dab),-.05,lerp(.30,.10,dab)),hot=.35+.65*dab)
+    g=clamp((c-.24)/.10); FD.hide_render=True; FD.scale=[.085*(1-g*.7)]*3; FD.location=(px+.38-.10*g,-.05,.11-.05*g)
     camset((lerp(-1.8,-.9,k),-8.0,lerp(4.5,3.9,k)),(px*.55+.12,0,.80),lerp(64,72,k),3.4,(px,-.3,.2)); INFO["rate"]=0
 def t_contam(t,T):
     place(None); tiglight(); k=CX(t); hd=.25+.14*min(t,2.6); px=hd-.36; dip=ss(t,1.05,1.22)*(1-ss(t,1.40,1.75)); up=ss(t,2.65,3.25); bad=t>1.4; tz=.42-.44*dip+1.0*up; on=1. if t<1.18 else 0 if t<1.42 else (0 if t>2.65 else (.95 if nz(T*8,2)>.28 else .25)); cool=math.exp(-max(0,t-2.65)/.45); wx=(.30*(nz(T*6,7)-.5)*2) if bad else 0
@@ -192,7 +192,7 @@ def m_poros(t,T):
     INFO["gas"]=dict(o=[px,0,.3],tilt=-14,ri=.90,rc=.45,z1=1.5,z0=1.2,k=float(1-ss(t,.7,1.1)),wind=float(ss(t,.15,.55)),sec=0.)
     q=ss(t,1.6,3.9); camset((lerp(-3.0,-1.1,q),lerp(-8.8,-5.6,q),lerp(3.6,4.7,q)),(lerp(.25,.95,q),0,lerp(.95,.12,q)),lerp(58,62,q),3.8,(lerp(px,.95,q),-.2,.2))
 C=dict(e_corto=e_corto,e_largo=e_largo,e_pegado=e_pegado,e_escoria=e_escoria,t_aporte=t_aporte,t_contam=t_contam,t_colores=t_colores,t_corte=t_corte,m_arco=m_arco,m_poros=m_poros)
-FAST=dict(e_pegado=[(.85,1.4),(1.55,4.)],e_escoria=[(.5,2.75)],t_contam=[(1.0,1.8)],t_aporte=[],m_poros=[(2.7,3.6)])
+FAST=dict(e_pegado=[(.85,1.4),(1.55,4.)],e_escoria=[(.5,2.75)],t_contam=[(1.0,1.8)],t_aporte=[(.8*i+.04,.8*i+.52) for i in range(5)],m_poros=[(2.7,3.6)])
 def need(c): return [f for f in range(N) if f%2==0 or f==N-1 or any(a<=f/30<=b for a,b in FAST.get(c,[]))]
 def render(c,f,p):
     t=f/30+1e-4; hideall(); C[c](t,t+ {"e":3,"t":11,"m":23}[c[0]]); bpy.context.view_layer.update(); m=cam.matrix_world.inverted()

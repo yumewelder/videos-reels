@@ -15,6 +15,7 @@ def info(f):
     k=(f-a)/(b-a); m=lambda x,y:x+(y-x)*k; o=dict(A); o["view"]=[[m(x,y) for x,y in zip(r,q)] for r,q in zip(A["view"],B["view"])]; o["lens"]=m(A["lens"],B["lens"]); o["rate"]=m(A["rate"],B["rate"]); o["arcs"]={q:[m(x,y) for x,y in zip(A["arcs"][q],B["arcs"].get(q,A["arcs"][q]))] for q in A["arcs"]}
     if A["gas"] and B["gas"]: o["gas"]={q:(m(A["gas"][q],B["gas"][q]) if q!="o" else [m(x,y) for x,y in zip(A["gas"]["o"],B["gas"]["o"])]) for q in A["gas"]}
     return o
+if ID[0]=='x': END=max(J)+1
 IN=[info(f) for f in range(END)]
 def proj(I,p):
     v=I["view"]; x,y,z=[v[i][0]*p[0]+v[i][1]*p[1]+v[i][2]*p[2]+v[i][3] for i in range(3)]; k=H/2*I["lens"]/18/max(1e-3,-z); return W/2+x*k,H/2-y*k,k
