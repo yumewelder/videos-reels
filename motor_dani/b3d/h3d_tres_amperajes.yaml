@@ -1,0 +1,25 @@
+id: h3d_tres_amperajes
+tipo: muestra híbrida 3D (Blender + rótulos 2D)
+duracion_max: 36
+gancho: "MISMO ELECTRODO, 3 AMPERAJES · ¿CUÁL ESTÁ BIEN?"
+base: 6013 de 2,5 mm, cordón sobre chapa de 6 mm, posición plana, misma velocidad
+tomas:
+- plano: hook
+  escena: banco en gradas; tres chapas A (delante), B y C con la letra pintada; arcos encendidos en el fotograma 1; cámara avanza 8 %
+- plano: a45
+  escena: macro lateral; arco a tirones, se apaga, punta pegada y naranja a gris; tirón levanta la chapa; Dani pegatina con careta bajada; corte transversal
+- plano: c120
+  escena: mismo encuadre; varilla medio gastada y al rojo, salpicaduras; corte con mordeduras de décimas, sin perforar
+- plano: b80
+  escena: mismo encuadre, cota 2-3 mm; corte longitudinal en vivo; piqueta y escoria gris fuera
+- plano: ficha
+  escena: tres cortes juntos y tabla 6013 quieta >= 4 s; Dani pegatina
+planos:
+- {id: hook, voz: ["Mismo electrodo, tres amperajes. Solo uno está bien."]}
+- {id: a45, voz: ["El A, a cuarenta y cinco. El arco va a tirones y la punta se pega con más facilidad.", "Por dentro, el cordón queda abombado y apenas entra en la chapa."]}
+- {id: c120, voz: ["El C, a ciento veinte. La varilla se pone al rojo, salpica,", "y el baño se come los bordes. Eso son mordeduras."]}
+- {id: b80, voz: ["El B, a ochenta. Arco corto y estable. Entra en la chapa,", "y al picar la escoria, sale un cordón parejo."]}
+- {id: ficha, voz: ["¿Cuál te sale a ti? Aquí tienes la tabla del seis mil trece.", "Mándasela al que siempre lo pega."]}
+notas_a_contrastar:
+- Rangos 6013 orientativos (fichas ESAB, Lincoln Omnia 46); 2,0 50-70; 2,5 70-90; 3,2 100-125; manda la caja
+- Pocos amperios es UNA causa de que se pegue; a 45 A penetra muy poco, no "nada"
