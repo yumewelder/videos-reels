@@ -15,7 +15,7 @@ def info(f):
     k=(f-a)/(b-a); m=lambda x,y:x+(y-x)*k; o=dict(A); o["view"]=[[m(x,y) for x,y in zip(r,q)] for r,q in zip(A["view"],B["view"])]; o["lens"]=m(A["lens"],B["lens"]); o["rate"]=m(A["rate"],B["rate"]); o["arcs"]={q:[m(x,y) for x,y in zip(A["arcs"][q],B["arcs"].get(q,A["arcs"][q]))] for q in A["arcs"]}
     if A["gas"] and B["gas"]: o["gas"]={q:(m(A["gas"][q],B["gas"][q]) if q!="o" else [m(x,y) for x,y in zip(A["gas"]["o"],B["gas"]["o"])]) for q in A["gas"]}
     return o
-if ID[0]=='x': END=max(J)+1
+if ID[0]=='x' and not ST: END=max(J)+1
 IN=[info(f) for f in range(END)]
 def proj(I,p):
     v=I["view"]; x,y,z=[v[i][0]*p[0]+v[i][1]*p[1]+v[i][2]*p[2]+v[i][3] for i in range(3)]; k=H/2*I["lens"]/18/max(1e-3,-z); return W/2+x*k,H/2-y*k,k
@@ -34,7 +34,10 @@ for f in range(END):
     for k,a in I["arcs"].items():
         if a[3]<=.02 or not I["rate"]: continue
         for _ in range(rng.poisson(I["rate"]*max(a[3],.5)/FPS*1.25)):
-            hot=I.get("spread",1); th=rng.uniform(0,2*math.pi); v=rng.uniform(1.2,4.2)*hot; el=rng.uniform(.15,1.25); SPK.append((f/FPS+rng.uniform(0,1/FPS),0,a[:3],(v*math.cos(th)*math.cos(el),v*math.sin(th)*math.cos(el)*.6-.4,v*math.sin(el)),rng.uniform(.25,.75)*hot,rng.uniform(.5,1.2),.02))
+            hot=I.get("spread",1); D_=I.get("dir")
+            if k=="S" and D_:
+                e=D_[3]; q=rng.uniform(.45,1.15); SPK.append((f/FPS+rng.uniform(0,1/FPS),0,a[:3],(D_[0]*q+rng.normal(0,e*.5),D_[1]*q+rng.normal(0,e),D_[2]*q+rng.normal(0,e)),rng.uniform(.15,.55),rng.uniform(.35,.85)*I.get("sl",1),I.get("gz",.02))); continue
+            th=rng.uniform(0,2*math.pi); v=rng.uniform(1.2,4.2)*hot; el=rng.uniform(.15,1.25); SPK.append((f/FPS+rng.uniform(0,1/FPS),0,a[:3],(v*math.cos(th)*math.cos(el),v*math.sin(th)*math.cos(el)*.6-.4,v*math.sin(el)),rng.uniform(.25,.75)*hot,rng.uniform(.5,1.2),.02))
 def spos(s,x):
     p,v=s[2],s[3]; g=8.5; z=p[2]+v[2]*x-.5*g*x*x; gz=s[6]
     if z<gz:
@@ -62,10 +65,11 @@ def gasline(g,i,T):
         P.append((X,g["o"][1]-.05,Z,1. if g.get("sec") or z<g["z0"]-.02 else 0.))
     return P,math.sin(math.pi*clamp(u))**.6
 def fx(im,f):
-    T=f/FPS; I=IN[f]; q=4; small=np.zeros((H//q,W//q,3),np.float32); sp=np.zeros((H,W,3),np.uint8); g=I.get("gas"); arcon=any(a[3]>.02 for a in I["arcs"].values())
+    T=f/FPS; I=IN[f]; q=4; small=np.zeros((H//q,W//q,3),np.float32); sp=np.zeros((H,W,3),np.uint8); g=I.get("gas"); arcon=any(a[3]>.02 for k,a in I["arcs"].items() if k!="S")
     for k,a in I["arcs"].items():
         if a[3]<=.02: continue
         x,y,sc=proj(I,a[:3]); tig=k=="T"; fl=(.94+.1*nz(T*17,5) if tig else .8+.4*nz(T*23,ord(k)))*a[3]
+        if k=="S": addsp(small,x/q,y/q,sc*.55/q,(255,150,50),.55*fl); addsp(small,x/q,y/q,sc*.16/q,(255,225,160),.8*fl); continue
         if not tig:
             for i in range(9):
                 ag=(T*.55+i/9)%1; px,py,_=proj(I,(a[0]-.25*ag+.28*math.sin(i*2.1+T*1.1)*ag,a[1]+.2,a[2]+.25+2.6*ag)); addsp(small,px/q,py/q,(.28+.75*ag)*sc/q,(120,132,150),.12*(1-ag)*min(1,ag*5)*a[3])
