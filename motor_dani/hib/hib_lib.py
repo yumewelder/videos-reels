@@ -94,3 +94,5 @@ def sonido(d,ev,tot,bucles=()):
 def mezcla(d,mudo,out,semilla):
     D=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",mudo])); subprocess.run(["python3","/home/claude/video/v7/ambient.py",d+"/mus.wav",str(D),str(semilla)],check=True); x=open("/home/claude/video/b3d/mix.sh").read(); f=x[x.index('"[1:a]')+1:x.index('[a]"')+3]
     subprocess.run(["ffmpeg","-y","-loglevel","error","-i",mudo,"-i",d+"/voz48.wav","-i",d+"/sfx.wav","-i",d+"/mus.wav","-filter_complex",f,"-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",out],check=True)
+    q=subprocess.run(["python3","/home/claude/videos-reels/herramientas/qa_fluidez.py",out],capture_output=True,text=True).stdout.strip(); print(q)
+    if q.startswith("REVISAR"): raise SystemExit("Fotogramas repetidos: no entregar este vídeo")
