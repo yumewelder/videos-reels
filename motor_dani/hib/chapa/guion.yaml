@@ -1,0 +1,12 @@
+id: chapa_fina
+duracion_max: 45
+gancho: "¿Se te agujerea la chapa fina?"
+planos:
+- {id: hook, voz: ["¿Se te agujerea la chapa fina?", "No es mala mano, es demasiado calor."]}
+- {id: porque, voz: ["Una chapa gruesa reparte el calor.", "La fina no puede: el metal fundido crece, se hunde y se cae."]}
+- {id: fino, voz: ["Primero, cambia a un electrodo más fino", "y baja los amperios."]}
+- {id: ligero, voz: ["Segundo, no te pares: avanza ligero y con el arco corto."]}
+- {id: tramos, voz: ["Tercero, suelda a tramos cortos y salteados,", "y deja que enfríe entre uno y otro."]}
+- {id: cobre, voz: ["Y un truco: sujeta una pletina de cobre por detrás.", "Se lleva el calor y aguanta el baño."]}
+- {id: arreglo, voz: ["¿Ya tienes el agujero? Deja enfriar y ciérralo con puntos, desde el borde hacia el centro."]}
+- {id: cierre, voz: ["Guárdalo para tu próxima chapa.", "¿A cuántos amperios la sueldas tú?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

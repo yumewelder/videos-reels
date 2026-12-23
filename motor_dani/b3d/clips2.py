@@ -189,7 +189,7 @@ def g_caudal(t,T):
     place(None); k=CX(t); show(*GSET); x=max(0,t-.62); op=ss(t,.45,1.8); lv=op*(1-.0)+(.16*math.exp(-max(0,t-1.55)*1.9)*math.sin((t-1.55)*6.5) if t>1.55 else 0); BAL.location=(TX,0,1.62+1.62*lv+.022*(nz(T*5,1)-.5)*op*2); BAL.rotation_euler=(T*3*op,0,T*7*op); KNB.rotation_euler=(0,R(-250)*op,0); NE.rotation_euler=(0,-R(225-190)+R(4)*(nz(T*3,2)-.5)*op-R(3)*op,0)
     camset((lerp(-1.9,1.1,ss(t,0,4)),lerp(-11.4,-9.6,k),lerp(3.6,3.1,k)),(lerp(-.02,.22,k),0,lerp(2.62,2.70,k)),lerp(62,62,k),7,(TX-.3,-.3,2.5)); aim(key,(-5,-8,8),(0,0,2.5)); key.data.energy=1000; aim(rim,(5,6,7),(0,0,2.5)); rim.data.energy=800; fill.location=(6,-7,4); fill.data.energy=300
 C=dict(e_cebar=e_cebar,e_agujero=e_agujero,t_afilar=t_afilar,t_sin_gas=t_sin_gas,m_hilo_largo=m_hilo_largo,d_grieta=d_grieta,d_deforma=d_deforma,p_pasadas=p_pasadas,r_radial=r_radial,g_caudal=g_caudal)
-FAST=dict(e_cebar=[(.4,1.5)],e_agujero=[(1.8,2.8)],p_pasadas=[])
+FAST=dict(e_cebar=[(.4,1.5)],e_agujero=[(1.8,2.8)],p_pasadas=[(0,4)])
 def render(c,f,p):
     t=f/30+1e-4; hideall(); fill.location=(6,-7,3)
     for o in MG.all: o.location=(0,0,0)

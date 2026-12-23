@@ -1,0 +1,12 @@
+id: tuberia_tig
+duracion_max: 45
+gancho: "Así se ve por dentro un tubo mientras lo sueldan"
+planos:
+- {id: hook, voz: ["Así se ve un tubo por dentro mientras lo sueldan.", "Y lo que pasa aquí decide si la soldadura vale."]}
+- {id: bisel, voz: ["Todo empieza con la radial: un bisel en cada borde,", "para que el calor llegue hasta el fondo."]}
+- {id: montaje, voz: ["Luego se juntan, dejando dos o tres milímetros de separación,", "y se fijan con unos puntos."]}
+- {id: raiz, voz: ["La primera pasada es la raíz, la más delicada.", "La varilla entra a toques y el metal asoma por dentro."]}
+- {id: dentro, voz: ["Ojo, si es inox, el tubo se llena de argón.", "Sin ese gas, la raíz se oxida y sale rugosa."]}
+- {id: corte, voz: ["Después viene el relleno, capa a capa."]}
+- {id: peinado, voz: ["Y al final el peinado, moviendo la antorcha de lado a lado."]}
+- {id: cierre, voz: ["Guárdalo para tu primer tubo.", "¿Te atreverías con uno?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

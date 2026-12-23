@@ -1,0 +1,13 @@
+id: pasadas
+duracion_max: 45
+gancho: "¿Cuántas pasadas lleva esto?"
+planos:
+- {id: hook, voz: ["¿Cuántas pasadas lleva esta soldadura? Cuéntalas."], cola: .9}
+- {id: opciones, voz: ["¿Una, tres o cinco?"], cola: 1.5}
+- {id: raiz, voz: ["Son cinco, y cada una tiene su trabajo.", "La primera une los dos lados por el fondo: es la raíz."]}
+- {id: relleno, voz: ["Las tres del medio son el relleno, que va subiendo capa a capa."]}
+- {id: peinado, voz: ["Y la última es el peinado, la que se ve."]}
+- {id: porque, voz: ["¿Y por qué no llenarlo de una vez?", "Porque con tanto metal junto los lados no funden bien, y quedan huecos dentro."]}
+- {id: escoria, voz: ["Ojo, entre pasada y pasada, pica y cepilla.", "Si no, la escoria se queda atrapada."]}
+- {id: depende, voz: ["El número no es fijo: cuanto más gruesa la chapa, más pasadas."]}
+- {id: cierre, voz: ["¿Habías acertado? Cuéntamelo en comentarios.", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

@@ -25,7 +25,16 @@
 | p_pasadas | bisel en V que se llena con 5 pasadas (una cada 0,72 s desde 0,1 s) | raíz, relleno, peinado, bisel | arco_soldadura_loop |
 | r_radial | la radial deja el cordón a ras | amoladora, discos, acabado | radial_corte |
 | g_caudal | se abre la llave (0,45-1,8 s) y sube la bola del caudalímetro (sin números) | litros de gas, regulador | gas_siseo_loop |
+| u_dentro | desde dentro del tubo: la raíz asoma y da la vuelta | raíz, purga, tubería | arco_soldadura_loop + gas_siseo_loop |
+| u_bisel | la radial hace el bisel en el borde del tubo | preparación, bisel, radial | radial_corte |
+| u_montaje | el tubo entra hasta la separación (1,0 s) y tres puntos (1,35 / 2,15 / 2,95 s) | separación, punteado | arco_encendido_zap |
+| u_raiz | TIG: tobera apoyada en el bisel, varilla a toques, raíz | raíz, varilla | arco_soldadura_loop |
+| u_corte | tubo cortado: bisel, y raíz, relleno y peinado (1,1 / 2,0 / 2,9 s) | sección, pasadas | - |
+| u_peinado | la antorcha va de lado a lado y deja los colores del inox | peinado, colores | arco_soldadura_loop |
+| u_final | tubo terminado, la cámara lo rodea | cierre, resultado | - |
+| c_tramos | chapa fina soldada a saltos: orden 1-3-5-2-4, cada 0,74 s | deformación, chapa fina | arco_encendido_zap |
+| c_cobre | chapa fina con pletina de cobre debajo | respaldo, chapa fina | arco_soldadura_loop |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py` y `clips2.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py` y `clips3.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
