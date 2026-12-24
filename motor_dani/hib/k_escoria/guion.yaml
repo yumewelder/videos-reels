@@ -1,5 +1,6 @@
 id: k_escoria
 planos:
-- {id: a, voz: ["Sube el volumen."], cola: 2.2}
-- {id: b, voz: ["Esa costra protegía el cordón mientras se enfriaba."], cola: .9}
-- {id: c, voz: ["Y debajo, esto."], cola: 1.0}
+- {id: a, voz: ["Sube el volumen."], cola: 3.0}
+- {id: b, voz: ["Esa costra protegía el cordón mientras se enfriaba."], cola: 1.2}
+- {id: g, voz: ["Espera un poco antes de picar, y ponte gafas, que salta."], cola: .5}
+- {id: c, voz: ["Y debajo, esto."], cola: 1.8}

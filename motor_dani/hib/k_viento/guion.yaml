@@ -1,5 +1,6 @@
 id: k_viento
 planos:
-- {id: preg, voz: ["¿Qué le pasa a este cordón?"], cola: 1.75}
-- {id: resp, voz: ["Mira el gas. Se lo está llevando el viento."], cola: .25}
-- {id: fin, voz: ["Tapa la corriente de aire, y vuelve a mirar."], cola: .25}
+- {id: preg, voz: ["¿Qué le pasa a este cordón?"], cola: 2.7}
+- {id: resp, voz: ["Mira el gas.", "Tiene que tapar el baño, y el viento se lo lleva."], cola: .5}
+- {id: porq, voz: ["Entra aire, y salen los poros."], cola: .6}
+- {id: fin, voz: ["Tapa la corriente, y sale limpio.", "¿Lo habías acertado?"], cola: 1.1}

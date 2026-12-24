@@ -1,5 +1,6 @@
 id: k_ab
 planos:
-- {id: preg, voz: ["¿Cuál suelda mejor, la A o la B?"], cola: 1.75}
-- {id: resp, voz: ["La A. El hilo sale unos diez milímetros."], cola: .2}
-- {id: fin, voz: ["En la otra sale demasiado, salpica y entra menos."], cola: .5}
+- {id: preg, voz: ["¿Cuál suelda mejor, la A o la B?"], cola: 2.7}
+- {id: resp, voz: ["La A. El hilo sale unos diez milímetros.", "El arco va estable."], cola: .5}
+- {id: fin, voz: ["En la otra sale demasiado.", "El hilo se calienta, salpica y entra menos."], cola: .5}
+- {id: sol, voz: ["Acerca la pistola, y listo.", "¿Cuál habías dicho?"], cola: 1.0}

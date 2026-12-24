@@ -1,6 +1,6 @@
 id: k_dentro
 planos:
-- {id: preg, voz: ["Por fuera, este cordón parece bueno."], cola: .2}
-- {id: corte, voz: ["Vamos a cortarlo."], cola: .7}
-- {id: resp, voz: ["No ha entrado. Está pegado encima."], cola: .3}
-- {id: fin, voz: ["Con más amperios, entra así."], cola: .8}
+- {id: preg, voz: ["Por fuera, este cordón parece bueno.", "¿Tú te fiarías?"], cola: 1.2}
+- {id: corte, voz: ["Vamos a cortarlo."], cola: 1.1}
+- {id: resp, voz: ["No ha entrado. Está pegado encima.", "Con un golpe fuerte, se puede soltar."], cola: .5}
+- {id: fin, voz: ["Le faltaban amperios.", "Con más calor, entra así."], cola: 1.2}

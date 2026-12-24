@@ -1,11 +1,11 @@
 """historias de ~10 s: pregunta, respuesta y «en el último reel». Zona libre: 250 px arriba y 340 abajo"""
 from extra3 import *
 def marca(c): pill(c,"TIPS DANI",W/2,285,40,ORANGE,DARK)
-def cuenta3(c,t,t0,x,y,r=120):
+def cuenta3(c,t,t0,x,y,r=120,p=.45):
     """cuenta atrás 3-2-1"""
     u=t-t0
-    if 0<=u<1.35:
-        n=3-int(u/.45); q=(u%.45)/.45; c.drawCircle(x,y,r,PT((0,0,0),.55,blur=14)); c.drawCircle(x,y,r,PT(DARK)); c.drawArc(skia.Rect(x-r+12,y-r+12,x+r-12,y+r-12),-90,360*(1-u/1.35),False,PT(ORANGE,1,stroke=18)); ts(c,str(n),x,y+r*.42,r*1.2*(1.25-.25*eo(q*3)),WHITE)
+    if 0<=u<3*p:
+        n=3-int(u/p); q=(u%p)/p; c.drawCircle(x,y,r,PT((0,0,0),.55,blur=14)); c.drawCircle(x,y,r,PT(DARK)); c.drawArc(skia.Rect(x-r+12,y-r+12,x+r-12,y+r-12),-90,360*(1-u/(3*p)),False,PT(ORANGE,1,stroke=18)); ts(c,str(n),x,y+r*.42,r*1.2*(1.25-.25*eo(q*3)),WHITE)
 def final(clip,l1,l2,t0c=0.,kw={}):
     def f(t,P):
         im=oscuro(clip.frame(clamp(t0c+.45*t,0,clip.dur-.05),zoom=1.08+.015*t,**kw),.5)
