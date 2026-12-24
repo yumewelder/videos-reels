@@ -36,8 +36,9 @@ for f in range(END):
         for _ in range(rng.poisson(I["rate"]*max(a[3],.5)/FPS*1.25)):
             hot=I.get("spread",1); D_=I.get("dir")
             if k=="S" and D_:
-                e=D_[3]; q=rng.uniform(.45,1.15); SPK.append((f/FPS+rng.uniform(0,1/FPS),0,a[:3],(D_[0]*q+rng.normal(0,e*.5),D_[1]*q+rng.normal(0,e),D_[2]*q+rng.normal(0,e)),rng.uniform(.15,.55),rng.uniform(.35,.85)*I.get("sl",1),I.get("gz",.02))); continue
-            th=rng.uniform(0,2*math.pi); v=rng.uniform(1.2,4.2)*hot; el=rng.uniform(.15,1.25); SPK.append((f/FPS+rng.uniform(0,1/FPS),0,a[:3],(v*math.cos(th)*math.cos(el),v*math.sin(th)*math.cos(el)*.6-.4,v*math.sin(el)),rng.uniform(.25,.75)*hot,rng.uniform(.5,1.2),.02))
+                e=D_[3]; q=rng.uniform(.45,1.15); SPK.append((f/FPS+rng.uniform(0,1/FPS),0,a[:3],(D_[0]*q+rng.normal(0,e*.5),D_[1]*q+rng.normal(0,e),D_[2]*q+rng.normal(0,e)),rng.uniform(*(I.get("dur") or (.15,.55))),rng.uniform(.35,.85)*I.get("sl",1),I.get("gz",.02))); continue
+            th=rng.uniform(0,2*math.pi); v=rng.uniform(1.2,4.2)*hot; el=rng.uniform(.15,1.25); V_=(v*math.cos(th)*math.cos(el),v*math.sin(th)*math.cos(el)*.6-.4,v*math.sin(el)); M_=I.get("rot"); V_=tuple(sum(M_[i][j]*V_[j] for j in range(3)) for i in range(3)) if M_ else V_
+            SPK.append((f/FPS+rng.uniform(0,1/FPS),0,a[:3],V_,rng.uniform(.25,.75)*hot*(1.5 if M_ else 1),rng.uniform(.5,1.2),I.get("gz",.02) if M_ or I.get("gz",.02)<0 else .02))
 def spos(s,x):
     p,v=s[2],s[3]; g=8.5; z=p[2]+v[2]*x-.5*g*x*x; gz=s[6]
     if z<gz:
@@ -46,10 +47,13 @@ def spos(s,x):
 def sprite(r):
     y,x=np.mgrid[-r:r+1,-r:r+1]/r; d=np.sqrt(x*x+y*y); return np.clip(1-d,0,1)**2.2+.9*np.exp(-(d/.10)**2)
 SP=sprite(256).astype(np.float32)
-def addsp(L,x,y,r,col,k):
+def addsp(L,x,y,r,col,k,SP=SP):
     r=int(max(3,r)); x=int(x);y=int(y); s=cv2.resize(SP,(2*r+1,2*r+1)); x0,y0=x-r,y-r; a0,b0=max(0,x0),max(0,y0); a1,b1=min(L.shape[1],x+r+1),min(L.shape[0],y+r+1)
     if a1<=a0 or b1<=b0: return
     q=s[b0-y0:b1-y0,a0-x0:a1-x0,None]*np.array(col[::-1],np.float32)*k; L[b0:b1,a0:a1]=np.clip(L[b0:b1,a0:a1]+q,0,255)
+def nube(i):
+    n=cv2.GaussianBlur(np.random.default_rng(i).normal(0,1,(257,257)).astype(np.float32),(0,0),26); n=(n-n.min())/(n.max()-n.min()); m=cv2.GaussianBlur(np.random.default_rng(i+9).normal(0,1,(257,257)).astype(np.float32),(0,0),11); m=(m-m.min())/(m.max()-m.min()); y,x=np.mgrid[-1:1:257j,-1:1:257j]; d=np.sqrt(x*x+y*y); return (np.clip(1-d*d,0,1)**1.6*np.clip((.65*n+.35*m-.25)*1.9,0,1.2)).astype(np.float32)
+NUB=[nube(i) for i in range(8)]; _y,_x=np.mgrid[-1:1:257j,-1:1:257j]; BOL=(np.clip(1-_x*_x-_y*_y,0,1)**2).astype(np.float32)
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); VIG=np.clip(1.06-.42*(((xx-W/2)/(W*.78))**2+((yy-H*.48)/(H*.68))**2),.45,1); VIGU=cv2.merge([(VIG*255).astype(np.uint8)]*3)
 GR=[np.repeat(np.random.default_rng(i).normal(0,2.2,(H,W,1)).astype(np.int16),3,2) for i in range(4)]
 KN=np.array([i if i<150 else 150+(i-150)*.72 for i in range(256)],np.uint8)
@@ -74,6 +78,16 @@ def fx(im,f):
             for i in range(9):
                 ag=(T*.55+i/9)%1; px,py,_=proj(I,(a[0]-.25*ag+.28*math.sin(i*2.1+T*1.1)*ag,a[1]+.2,a[2]+.25+2.6*ag)); addsp(small,px/q,py/q,(.28+.75*ag)*sc/q,(120,132,150),.12*(1-ag)*min(1,ag*5)*a[3])
         addsp(small,x/q,y/q,sc*(1.45 if tig else 1.5)/q,(135,185,255) if tig else (150,190,255),(.46 if tig else .52)*fl); addsp(small,x/q,y/q,sc*.36/q,(225,238,255),(.55 if tig else .8)*fl)
+    if I.get("humo") and I["humo"][3]>.01:
+        hx,hy,hz,hk=I["humo"]; h_=lambda n:(math.sin(n*91.7+3)*43758.5453)%1
+        for i in range(110):
+            ag=(T*.36*(.8+.4*h_(i))+h_(i+300))%1; sw=.35*ag+.10; px,py,sc=proj(I,(hx+sw*(1.5*(h_(i+77)-.5)+.9*math.sin(ag*5+T*1.3+h_(i)*1.5))+.35*ag,hy+.3*(h_(i+9)-.5),hz+4.4*ag**.85)); rr=(.24+1.05*ag)*sc/q
+            addsp(small,px/q,py/q,rr,(205,210,214),.21*hk*(1-ag)**.9*min(1,ag*6)*(.6+.8*h_(i+50)),NUB[i%8])
+    if I.get("llama") and I["llama"][3]>.01:
+        lx,ly,lz_,lk=I["llama"]; h_=lambda n:(math.sin(n*57.3+1)*43758.5453)%1
+        for i in range(150):
+            j=i%3; X0,s0=((0,1.),(-.62,.62),(.58,.72))[j]; ag=(T*1.45*(.75+.5*h_(i))+h_(i+40))%1; w=.80*s0*(1-ag)**1.1*(.35+.65*min(1,ag*5)); sway=.16*ag*math.sin(T*7+j*2+ag*5); px,py,sc=proj(I,(lx+X0*lk+w*(h_(i+9)-.5)+sway,ly+.2*(h_(i+5)-.5),lz_+2.3*s0*lk*ag*(.55+.6*h_(i+3))))
+            addsp(small,px/q,py/q,(.36*(1-ag)**.8+.07)*s0*lk*sc/q,(255,int(150-95*ag),int(45*(1-ag)**2)),.23*(1-ag)**.5*min(1,ag*8+.3)*lk,BOL)
     for S in SPK:
         x=T-S[0]
         if x<0 or x>S[4]: continue
