@@ -1,0 +1,10 @@
+id: amperios_electrodo
+duracion_max: 45
+gancho: "¿Cuántos amperios le pongo?"
+planos:
+- {id: hook, voz: ["¿Cuántos amperios le pongo? Todos hemos dudado.", "Si pones pocos, se pega. Si te pasas, se pone rojo."]}
+- {id: promesa, voz: ["Hay una cuenta muy fácil, pero antes mira la caja."]}
+- {id: tabla, voz: ["El de dos y medio va de sesenta a noventa.", "El de tres con dos, de noventa a ciento treinta.", "Y el de cuatro, de ciento veinte a ciento ochenta."]}
+- {id: cuenta, voz: ["¿No tienes la caja? Multiplica los milímetros por treinta.", "Con uno de tres con dos, empiezas en noventa y seis."]}
+- {id: cordon, voz: ["Y desde ahí, sube poco a poco mirando el cordón.", "Si queda alto y estrecho, te falta. Si muerde los bordes, te sobra."]}
+- {id: cierre, voz: ["Guárdalo para tu próximo electrodo.", "¿Qué diámetro usas más?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

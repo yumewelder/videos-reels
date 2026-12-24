@@ -1,0 +1,10 @@
+id: ciclo_trabajo
+duracion_max: 45
+gancho: "Tu máquina se para sola a mitad de cordón"
+planos:
+- {id: hook, voz: ["Estás soldando y la máquina se para sola.", "No está rota, se está protegiendo."]}
+- {id: placa, voz: ["La respuesta está en su placa: doscientos amperios, sesenta por ciento."]}
+- {id: reloj, voz: ["Quiere decir que, de cada diez minutos, puedes soldar seis.", "Los otros cuatro, tiene que enfriarse."]}
+- {id: baja, voz: ["Si bajas los amperios, aguanta más.", "Esa misma máquina, a ciento cincuenta, puede soldar sin parar."]}
+- {id: trampa, voz: ["Y aquí está la trampa al comprar.", "Otra máquina también dice doscientos amperios, pero al veinte por ciento.", "Con esa solo sueldas dos minutos de cada diez."]}
+- {id: cierre, voz: ["Guárdalo antes de comprar una.", "¿Qué porcentaje pone en la tuya?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

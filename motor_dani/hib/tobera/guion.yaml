@@ -1,0 +1,11 @@
+id: tobera_litros
+duracion_max: 45
+gancho: "El número de tu tobera te dice cuántos litros poner"
+planos:
+- {id: hook, voz: ["El número de tu tobera te dice cuántos litros de gas poner.", "Al final te enseño la cuenta."]}
+- {id: boca, voz: ["Ese número es el ancho de la boca, en dieciseisavos de pulgada.", "La del seis mide nueve milímetros y medio, y la del ocho, casi trece."]}
+- {id: estrecha, voz: ["La estrecha te deja ver y llegar a las esquinas."]}
+- {id: ancha, voz: ["Una más ancha cubre mejor el cordón con gas."]}
+- {id: cuenta, voz: ["¿Y los litros? Empieza por el mismo número.", "Con la del seis, seis litros por minuto. Con la del ocho, ocho."]}
+- {id: ajuste, voz: ["Si el cordón sale gris, sube un par de litros.", "Pero no te pases, porque demasiado gas hace remolinos y mete aire."]}
+- {id: cierre, voz: ["Guárdalo para cuando cambies de tobera.", "¿Qué número usas tú?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}
