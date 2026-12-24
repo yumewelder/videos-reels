@@ -1,0 +1,5 @@
+id: k_viento
+planos:
+- {id: preg, voz: ["¿Qué le pasa a este cordón?"], cola: 1.75}
+- {id: resp, voz: ["Mira el gas. Se lo está llevando el viento."], cola: .25}
+- {id: fin, voz: ["Tapa la corriente de aire, y vuelve a mirar."], cola: .25}

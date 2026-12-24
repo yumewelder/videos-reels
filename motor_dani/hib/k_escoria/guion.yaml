@@ -1,0 +1,5 @@
+id: k_escoria
+planos:
+- {id: a, voz: ["Sube el volumen."], cola: 2.2}
+- {id: b, voz: ["Esa costra protegía el cordón mientras se enfriaba."], cola: .9}
+- {id: c, voz: ["Y debajo, esto."], cola: 1.0}
