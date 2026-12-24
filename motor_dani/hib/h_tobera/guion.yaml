@@ -1,0 +1,5 @@
+id: h_tobera
+planos:
+- {id: preg, voz: ["¿Cuántos litros le pones a la tobera del seis?"], cola: 1.3}
+- {id: resp, voz: ["Empieza por seis."], cola: .7}
+- {id: fin, voz: ["La tabla entera la tienes en el último reel."], cola: 1.2}

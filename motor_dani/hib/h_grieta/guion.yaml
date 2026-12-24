@@ -1,0 +1,5 @@
+id: h_grieta
+planos:
+- {id: preg, voz: ["Aquí hay una grieta.", "¿La ves?"], cola: 1.5}
+- {id: resp, voz: ["Apaga la luz, y mira."], cola: 1.0}
+- {id: fin, voz: ["Cómo se hace, en el último reel."], cola: 1.3}
