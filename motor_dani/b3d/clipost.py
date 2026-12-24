@@ -79,10 +79,12 @@ def fx(im,f):
                 ag=(T*.55+i/9)%1; px,py,_=proj(I,(a[0]-.25*ag+.28*math.sin(i*2.1+T*1.1)*ag,a[1]+.2,a[2]+.25+2.6*ag)); addsp(small,px/q,py/q,(.28+.75*ag)*sc/q,(120,132,150),.12*(1-ag)*min(1,ag*5)*a[3])
         addsp(small,x/q,y/q,sc*(1.45 if tig else 1.5)/q,(135,185,255) if tig else (150,190,255),(.46 if tig else .52)*fl); addsp(small,x/q,y/q,sc*.36/q,(225,238,255),(.55 if tig else .8)*fl)
     if I.get("humo") and I["humo"][3]>.01:
-        hx,hy,hz,hk=I["humo"]; h_=lambda n:(math.sin(n*91.7+3)*43758.5453)%1
-        for i in range(110):
-            ag=(T*.36*(.8+.4*h_(i))+h_(i+300))%1; sw=.35*ag+.10; px,py,sc=proj(I,(hx+sw*(1.5*(h_(i+77)-.5)+.9*math.sin(ag*5+T*1.3+h_(i)*1.5))+.35*ag,hy+.3*(h_(i+9)-.5),hz+4.4*ag**.85)); rr=(.24+1.05*ag)*sc/q
-            addsp(small,px/q,py/q,rr,(205,210,214),.21*hk*(1-ag)**.9*min(1,ag*6)*(.6+.8*h_(i+50)),NUB[i%8])
+        hx,hy,hz,hk=I["humo"]; h_=lambda n:(math.sin(n*91.7+3)*43758.5453)%1; hum=np.zeros((H//q,W//q,3),np.float32); luz=np.zeros((H//q,W//q,3),np.float32)
+        for i in range(150):
+            ag=(T*.30*(.8+.4*h_(i))+h_(i+300))%1; sw=.62*ag+.07; px,py,sc=proj(I,(hx+sw*(1.7*(h_(i+77)-.5)+.8*math.sin(ag*4+T*1.1+h_(i)*2.2))+.25*ag,hy+.3*(h_(i+9)-.5),hz+4.6*ag**.9)); rr=(.20+1.15*ag)*sc/q
+            k_=60*hk*(1-ag)**.7*min(1,ag*9)*(.5+h_(i+50)); addsp(hum,px/q,py/q,rr,(1,1,1),k_,NUB[i%8]); addsp(luz,px/q-rr*.18,py/q+rr*.22*(1-2*(ag>.35)),rr*.8,(1,1,1),k_,NUB[(i+3)%8])
+        hum=cv2.GaussianBlur(hum,(0,0),1.5); luz=cv2.GaussianBlur(luz,(0,0),3); al=(.88*(1-np.exp(-hum[...,:1]/95))); tn=np.clip(170+62*luz[...,:1]/(hum[...,:1]+12),135,236); al=cv2.resize(cv2.GaussianBlur(al,(0,0),2),(W,H),interpolation=cv2.INTER_CUBIC)[...,None]; tn=cv2.resize(cv2.GaussianBlur(tn.astype(np.float32),(0,0),2),(W,H),interpolation=cv2.INTER_CUBIC)[...,None]
+        im=np.clip(im*(1-al)+al*tn*np.array([1.02,1.,.97],np.float32),0,255).astype(np.uint8)
     if I.get("llama") and I["llama"][3]>.01:
         lx,ly,lz_,lk=I["llama"]; h_=lambda n:(math.sin(n*57.3+1)*43758.5453)%1
         for i in range(150):
