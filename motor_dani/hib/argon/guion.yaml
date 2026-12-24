@@ -1,0 +1,10 @@
+id: exceso_argon
+duracion_max: 45
+gancho: "Abres más el argón y sale peor"
+planos:
+- {id: hook, voz: ["Si el cordón sale negro, abres más el argón.", "Y a veces, sale todavía peor."]}
+- {id: poco, voz: ["Con poco gas, el aire entra por los lados."]}
+- {id: mucho, voz: ["Pero con demasiado, el chorro hace remolinos.", "Y esos remolinos meten aire en el baño."]}
+- {id: cuanto, voz: ["¿Cuánto pongo entonces? Mira el número de tu tobera.", "Con una del seis, entre seis y ocho litros.", "Con una del ocho, entre ocho y once."]}
+- {id: siguenegro, voz: ["¿Y si sigue negro? No subas más.", "Busca una corriente de aire, o una fuga en la manguera."]}
+- {id: cierre, voz: ["Guárdalo para ajustar tu caudal.", "¿Cuántos litros usas tú?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

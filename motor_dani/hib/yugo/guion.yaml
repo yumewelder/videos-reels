@@ -1,0 +1,11 @@
+id: particulas_magneticas
+duracion_max: 60
+gancho: "Aquí hay una grieta. Apaga la luz"
+planos:
+- {id: hook, voz: ["Aquí hay una grieta, y no se ve.", "Apaga la luz, y mira."]}
+- {id: promesa, voz: ["El truco es un imán y polvo de hierro."]}
+- {id: campo, voz: ["El yugo magnetiza la pieza de lado a lado.", "Donde hay una grieta, el campo se escapa.", "Y el polvo se amontona justo ahí."]}
+- {id: verde, voz: ["Este polvo brilla con luz ultravioleta, por eso la grieta sale verde."]}
+- {id: trampa, voz: ["Pero tiene trampa.", "Si la grieta va en la misma dirección que el campo, no aparece.", "Por eso se pasa dos veces, girando el yugo noventa grados."]}
+- {id: limite, voz: ["Y solo sirve si el imán se pega.", "En aluminio, por ejemplo, no funciona."]}
+- {id: cierre, voz: ["Guárdalo para cuando te toque una inspección.", "¿Habías visto este ensayo?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

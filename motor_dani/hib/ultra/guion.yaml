@@ -1,0 +1,12 @@
+id: ultrasonidos
+duracion_max: 60
+gancho: "Por fuera, perfecto. ¿Y por dentro?"
+planos:
+- {id: hook, voz: ["Por fuera, este cordón está perfecto.", "Por dentro, mira lo que esconde."]}
+- {id: promesa, voz: ["Y se puede encontrar sin cortar la pieza."]}
+- {id: gel, voz: ["Primero va un gel, porque el sonido casi no pasa por el aire."]}
+- {id: onda, voz: ["La sonda manda un sonido que no puedes oír.", "Si choca con un defecto, rebota y vuelve."]}
+- {id: pantalla, voz: ["Ese eco sale en la pantalla como un pico.", "Y por lo que tarda en volver, sabes dónde está."]}
+- {id: dato, voz: ["En el acero va casi diez veces más rápido que en el aire.", "Por eso el aparato mide millonésimas de segundo."]}
+- {id: pero, voz: ["Lo difícil es leer esos picos.", "Ahí hace falta un inspector formado."]}
+- {id: cierre, voz: ["Guárdalo para saber qué ensayo mira por dentro.", "¿Te han inspeccionado alguna vez un cordón?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

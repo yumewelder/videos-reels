@@ -18,7 +18,7 @@ def tx(c,s,x,y,sz,col=WHITE,a=1.,al="c",st=None,k="black"):
 def rr(c,l,t,r,b,rad,col,a=1.,stroke=0): c.drawRoundRect(skia.Rect(l,t,r,b),rad,rad,PT(col,a,stroke=stroke) if stroke else PT(col,a))
 def pill(c,s,x,y,sz,bg,fg=WHITE,k=1.,a=1.):
     if k<=.01: return
-    w=F(sz).measureText(s)+sz*1.1; h=sz*1.62; c.save(); c.translate(x,y); c.scale(k,k); rr(c,-w/2+3,-h/2+8,w/2+3,h/2+8,h/2,(0,0,0),.4*a); rr(c,-w/2,-h/2,w/2,h/2,h/2,bg,a); c.drawString(s,-w/2+sz*.55,sz*.355,F(sz),PT(fg,a)); c.restore()
+    w=F(sz).measureText(s)+sz*1.1; h=sz*1.62; k*=min(1,1000/w); c.save(); c.translate(x,y); c.scale(k,k); rr(c,-w/2+3,-h/2+8,w/2+3,h/2+8,h/2,(0,0,0),.4*a); rr(c,-w/2,-h/2,w/2,h/2,h/2,bg,a); c.drawString(s,-w/2+sz*.55,sz*.355,F(sz),PT(fg,a)); c.restore()
 def stamp(c,ok,x,y,k):
     if k<=.01: return
     c.save(); c.translate(x,y); c.scale(k,k); c.drawCircle(0,6,92,PT((0,0,0),.5,blur=10)); c.drawCircle(0,0,90,PT(WHITE)); c.drawCircle(0,0,78,PT(GREEN if ok else RED)); p=skia.Path()

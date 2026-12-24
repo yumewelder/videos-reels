@@ -1,0 +1,10 @@
+id: torio_rojo
+duracion_max: 45
+gancho: "¿Tu tungsteno tiene la punta roja?"
+planos:
+- {id: hook, voz: ["¿Tu tungsteno tiene la punta roja?", "Lo peligroso no es soldar. Es esto."]}
+- {id: que, voz: ["El rojo lleva torio, que es un poco radiactivo.", "En la mano, el riesgo es mínimo."]}
+- {id: polvo, voz: ["El problema llega al afilar.", "La muela suelta un polvo muy fino, y si lo respiras, se puede quedar en los pulmones."]}
+- {id: usas, voz: ["Si todavía lo usas, afila con aspiración y mascarilla.", "Y recoge el polvo en húmedo, sin soplar."]}
+- {id: cambio, voz: ["O cámbialo cuando se te acabe.", "El azul y el gris no llevan torio, y también arrancan bien."]}
+- {id: cierre, voz: ["Guárdalo para tu próxima compra.", "¿De qué color es el tuyo?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

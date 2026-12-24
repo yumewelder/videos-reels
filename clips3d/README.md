@@ -34,7 +34,12 @@
 | u_final | tubo terminado, la cámara lo rodea | cierre, resultado | - |
 | c_tramos | chapa fina soldada a saltos: orden 1-3-5-2-4, cada 0,74 s | deformación, chapa fina | arco_encendido_zap |
 | c_cobre | chapa fina con pletina de cobre debajo | respaldo, chapa fina | arco_soldadura_loop |
+| x_ultra | sonda de ultrasonidos sobre una pieza cortada; defecto oscuro en (.16,-.82,-1.16) | ensayos, defectos internos | - |
+| x_yugo | yugo sobre el cordón, se apaga la luz (1,05 s) y la grieta sale verde (1,6-3 s) | partículas magnéticas | golpe_metal_seco |
+| x_tintes | rojo (0,15-0,95), limpieza (1,15-1,75), blanco (1,95-2,55) y la grieta sangra (2,6-4 s) | líquidos penetrantes | gas_siseo_loop |
+| t_alu | aluminio en alterna: cordón brillante y franja blanca | aluminio, AC | arco_soldadura_loop |
+| t_alu_mal | aluminio en continua: cordón gris y sucio | aluminio, DC, óxido | arco_soldadura_loop |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py` y `clips3.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` y `clips4.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

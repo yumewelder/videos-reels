@@ -1,0 +1,11 @@
+id: liquidos_penetrantes
+duracion_max: 60
+gancho: "Tres botes y la grieta sale sola"
+planos:
+- {id: hook, voz: ["¿Ves la grieta? Casi nadie la ve.", "Con tres botes, sale sola."]}
+- {id: limpiar, voz: ["Primero limpias bien la pieza, porque la grasa tapa las grietas."]}
+- {id: rojo, voz: ["Luego echas el rojo, y esperas unos diez minutos.", "Es tan fino que se cuela dentro de la grieta."]}
+- {id: trapo, voz: ["Ahora quitas el rojo, y aquí falla mucha gente.", "El limpiador va en el trapo, nunca directo a la pieza.", "Si lo echas encima, vacías también la grieta."]}
+- {id: blanco, voz: ["Y por último, el revelador blanco.", "Chupa el rojo que quedó dentro, y dibuja la grieta."]}
+- {id: limite, voz: ["Vale para acero, inox y aluminio.", "Pero solo encuentra grietas que salen a la superficie."]}
+- {id: cierre, voz: ["Guárdalo, que los pasos se olvidan.", "¿Lo has probado alguna vez?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

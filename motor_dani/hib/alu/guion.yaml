@@ -1,0 +1,11 @@
+id: aluminio_alterna
+duracion_max: 45
+gancho: "Mismo aluminio, mismo soldador"
+planos:
+- {id: hook, voz: ["El mismo aluminio y la misma mano.", "Uno sale sucio, y el otro brillante."]}
+- {id: promesa, voz: ["Lo que cambia es un botón de la máquina."]}
+- {id: oxido, voz: ["El aluminio lleva encima una piel de óxido.", "El metal funde a seiscientos sesenta grados.", "La piel, a más de dos mil."]}
+- {id: continua, voz: ["En continua, el metal se funde debajo, pero la piel no se rompe."]}
+- {id: alterna, voz: ["En alterna, media onda rompe el óxido, y la otra media funde.", "Esa franja blanca es la señal de que está limpiando."]}
+- {id: antes, voz: ["Y antes de soldar, quita la grasa, y pasa un cepillo de inox solo para aluminio."]}
+- {id: cierre, voz: ["Guárdalo para cuando te toque aluminio.", "¿Tu máquina tiene alterna?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

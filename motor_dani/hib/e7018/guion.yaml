@@ -1,0 +1,10 @@
+id: electrodo_7018
+duracion_max: 60
+gancho: "Quedó perfecto. Y días después, se rajó"
+planos:
+- {id: hook, voz: ["Este cordón quedó perfecto.", "Y días después, apareció una grieta."]}
+- {id: promesa, voz: ["A veces la culpa no es de tu mano.", "Es de la humedad del electrodo."]}
+- {id: causa, voz: ["El revestimiento del siete mil dieciocho absorbe agua del aire.", "El arco la convierte en hidrógeno, y se mete en el acero.", "Ahí se queda empujando, hasta que lo abre."]}
+- {id: ojo, voz: ["Y ojo, porque un electrodo húmedo parece normal."]}
+- {id: reglas, voz: ["Con la caja sellada, lo usas tal cual.", "Una vez abierta, guárdalos en la estufa, a ciento veinte grados o más.", "Fuera de la estufa, cuatro horas como mucho.", "¿Te has pasado? Se vuelven a secar, pero solo una vez.", "Y si se han mojado, a la basura."]}
+- {id: cierre, voz: ["Guárdalo para tus próximos electrodos.", "¿Tú dónde los guardas?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}
