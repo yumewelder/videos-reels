@@ -1,0 +1,6 @@
+id: k_mueve
+planos:
+- {id: a, voz: ["Nadie la está tocando. Mira los lados."], cola: 1.9}
+- {id: b, voz: ["Al enfriarse, el cordón encoge, y tira de la chapa."], cola: .7}
+- {id: c, voz: ["Para evitarlo, suelda tramos salteados.", "Así el calor se reparte, y se mueve mucho menos."], cola: .4}
+- {id: d, voz: ["¿Te ha pasado alguna vez?"], cola: 1.2}
