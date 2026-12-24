@@ -1,0 +1,6 @@
+id: k_hueco
+planos:
+- {id: a, voz: ["Por mucho metal que eches, se cae."], cola: 1.3}
+- {id: b, voz: ["Hay demasiado hueco.", "El arco se come los bordes, y el agujero crece."], cola: .5}
+- {id: c, voz: ["Ponle una pletina de cobre debajo.", "Sujeta el metal, y el acero no se pega."], cola: .6}
+- {id: d, voz: ["¿Tú cómo lo arreglas?"], cola: 1.3}

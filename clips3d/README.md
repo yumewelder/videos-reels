@@ -45,7 +45,19 @@
 | v_lado | cordón cargado a un lado con zanja delante | ángulo, mordedura | arco_soldadura_loop |
 | v_esc | escoria oscura atrapada en los bordes | limpieza entre pasadas | picar_escoria |
 | v_grieta | se abre por el centro a tirones (0,5 / 1,1 / 1,7 s) | grietas | golpe_metal_seco |
+| m_atasco | rodillos MIG: el hilo se frena (0,9 s), se dobla y hace un nido hasta el final | atasco, presión de rodillos | taladro |
+| m_boquilla | boquilla de frente: las proyecciones se pegan y la van tapando (0,2-3,5 s) | limpieza de boquilla, gas | chispas |
+| m_empuje | dos pistolas a la vez: delante arrastrando (estrecho y alto), detrás empujando (ancho y plano) | empujar o arrastrar | arco_mig_fritura |
+| m_frio | cordón frío (0-1,55 s), golpe (2,35 s) y se despega entero | falta de fusión | arco_mig_fritura, martillo_yunque |
+| v_sube | vertical subiendo con electrodo, balanceo y escamas | posiciones | arco_soldadura_loop |
+| v_baja | vertical bajando con MIG, cordón fino y plano | posiciones, chapa fina | arco_mig_fritura |
+| v_techo | bajo techo visto desde abajo, gotas y chispas que caen (usar a velocidad 1: a cámara lenta las gotas se duplican) | posiciones, seguridad | arco_soldadura_loop, chispas |
+| j_esquina | unión en T, electrodo a 45 grados | ángulo, cordón en rincón | arco_soldadura_loop |
+| j_solape | una chapa encima de otra, cordón en el escalón | solape | arco_soldadura_loop |
+| j_hueco | demasiada separación: bordes comidos y gotas que caen (usar a velocidad 1) | separación, chapa fina | arco_soldadura_loop |
+| s_galva | galvanizado: zinc quemado alrededor y humo blanco espeso | humos, seguridad | arco_soldadura_loop |
+| s_trapo | chispas sobre un trapo: agujeros con brasa (0,55 s) y llama (2,2 s) | incendios | chispas |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py` y `clips5.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` y `clips6.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

@@ -1,0 +1,6 @@
+id: k_trapo
+planos:
+- {id: a, voz: ["Una chispa acaba de caer en este trapo."], cola: 1.0}
+- {id: b, voz: ["Al principio no ves llama.", "Solo se come por el borde."], cola: .7}
+- {id: c, voz: ["Y cuando ya te has ido, arde."], cola: 1.2}
+- {id: d, voz: ["Aparta lo que pueda arder, y quédate vigilando media hora.", "¿Tú lo haces?"], cola: 1.1}

@@ -1,0 +1,6 @@
+id: k_frio
+planos:
+- {id: a, voz: ["Este cordón tiene buena pinta.", "¿Aguanta un golpe?"], cola: 2.6}
+- {id: b, voz: ["No aguanta.", "Se ha soltado entero."], cola: .8}
+- {id: c, voz: ["El metal cayó encima de la chapa fría, y no la fundió."], cola: .5}
+- {id: d, voz: ["Dale más calor, y lleva el hilo por delante del baño.", "¿Lo habías acertado?"], cola: 1.0}

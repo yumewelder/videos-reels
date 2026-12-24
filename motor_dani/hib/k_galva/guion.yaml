@@ -1,0 +1,6 @@
+id: k_galva
+planos:
+- {id: a, voz: ["¿Este humo blanco es normal?"], cola: 2.6}
+- {id: b, voz: ["No. La chapa es galvanizada, y se está quemando el zinc."], cola: .5}
+- {id: c, voz: ["Si lo respiras, horas después parece que tienes gripe."], cola: .6}
+- {id: d, voz: ["Quita el zinc donde vayas a soldar, y saca el humo fuera.", "¿Te ha pasado?"], cola: 1.0}

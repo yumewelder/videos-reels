@@ -1,0 +1,6 @@
+id: k_techo
+planos:
+- {id: a, voz: ["¿Te atreverías a soldar esto?", "Lo tienes encima de la cabeza."], cola: .9}
+- {id: b, voz: ["Todo lo que se descuelga, te cae a ti."], cola: 1.0}
+- {id: c, voz: ["Mantén el baño pequeño, con el arco corto y sin pararte."], cola: .6}
+- {id: d, voz: ["Y nunca te pongas justo debajo.", "¿Te atreves, sí o no?"], cola: 1.2}
