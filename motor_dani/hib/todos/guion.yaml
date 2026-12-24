@@ -1,0 +1,11 @@
+id: lo_hacemos_todos
+duracion_max: 45
+gancho: "5 cosas que hacemos todos y nadie admite"
+planos:
+- {id: hook, voz: ["Cinco cosas que hacemos todos en el taller, y nadie admite.", "Cuenta las tuyas."]}
+- {id: uno, voz: ["Un puntito sin careta, que es solo uno.", "Y por la noche, arena en los ojos."]}
+- {id: dos, voz: ["Tocar la pieza, para ver si quema.", "Pues sí, quemaba."]}
+- {id: tres, voz: ["Apurar el electrodo hasta la pinza.", "Los últimos cinco centímetros ya no sueldan bien."]}
+- {id: cuatro, voz: ["Ver un hueco enorme, y decir: eso se rellena.", "Y acabar con un agujero más grande."]}
+- {id: cinco, voz: ["Y la mejor: con la radial queda perfecto.", "Por fuera sí. Por dentro, sigue igual de mal."]}
+- {id: cierre, voz: ["¿Cuántas haces tú? Dime tu número.", "Y mándaselo al que hace las cinco.", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

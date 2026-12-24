@@ -39,7 +39,13 @@
 | x_tintes | rojo (0,15-0,95), limpieza (1,15-1,75), blanco (1,95-2,55) y la grieta sangra (2,6-4 s) | líquidos penetrantes | gas_siseo_loop |
 | t_alu | aluminio en alterna: cordón brillante y franja blanca | aluminio, AC | arco_soldadura_loop |
 | t_alu_mal | aluminio en continua: cordón gris y sucio | aluminio, DC, óxido | arco_soldadura_loop |
+| v_cinco | cinco pletinas con un fallo cada una, de arriba abajo: poros, final hundido, a un lado, escoria, grieta | comparar fallos, elegir número | - |
+| v_poros | el electrodo pasa (0-1,9 s) y quedan los poros | poros | arco_soldadura_loop |
+| v_crater | corta de golpe (1,1 s), se hunde y se abre en estrella (1,2-2,2 s) | cráter final | arco_soldadura_loop |
+| v_lado | cordón cargado a un lado con zanja delante | ángulo, mordedura | arco_soldadura_loop |
+| v_esc | escoria oscura atrapada en los bordes | limpieza entre pasadas | picar_escoria |
+| v_grieta | se abre por el centro a tirones (0,5 / 1,1 / 1,7 s) | grietas | golpe_metal_seco |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` y `clips4.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py` y `clips5.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
