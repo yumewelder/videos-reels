@@ -1,0 +1,11 @@
+id: careta
+planos:
+- {id: hook, voz: ["Esto es lo que ves con el número ocho.", "Y esto, con el trece."], cola: 0.6}
+- {id: que, voz: ["Es el mismo arco. Solo cambia el número de la careta."], cola: 0.3}
+- {id: mal, voz: ["Si te quedas corto, el arco te deslumbra, y acabas con la vista cansada.", "Si te pasas, no ves el baño, y sueldas a ciegas."], cola: 0.3}
+- {id: regla, voz: ["¿Y cuál pones? Mira tus amperios."], cola: 0.2}
+- {id: elec, voz: ["Con electrodo, de sesenta a cien, un nueve.", "Hasta ciento cincuenta, un diez.", "Y hasta doscientos, ya un once."], cola: 0.3}
+- {id: tig, voz: ["El tig pide un poco más.", "De treinta a setenta, un nueve.", "Hasta ciento veinticinco, un diez.", "Y hasta doscientos, ya un once."], cola: 0.3}
+- {id: truco, voz: ["Un truco: empieza más oscuro, y baja hasta que veas bien el baño.", "Pero no bajes del número de la tabla."], cola: 0.3}
+- {id: ojo, voz: ["Y si al quitarte la careta ves manchas de luz, sube un número."], cola: 0.3}
+- {id: cierre, voz: ["Guarda la tabla para tu próxima soldadura.", "¿Qué número llevas tú?", "Tienes la guía gratis en mi perfil, y sígueme para más."], cola: 0.4}

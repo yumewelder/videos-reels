@@ -1,0 +1,9 @@
+id: rotura
+planos:
+- {id: hook, voz: ["Se ha roto la chapa, y el cordón sigue entero.", "¿Eso es bueno, o es malo?"], cola: 0.4}
+- {id: bueno, voz: ["Si se rompe lejos del cordón, es buena señal.", "La soldadura ha aguantado más que la propia chapa."], cola: 0.4}
+- {id: malo, voz: ["Pero si se rompe justo al lado, ojo.", "Ahí el problema sí es de la soldadura."], cola: 0.5}
+- {id: porque, voz: ["Esa franja no se ha fundido, pero se ha calentado muchísimo.", "Si se enfría de golpe, en algunos aceros queda dura y frágil, casi como el cristal."], cola: 0.3}
+- {id: mordida, voz: ["Y si además has dejado una mordedura en el borde, la grieta empieza justo ahí."], cola: 0.4}
+- {id: sol, voz: ["¿Cómo se evita?", "Uno: no te pases de amperios, para no morder el borde.", "Dos: si la chapa es gruesa, caliéntala antes de soldar.", "Y tres: déjala enfriar sola. Nada de meterla en agua."], cola: 0.3}
+- {id: cierre, voz: ["Guárdalo para tu próxima chapa gruesa.", "¿Se te ha roto alguna al lado del cordón?", "Tienes la guía gratis en mi perfil, y sígueme para más."], cola: 0.4}

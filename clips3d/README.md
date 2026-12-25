@@ -71,7 +71,10 @@
 | i_sinvar | cordón sin varilla terminado, tono paja | sin varilla | |
 | i_todos | cinco cordones de inox, de plata a gris | colores del inox | |
 | i_plata, i_paja, i_dorado, i_azul, i_gris | cada color de cerca | colores del inox | |
+| q_lejos | tiran de una chapa soldada: se estira y se parte lejos del cordón (2,0 s) | resistencia, buena señal | golpe_metal_seco |
+| q_borde | la chapa salta justo al lado del cordón (1,35 s) | ZAT, mordedura, rotura | golpe_metal_seco |
+| n_monedas | una moneda pequeña, dos y una torre de 15 (caen de 0,1 a 2,9 s; no usar a cámara lenta) | costes, precios | clic_contador |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` y `clips8.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py` y `clips9.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

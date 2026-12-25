@@ -1,7 +1,7 @@
 """Composición limpia (sin texto) de un clip: flujo óptico, chispas, humo, argón, bloom y viñeta. clipost.py <id> [still f,f]"""
 import sys,json,math,os,subprocess
 import numpy as np,cv2
-cv2.setNumThreads(1); os.chdir("/home/claude/video/b3d/bib"); W,H,FPS,END=1080,1920,30,120; ID=sys.argv[1]; ST=len(sys.argv)>2; D3=("t_" if ST else "")+ID
+cv2.setNumThreads(1); os.chdir("/home/claude/video/b3d/bib"); LAND=os.environ.get("LAND"); W,H=(1920,1080) if LAND else (1080,1920); FPS,END=30,120; ID=("L_" if LAND else "")+sys.argv[1]; ST=len(sys.argv)>2; D3=("t_" if ST else "")+ID
 clamp=lambda x,a=0.,b=1.:max(a,min(b,x))
 def nz(t,s=0):
     h=lambda n:(math.sin(n*127.1+s*311.7)*43758.5453)%1; i=math.floor(t); f=t-i; f=f*f*(3-2*f); return h(i)*(1-f)+h(i+1)*f

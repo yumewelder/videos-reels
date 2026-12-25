@@ -1,0 +1,12 @@
+id: coste
+planos:
+- {id: hook, voz: ["¿Cuánto te cuesta un metro de cordón?", "Si solo cuentas los electrodos, estás perdiendo dinero."], cola: 0.3}
+- {id: caso, voz: ["Vamos a echar la cuenta: un metro, con electrodo de tres con dos."], cola: 0.3}
+- {id: luz, voz: ["La luz son unos céntimos."], cola: 0.3}
+- {id: elec, voz: ["Los electrodos, entre uno y dos euros."], cola: 0.3}
+- {id: arco, voz: ["Con el arco encendido estás unos ocho minutos."], cola: 0.3}
+- {id: pero, voz: ["Pero antes hay que limpiar y puntear.", "Y después, picar, cepillar y repasar.", "Al final, se te va media hora."], cola: 0.3}
+- {id: total, voz: ["A treinta euros la hora, son quince euros.", "Mira los tres montones. Lo caro no es el material. Eres tú."], cola: 0.6}
+- {id: gordo, voz: ["Y ojo con pasarte: un cordón el doble de gordo no lleva el doble de metal.", "Lleva cuatro veces más."], cola: 0.4}
+- {id: consejo, voz: ["Así que no cobres por electrodos. Cobra por horas."], cola: 0.3}
+- {id: cierre, voz: ["Guárdalo para tu próximo presupuesto.", "¿A cuánto cobras tú la hora?", "Tienes la guía gratis en mi perfil, y sígueme para más."], cola: 0.4}
