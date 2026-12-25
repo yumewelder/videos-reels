@@ -26,7 +26,7 @@ def base(f):
     if a==b: im=rd(a)
     else:
         A,B=rd(a),rd(b); ga,gb=[cv2.cvtColor(x,cv2.COLOR_BGR2GRAY) for x in(A,B)]; F=dis.calc(ga,gb,None); G=dis.calc(gb,ga,None); h,w=ga.shape; gx,gy=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32))
-        im=cv2.addWeighted(cv2.remap(A,gx-F[...,0]*.5,gy-F[...,1]*.5,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE),.5,cv2.remap(B,gx-G[...,0]*.5,gy-G[...,1]*.5,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE),.5,0)
+        q=(f-a)/(b-a); im=cv2.addWeighted(cv2.remap(A,gx-F[...,0]*q,gy-F[...,1]*q,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE),1-q,cv2.remap(B,gx-G[...,0]*(1-q),gy-G[...,1]*(1-q),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE),q,0)
     im=cv2.resize(im,(W,H),interpolation=cv2.INTER_CUBIC); bl=cv2.GaussianBlur(im,(0,0),1.6); return cv2.addWeighted(im,1.45,bl,-.45,0)
 SPK=[]; rng=np.random.default_rng(sum(map(ord,ID)))
 for f in range(END):

@@ -1,0 +1,6 @@
+id: k_cuanto
+planos:
+- {id: a, voz: ["¿Cuánto cordón sale de un electrodo entero?"], cola: 2.7}
+- {id: b, voz: ["Uno de tres con dos da entre veinte y treinta centímetros."], cola: 0.7}
+- {id: c, voz: ["Si te sale el doble, vas muy rápido.", "Si te sale la mitad, muy lento."], cola: 0.6}
+- {id: d, voz: ["Mídelo en el próximo, y dime cuánto te ha salido."], cola: 1.1}

@@ -1,0 +1,9 @@
+id: tonelada
+planos:
+- {id: hook, voz: ["¿Cuánto peso aguanta un centímetro de soldadura?"], cola: 0.5}
+- {id: opc, voz: ["¿Cien kilos? ¿Quinientos? ¿O más?"], cola: 1.0}
+- {id: dato, voz: ["Bien hecha, casi una tonelada.", "Es como colgar un coche pequeño de un centímetro."], cola: 0.6}
+- {id: margen, voz: ["Y ese número ya lleva margen de seguridad.", "Para romperla de verdad, hace falta todavía más."], cola: 0.3}
+- {id: pero, voz: ["Pero hay una condición: que el metal entre en las dos piezas.", "Si se queda encima, se suelta de un golpe."], cola: 0.5}
+- {id: ojo, voz: ["Y ojo, no cuelgues nada sin calcularlo.", "Un tirón o un golpe puede multiplicar la carga."], cola: 0.3}
+- {id: cierre, voz: ["¿Cuánto habías dicho tú?", "Mándaselo a quien se fía de sus cordones.", "Tienes la guía gratis en mi perfil, y sígueme para más."], cola: 0.4}

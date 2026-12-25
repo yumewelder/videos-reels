@@ -1,0 +1,9 @@
+id: cables
+planos:
+- {id: hook, voz: ["La misma máquina, y el mismo electrodo.", "Pero uno de los dos tiene los cables al revés."], cola: 0.4}
+- {id: que, voz: ["Tu máquina tiene dos enchufes, el más y el menos.", "Y mucha gente los conecta sin mirar."], cola: 0.3}
+- {id: porque, voz: ["Según cómo los pongas, el calor se va a un lado o al otro.", "El cordón entra menos, y el arco tiembla."], cola: 0.3}
+- {id: tabla, voz: ["El siete cero dieciocho, al positivo.", "El hilo macizo, el que va con gas, también.", "El hilo sin gas, al negativo.", "Y la antorcha de tig, siempre al negativo."], cola: 0.3}
+- {id: trampa, voz: ["Si pones la antorcha al positivo, pasa esto.", "La punta se funde, y se hace una bola."], cola: 0.4}
+- {id: duda, voz: ["¿Dudas? Mira la caja, siempre lo pone."], cola: 0.3}
+- {id: cierre, voz: ["Guárdalo, y mira tu máquina hoy.", "¿Los tenías bien?", "Tienes la guía gratis en mi perfil, y sígueme para más."], cola: 0.4}

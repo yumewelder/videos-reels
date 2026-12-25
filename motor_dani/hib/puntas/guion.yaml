@@ -1,0 +1,9 @@
+id: puntas
+planos:
+- {id: hook, voz: ["Mira la punta de tu tungsteno.", "Te está diciendo qué haces mal."], cola: 0.3}
+- {id: bola, voz: ["Esta se ha hecho una bola.", "Lleva demasiados amperios, o los cables al revés."], cola: 0.3}
+- {id: azul, voz: ["Esta está azul y negra.", "Le quitaste el gas demasiado pronto.", "Espera con la antorcha quieta, hasta que pare el argón."], cola: 0.3}
+- {id: pegote, voz: ["Esta lleva un pegote.", "Ha tocado el baño, o la varilla.", "Corta ese trozo, y afílala otra vez."], cola: 0.3}
+- {id: rayas, voz: ["Y esta parece buena, pero mira las rayas.", "Van alrededor, y el arco baila.", "Afílala siempre a lo largo."], cola: 0.3}
+- {id: buena, voz: ["Así tiene que quedar: limpia, y con la punta fina."], cola: 0.3}
+- {id: cierre, voz: ["¿Cómo está la tuya ahora mismo?", "Mándaselo a quien no la afila nunca.", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

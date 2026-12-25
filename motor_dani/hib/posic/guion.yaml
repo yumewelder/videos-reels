@@ -1,0 +1,11 @@
+id: posic
+planos:
+- {id: hook, voz: ["¿Te atreverías a soldar así?", "Cada postura tiene su número, y casi siempre, cuanto más alto, más cuesta."], cola: 0.3}
+- {id: uno, voz: ["El uno es en plano. El metal se queda donde lo dejas."], cola: 0.3}
+- {id: dos, voz: ["El dos, en horizontal sobre una pared.", "Aquí ya se quiere descolgar."], cola: 0.3}
+- {id: tres, voz: ["El tres, en vertical.", "Subiendo entra más, y bajando vas más rápido."], cola: 0.3}
+- {id: cuatro, voz: ["El cuatro, bajo techo.", "Arco muy corto, para que no te caiga encima."], cola: 0.3}
+- {id: cinco, voz: ["El cinco es un tubo tumbado que no puedes girar.", "Y el seis, el mismo tubo, pero inclinado."], cola: 0.3}
+- {id: letra, voz: ["¿Y la letra que va detrás?", "La G es a tope, y la F es en rincón."], cola: 0.3}
+- {id: ojo, voz: ["Ojo con esto: en la norma americana, aprobar en rincón no te vale para soldar a tope."], cola: 0.3}
+- {id: cierre, voz: ["En Europa van con letras, aquí tienes las dos.", "¿Hasta qué número llegas tú?", "Tienes la guía gratis en mi perfil, y sígueme para más."], cola: 0.4}

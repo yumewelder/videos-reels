@@ -1,0 +1,6 @@
+id: k_ras
+planos:
+- {id: a, voz: ["Un cordón a ras.", "¿Más fuerte, o solo más bonito?"], cola: 1.0}
+- {id: b, voz: ["Si entró hasta el fondo, apenas pierde fuerza."], cola: 0.6}
+- {id: c, voz: ["Pero si se quedó arriba, acabas de quitar lo que aguantaba."], cola: 0.7}
+- {id: d, voz: ["Primero que entre bien, y luego la radial.", "¿Tú lo dejas a ras?"], cola: 1.1}

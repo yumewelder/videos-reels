@@ -1,0 +1,6 @@
+id: k_alu
+planos:
+- {id: a, voz: ["Una barra de acero y otra de aluminio, al mismo fuego.", "¿Cuál se cae antes?"], cola: 2.4}
+- {id: b, voz: ["El acero avisa, se pone rojo.", "El aluminio no cambia de color, y de golpe se cae."], cola: 0.8}
+- {id: c, voz: ["Por eso, en aluminio mira el brillo del baño, no el color."], cola: 0.5}
+- {id: d, voz: ["¿Se te ha caído alguna vez?"], cola: 1.2}

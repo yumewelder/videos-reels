@@ -1,0 +1,6 @@
+id: k_vert
+planos:
+- {id: a, voz: ["¿Hacia arriba, o hacia abajo?", "Una de las dos aguanta más."], cola: 2.6}
+- {id: b, voz: ["Hacia arriba. Va más lento, y el metal entra más."], cola: 0.6}
+- {id: c, voz: ["Hacia abajo corre mucho, y va bien en chapa fina."], cola: 0.6}
+- {id: d, voz: ["En algo que tenga que aguantar, sube.", "¿Tú cómo lo haces?"], cola: 1.1}

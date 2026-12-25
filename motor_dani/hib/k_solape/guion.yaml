@@ -1,0 +1,6 @@
+id: k_solape
+planos:
+- {id: a, voz: ["Una chapa encima de otra.", "¿Dónde apuntas? ¿A la A, a la B, o a la C?"], cola: 2.7}
+- {id: b, voz: ["En la C, a la chapa de abajo."], cola: 0.5}
+- {id: c, voz: ["El canto de arriba se funde enseguida.", "Si apuntas ahí, te lo comes."], cola: 0.5}
+- {id: d, voz: ["Apunta abajo, y deja que el baño suba.", "¿Cuál habías dicho?"], cola: 1.1}

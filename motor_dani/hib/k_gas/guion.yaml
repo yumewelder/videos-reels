@@ -1,0 +1,6 @@
+id: k_gas
+planos:
+- {id: a, voz: ["En este cordón se acaba el gas.", "Di en qué momento."], cola: 2.9}
+- {id: b, voz: ["Justo ahí. El brillo se apaga, y sale negro."], cola: 0.7}
+- {id: c, voz: ["Para enseguida, y mira la botella y la manguera."], cola: 0.4}
+- {id: d, voz: ["Lo negro se limpia antes de repetir.", "¿Lo habías pillado?"], cola: 1.1}

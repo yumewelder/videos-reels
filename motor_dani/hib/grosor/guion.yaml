@@ -1,0 +1,10 @@
+id: grosor
+planos:
+- {id: hook, voz: ["Uno, dos y tres milímetros.", "Si pones los mismos amperios, fallas en dos."], cola: 0.4}
+- {id: cuenta, voz: ["La cuenta en tig es esta.", "Cuarenta amperios por milímetro, como mucho."], cola: 0.3}
+- {id: uno, voz: ["En uno, de treinta a cuarenta amperios.", "Y varilla de uno."], cola: 0.3}
+- {id: dos, voz: ["En dos, de sesenta a ochenta.", "Y varilla de uno seis."], cola: 0.3}
+- {id: tres, voz: ["En tres, de noventa a ciento veinte.", "Y varilla de dos cuatro."], cola: 0.3}
+- {id: varilla, voz: ["¿Y si la varilla es muy gorda? Enfría el baño, y se queda pegada."], cola: 0.3}
+- {id: inox, voz: ["Si es inox, baja un poco, porque guarda más el calor."], cola: 0.3}
+- {id: cierre, voz: ["Guárdalo para tu próxima chapa.", "¿Qué grosor sueldas más?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

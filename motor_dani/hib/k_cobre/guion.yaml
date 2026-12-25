@@ -1,0 +1,6 @@
+id: k_cobre
+planos:
+- {id: a, voz: ["A la chapa fina le pasa esto."], cola: 1.1}
+- {id: b, voz: ["Pon una pletina de cobre debajo."], cola: 0.6}
+- {id: c, voz: ["El cobre se lleva el calor, y el acero no se le pega."], cola: 0.7}
+- {id: d, voz: ["Sueldas, la quitas, y queda limpio.", "¿Conocías el truco?"], cola: 1.1}

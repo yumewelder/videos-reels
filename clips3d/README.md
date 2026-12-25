@@ -57,7 +57,16 @@
 | j_hueco | demasiada separación: bordes comidos y gotas que caen (usar a velocidad 1) | separación, chapa fina | arco_soldadura_loop |
 | s_galva | galvanizado: zinc quemado alrededor y humo blanco espeso | humos, seguridad | arco_soldadura_loop |
 | s_trapo | chispas sobre un trapo: agujeros con brasa (0,55 s) y llama (2,2 s) | incendios | chispas |
+| p_todas | taco con cinco tungstenos: bola, negro, pegote, rayas alrededor y bueno | elegir, comparar | - |
+| p_bola / p_azul / p_pegote / p_rayas / p_buena | cada punta en grande, giro lento de cámara | diagnóstico del tungsteno | - |
+| t_posgas | arco apagado, antorcha en sección y argón saliendo hasta 3,1-3,5 s | posgás | gas_siseo_loop |
+| t_grosor | chapas de 1, 2 y 3 mm con varilla de 1, 1,6 y 2,4 | grosores, varilla | - |
+| w_tonelada | cordón de 1 cm de cerca (0-1 s) y se aleja (1-3,3 s) hasta la pesa colgada | resistencia, carga | - |
+| x_sin_color | misma llama: el acero se pone rojo; el aluminio se dobla y gotea (2,2-3,5 s) | aluminio, calor | gas_siseo_loop |
+| j_mixta | inox y hierro oxidado unidos, barrido | inox con hierro, unión a tope | - |
+| j_mixta2 | lo mismo con la antorcha TIG soldando | mezcla, aporte | arco_soldadura_loop |
+| v_cornisa | horizontal sobre pared, el metal se descuelga | posiciones | arco_soldadura_loop |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` y `clips6.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py` y `clips7b.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

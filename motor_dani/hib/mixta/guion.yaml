@@ -1,0 +1,10 @@
+id: mixta
+planos:
+- {id: hook, voz: ["Uno se oxida, y el otro no.", "¿Se pueden soldar entre ellos?"], cola: 0.6}
+- {id: si, voz: ["Se puede, y se hace a diario.", "En escapes, en barandillas, y en patas de máquinas."], cola: 0.3}
+- {id: trampa, voz: ["El problema es que no se ve.", "Al fundirse, los dos metales se mezclan.", "Y si eliges mal la varilla, esa mezcla sale dura, y se puede rajar."], cola: 0.4}
+- {id: mal, voz: ["Con la varilla del hierro, mala idea.", "Con la del inox de siempre, tampoco es la adecuada."], cola: 0.3}
+- {id: buena, voz: ["La buena es la trescientos nueve L.", "Lleva más cromo y más níquel, para aguantar esa mezcla."], cola: 0.3}
+- {id: calor, voz: ["Y mete poco calor.", "Cuanto más hierro fundes, más se mezcla."], cola: 0.3}
+- {id: oxido, voz: ["Otra cosa que se olvida: el lado del hierro se va a oxidar igual.", "Límpialo, y píntalo al terminar."], cola: 0.3}
+- {id: cierre, voz: ["Aquí tienes qué varilla va en cada caso, guárdalo.", "¿Has soldado alguna vez los dos juntos?", "Tienes la guía gratis en mi perfil, y sígueme para más."], cola: 0.4}

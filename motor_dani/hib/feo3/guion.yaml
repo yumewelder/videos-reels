@@ -1,0 +1,11 @@
+id: cordon_feo_2
+duracion_max: 48
+gancho: "¿Tu cordón sale así? Busca tu número"
+planos:
+- {id: hook, voz: ["¿Tu cordón sale así?", "Busca tu número, del uno al cinco."]}
+- {id: poros, voz: ["Uno, agujeritos.", "Humedad, suciedad, o un arco muy largo.", "Electrodo seco, y la chapa limpia."]}
+- {id: crater, voz: ["Dos, el final está hundido.", "Has cortado de golpe.", "Vuelve un poco atrás, rellena, y luego levanta."]}
+- {id: lado, voz: ["Tres, cargado a un lado.", "Llevas el electrodo tumbado.", "Ponlo recto, y reparte igual."]}
+- {id: escoria, voz: ["Cuatro, manchas oscuras en los bordes.", "Es escoria atrapada.", "Pica y cepilla antes de la siguiente pasada."]}
+- {id: grieta, voz: ["Y cinco, una raja por el centro.", "Esta no se tapa por encima.", "Quítala con la radial, y vuelve a soldar."]}
+- {id: cierre, voz: ["¿Cuál es el tuyo? Dime el número.", "Y mándaselo a quien esté aprendiendo.", "Tienes la chuleta gratis en mi perfil, y sígueme para más."]}
