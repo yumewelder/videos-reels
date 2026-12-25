@@ -1,0 +1,9 @@
+id: por_que_lo_tocas
+planos:
+- {id: hook, voz: ["Si tocas el baño con el tungsteno, no es por mal pulso.", "Es por una de estas tres cosas."], cola: 0.3}
+- {id: uno, voz: ["La primera: el tungsteno asoma demasiado.", "Con unos cinco milímetros fuera de la tobera, te sobra."], cola: 0.3}
+- {id: dos, voz: ["La segunda: sueldas con la mano en el aire.", "Apoya el canto de la mano en la mesa, y deja que se deslice."], cola: 0.3}
+- {id: medio, voz: ["Y la tercera casi nadie la mira, porque no está en la mano de la antorcha."], cola: 0.35}
+- {id: tres, voz: ["Está en la otra. Metes la varilla muy de pie, y chocas con la punta.", "Llévala casi tumbada, y toca solo el borde del charco."], cola: 0.3}
+- {id: prueba, voz: ["Haz esta prueba: con la máquina apagada, recorre todo el cordón.", "Si te tropiezas en frío, en caliente también."], cola: 0.3}
+- {id: cierre, voz: ["Mándaselo al que pasa más rato afilando que soldando.", "¿Cuál es la tuya: uno, dos o tres?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

@@ -1,0 +1,10 @@
+id: tipos_tungsteno
+planos:
+- {id: hook, voz: ["El color del tungsteno no es un adorno.", "Te dice para qué sirve, y si lo has elegido mal."], cola: 0.3}
+- {id: verde, voz: ["El verde es tungsteno puro. Va con corriente alterna, para aluminio.", "En continua, la punta no aguanta."], cola: 0.3}
+- {id: gris, voz: ["El gris lleva cerio.", "Enciende muy bien con pocos amperios, así que es perfecto para chapa fina."], cola: 0.3}
+- {id: medio, voz: ["Ahora viene el que mucha gente afila sin saber lo que lleva."], cola: 0.35}
+- {id: rojo, voz: ["El rojo lleva torio, y es un poco radiactivo.", "Lo malo es respirar el polvo. Si lo afilas, mascarilla y aspiración."], cola: 0.3}
+- {id: morado, voz: ["El morado se hizo para sustituirlo: suelda muy bien, y no lleva torio."], cola: 0.3}
+- {id: azul, voz: ["¿Y si solo quieres comprar uno? El azul.", "Te vale para acero, para inoxidable y para aluminio."], cola: 0.4}
+- {id: cierre, voz: ["Mándaselo a tu compañero, el que coge el primero que pilla.", "¿De qué color es el tuyo?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

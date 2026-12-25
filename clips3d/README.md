@@ -74,7 +74,12 @@
 | q_lejos | tiran de una chapa soldada: se estira y se parte lejos del cordón (2,0 s) | resistencia, buena señal | golpe_metal_seco |
 | q_borde | la chapa salta justo al lado del cordón (1,35 s) | ZAT, mordedura, rotura | golpe_metal_seco |
 | n_monedas | una moneda pequeña, dos y una torre de 15 (caen de 0,1 a 2,9 s; no usar a cámara lenta) | costes, precios | clic_contador |
+| tt_todos | cinco tungstenos en el taco con su color arriba: verde, gris, rojo, morado y azul | tipos de tungsteno | - |
+| tt_verde / tt_gris / tt_rojo / tt_morado / tt_azul | ese color sube del taco y gira (0-1 s) | presentar un color | golpe_metal_seco |
+| t_asoma | el tungsteno asoma demasiado y la tobera baja (0,9-2,1 s) | cuánto debe asomar | arco_soldadura_loop |
+| t_tiembla | la antorcha tiembla y roza el baño (2,1 s) | pulso, mano en el aire | arco_encendido_zap |
+| t_choca | la varilla entra muy de pie y choca con la punta (1,15 s) | ángulo de la varilla | arco_encendido_zap |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py` y `clips9.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` y `clips10.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
