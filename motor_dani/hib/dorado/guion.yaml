@@ -1,0 +1,10 @@
+id: dorado_o_azul
+planos:
+- {id: hook, voz: ["Tres de estos cuatro tungstenos llevan lo mismo.", "El cuarto te la puede liar."], cola: 0.3}
+- {id: lantano, voz: ["Negro, dorado y azul llevan lantano. Solo cambia la cantidad:", "uno, uno y medio, y dos por ciento."], cola: 0.35}
+- {id: dorado, voz: ["El dorado se porta casi como el rojo, pero sin torio.", "Te vale para acero, para inoxidable y para aluminio."], cola: 0.3}
+- {id: medio, voz: ["Entonces, ¿compro el dorado o el azul?"], cola: 0.35}
+- {id: resp, voz: ["Soldando a mano, casi no vas a notar la diferencia.", "Si ya tienes uno, no compres el otro."], cola: 0.3}
+- {id: blanco, voz: ["El que te la lía es el blanco. Lleva circonio, y es para aluminio en alterna.", "En acero, con corriente continua, enciende mal."], cola: 0.35}
+- {id: codigo, voz: ["Y no te fíes solo del color: mira el código de la caja."], cola: 0.35}
+- {id: cierre, voz: ["Mándaselo al que compra tungsteno por el color.", "¿Cuál usas tú?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

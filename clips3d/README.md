@@ -88,7 +88,11 @@
 | o_arco | maqueta de ojo que mira un arco: fogonazos (0,45-2,6 s) | ojo de arco, careta | arco_soldadura_loop |
 | o_capa | células del ojo que se queman (0,2-1,2 s) y se sueltan (1,2-3,4 s); quedan los nervios | ojo de arco, por qué duele después | - |
 | o_rojo | ojo irritado, con venas y lágrimas | ojo de arco, humos | - |
+| u_cuatro | bandeja con tungsteno negro, dorado, azul y blanco; caen 0-0,6 s y el blanco tiembla 1,9-3,4 s | tungsteno, colores, elegir | golpe_metal_seco |
+| u_dorado | el tungsteno dorado sale de la bandeja y gira | tungsteno dorado, lantano | golpe_metal_seco |
+| u_probetas | tres tubos que se llenan distinto (1 / 1,5 / 2) con negro, dorado y azul | lantano, cantidad | clic_contador |
+| t_falla | el arco TIG enciende y se corta varias veces sobre acero | mal encendido, arco inestable | arco_encendido_zap |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py` y `clips11.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py` y `clips12.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
