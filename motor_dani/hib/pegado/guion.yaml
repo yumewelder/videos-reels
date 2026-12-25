@@ -1,0 +1,10 @@
+id: se_te_pega
+planos:
+- {id: hook, voz: ["Se te ha pegado el electrodo, y en unos segundos se pone al rojo.", "Haz esto, y en este orden."], cola: 0.3}
+- {id: uno, voz: ["Primero, un giro seco de muñeca, a un lado y al otro.", "Muchas veces ya salta."], cola: 0.3}
+- {id: dos, voz: ["¿No sale? Abre la pinza y suéltalo.", "Pero con la careta bajada, porque puede dar un chispazo."], cola: 0.3}
+- {id: tres, voz: ["Y no lo toques con la mano, que sigue quemando."], cola: 0.3}
+- {id: medio, voz: ["Vale, ya está suelto. ¿Y por qué se te pega otra vez?"], cola: 0.35}
+- {id: masa, voz: ["Mira la pinza de masa. Si muerde pintura u óxido, la corriente llega floja.", "Límpialo hasta ver metal."], cola: 0.3}
+- {id: amperios, voz: ["Y después, los amperios. Si vas corto, se pega.", "Empieza con unos treinta por cada milímetro de electrodo."], cola: 0.4}
+- {id: cierre, voz: ["Mándaselo al que arranca la pieza de la mesa a tirones.", "¿Cuántos se te han pegado hoy?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

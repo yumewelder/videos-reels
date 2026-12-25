@@ -79,7 +79,16 @@
 | t_asoma | el tungsteno asoma demasiado y la tobera baja (0,9-2,1 s) | cuánto debe asomar | arco_soldadura_loop |
 | t_tiembla | la antorcha tiembla y roza el baño (2,1 s) | pulso, mano en el aire | arco_encendido_zap |
 | t_choca | la varilla entra muy de pie y choca con la punta (1,15 s) | ángulo de la varilla | arco_encendido_zap |
+| e_giro | electrodo pegado: giro de muñeca a un lado y al otro (0,5-2 s) y salta (2,1 s) | se pega, qué hacer | golpe_metal_seco |
+| e_suelta | la pinza se abre y se aparta (1,0 s) con un chispazo; el electrodo queda pegado y al rojo | se pega, qué hacer | arco_encendido_zap |
+| e_masa / e_masa2 | pinza de masa sobre óxido (chisporrotea) / sobre metal limpio | masa, mala conexión | arco_encendido_zap |
+| m_emp / m_arr | una pistola MIG empujando / arrastrando, de lado | dirección, ángulo | arco_mig_fritura |
+| m_dos | dos cordones terminados: delante estrecho y alto, detrás ancho y plano | comparar A o B | - |
+| m_cor_arr / m_cor_emp | cortes: arrastrado (hondo) y empujado (poco hondo) | penetración MIG | radial_corte |
+| o_arco | maqueta de ojo que mira un arco: fogonazos (0,45-2,6 s) | ojo de arco, careta | arco_soldadura_loop |
+| o_capa | células del ojo que se queman (0,2-1,2 s) y se sueltan (1,2-3,4 s); quedan los nervios | ojo de arco, por qué duele después | - |
+| o_rojo | ojo irritado, con venas y lágrimas | ojo de arco, humos | - |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` y `clips10.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py` y `clips11.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

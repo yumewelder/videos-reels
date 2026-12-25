@@ -1,0 +1,10 @@
+id: ojo_de_arco
+planos:
+- {id: hook, voz: ["Seis de la tarde. Has mirado el arco sin careta, y no te duele nada.", "El problema llega a las tres de la mañana."], cola: 0.3}
+- {id: quema, voz: ["El arco lleva ultravioleta, y te ha quemado la capa de fuera del ojo.", "Igual que una quemadura de sol."], cola: 0.3}
+- {id: medio, voz: ["¿Y por qué no te avisa?"], cola: 0.35}
+- {id: capa, voz: ["Porque esa capa tarda unas horas en caerse. Y cuando se cae, deja los nervios al aire."], cola: 0.3}
+- {id: noche, voz: ["Ahí te despiertas: arena en los ojos, lágrimas, y no aguantas la luz."], cola: 0.3}
+- {id: hacer, voz: ["No te frotes, quítate las lentillas, y ve al médico.", "Lo normal es que se cure en uno o dos días."], cola: 0.3}
+- {id: otro, voz: ["Y ojo, que también te pasa con el arco del compañero de al lado."], cola: 0.4}
+- {id: cierre, voz: ["Mándaselo al que puntea sin careta, cerrando los ojos.", "¿Te ha pasado alguna vez?", "Tienes la guía gratis en mi perfil, y sígueme para más."], cola: 0.4}

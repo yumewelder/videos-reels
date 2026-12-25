@@ -1,0 +1,11 @@
+id: empujas_o_arrastras
+planos:
+- {id: hook, voz: ["Misma máquina, mismo hilo, y misma chapa.", "¿Por qué estos dos cordones no se parecen?"], cola: 0.3}
+- {id: pista, voz: ["Porque uno se hizo empujando la pistola, y el otro arrastrándola."], cola: 0.3}
+- {id: reto, voz: ["¿Cuál es el empujado, el A o el B?"], cola: 1.7}
+- {id: resp, voz: ["El B: ancho y plano. El A, el arrastrado, es más estrecho y más alto."], cola: 0.3}
+- {id: medio, voz: ["Pero la diferencia importante no se ve desde fuera."], cola: 0.35}
+- {id: dentro, voz: ["Córtalos por la mitad: el arrastrado entra más hondo, y el empujado se queda más arriba."], cola: 0.3}
+- {id: cuando, voz: ["Para chapa fina y aluminio, empuja.", "Para acero más grueso, arrastra.", "Y si tu hilo deja escoria, arrastra también."], cola: 0.3}
+- {id: angulo, voz: ["En los dos casos, inclina poco la pistola: entre cinco y quince grados."], cola: 0.4}
+- {id: cierre, voz: ["Mándaselo al que dice que solo hay una forma buena.", "¿Tú empujas, o arrastras?", "Tienes la guía gratis en mi perfil, y sígueme para más."], cola: 0.4}
