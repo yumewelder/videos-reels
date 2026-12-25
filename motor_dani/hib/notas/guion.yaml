@@ -1,0 +1,11 @@
+id: notas
+planos:
+- {id: hook, voz: ["Cinco cordones de inox.", "Ponles nota, solo por el color."], cola: 0.6}
+- {id: plata, voz: ["Plateado, un diez.", "Ni se ha enterado del aire."], cola: 0.3}
+- {id: paja, voz: ["Color paja, un nueve.", "El gas ha llegado bien."], cola: 0.3}
+- {id: dorado, voz: ["Dorado, un siete.", "Algo más de calor, pero suele valer."], cola: 0.3}
+- {id: azul, voz: ["Azul o morado, un cuatro.", "Mucho calor, o quitaste el gas demasiado pronto."], cola: 0.3}
+- {id: gris, voz: ["Y gris, un cero.", "Se ha oxidado. Limpia, y repite."], cola: 0.4}
+- {id: oxido, voz: ["Ese color no es pintura, es una capa de óxido.", "Y debajo, el inox protege menos."], cola: 0.3}
+- {id: quita, voz: ["Quítala con un cepillo que solo uses en inox, o con decapante."], cola: 0.3}
+- {id: cierre, voz: ["¿Qué nota sacas tú? Dímela.", "Mándaselo a quien presume de colores.", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

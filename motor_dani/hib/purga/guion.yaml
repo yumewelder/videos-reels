@@ -1,0 +1,10 @@
+id: purga
+planos:
+- {id: hook, voz: ["Por fuera, este tubo de inox está perfecto.", "Por dentro, está así."], cola: 0.7}
+- {id: que, voz: ["Esa costra negra sale en cuanto el metal caliente toca el aire."], cola: 0.4}
+- {id: porque, voz: ["La antorcha solo protege la cara de fuera.", "Por detrás, no hay gas."], cola: 0.3}
+- {id: riesgo, voz: ["Y en un tubo de comida o de agua, ahí se queda la suciedad.", "Además, el inox se oxida justo por esa zona."], cola: 0.3}
+- {id: sol, voz: ["¿Cómo se evita? Llenando el tubo de argón.", "Tapas los dos lados, y dejas un agujerito para que salga el aire."], cola: 0.4}
+- {id: trucos, voz: ["Espera a que salga todo el aire antes de encender.", "Y poco caudal: si entra fuerte, te empuja el baño."], cola: 0.3}
+- {id: bien, voz: ["Y por dentro queda así."], cola: 0.9}
+- {id: cierre, voz: ["Guárdalo para tu próximo tubo de inox.", "¿Tú miras el cordón por dentro?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

@@ -1,0 +1,10 @@
+id: sinvar
+planos:
+- {id: hook, voz: ["Este cordón no lleva varilla. Ni un gramo."], cola: 0.7}
+- {id: donde, voz: ["¿Y de dónde sale el metal? De los propios bordes.", "El arco los funde, y se unen entre ellos."], cola: 0.3}
+- {id: pega, voz: ["Por eso tienen que ir pegados, sin ningún hueco."], cola: 0.4}
+- {id: hueco, voz: ["Si queda hueco, el baño no tiene con qué rellenar.", "Y se abre un agujero."], cola: 0.5}
+- {id: cuando, voz: ["Va muy bien en chapa fina, hasta unos dos milímetros.", "Es rápido, y queda muy limpio."], cola: 0.3}
+- {id: ojo, voz: ["Ojo, porque queda un poco hundido.", "Donde tenga que aguantar, mejor pon varilla."], cola: 0.3}
+- {id: alu, voz: ["Y en muchos aluminios, ni lo intentes: se agrieta."], cola: 0.4}
+- {id: cierre, voz: ["Pruébalo hoy en un retal.", "¿Lo habías hecho alguna vez?", "Tienes la guía gratis en mi perfil, y sígueme para más."], cola: 0.4}
