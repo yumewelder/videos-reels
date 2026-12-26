@@ -1,0 +1,6 @@
+id: k_charco
+planos:
+- {id: a, voz: ["¿Cuándo metes la varilla?", "Avisa cuando toque."], cola: 1.9}
+- {id: b, voz: ["Ahora. Cuando el charco brilla, y tiene el ancho que quieres."], cola: .6}
+- {id: c, voz: ["Si te adelantas, la chapa sigue fría, y la varilla se queda pegada."], cola: .7}
+- {id: d, voz: ["Primero el charco, y luego la varilla.", "¿Habías esperado?"], cola: 1.1}

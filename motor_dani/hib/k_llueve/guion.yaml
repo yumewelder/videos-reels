@@ -1,0 +1,6 @@
+id: k_llueve
+planos:
+- {id: a, voz: ["Está lloviendo metal, y la culpa es de la varilla."], cola: .8}
+- {id: b, voz: ["La has metido en el arco. Se funde en el aire, y cae donde quiere."], cola: .6}
+- {id: c, voz: ["Bájala, casi tumbada, y toca solo el borde del charco."], cola: .7}
+- {id: d, voz: ["El charco la funde por ti.", "¿Te ha llovido alguna vez?"], cola: 1.1}

@@ -1,0 +1,6 @@
+id: k_punta
+planos:
+- {id: a, voz: ["Corta esto, antes de volver a soldar."], cola: .8}
+- {id: b, voz: ["Si sacas la varilla del gas, todavía al rojo, la punta se oxida."], cola: .8}
+- {id: c, voz: ["Y en el siguiente toque, esa suciedad acaba dentro del cordón."], cola: .7}
+- {id: d, voz: ["Entre toque y toque, déjala dentro del gas.", "¿Tú la cortas?"], cola: 1.1}

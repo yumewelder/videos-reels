@@ -1,0 +1,6 @@
+id: k_guante
+planos:
+- {id: a, voz: ["¿Cambiarías el electrodo con este guante?"], cola: 1.0}
+- {id: b, voz: ["Está empapado, y ya no te protege. Aunque no sueldes, la pinza sigue con tensión."], cola: .5}
+- {id: c, voz: ["Y si además pisas un charco, el calambre te cruza entero."], cola: .8}
+- {id: d, voz: ["Apaga la máquina, y ponte unos secos.", "¿Te ha dado calambre alguna vez?"], cola: 1.1}

@@ -118,7 +118,17 @@
 | h_baterias | cajón de baterías de vidrio; chispas a 2,0, 2,5 y 3,1 s | historia, electricidad | arco_encendido_zap |
 | h_desnudo | varilla de hierro sin revestir; deja poros | historia, poros | arco_mig_irregular |
 | h_pasta | varillas que bajan a un cubo de pasta (0-1,5 s) y salen revestidas (1,9-3,4 s) | historia, revestimiento | whoosh_metal |
+| w_camina | la antorcha TIG rueda con la tobera apoyada en el tubo, vista de frente | caminar la copa, tubería | gas_siseo_loop |
+| w_arriba | lo mismo desde arriba y a un lado | caminar la copa, tubería | gas_siseo_loop |
+| t_gotas | varilla metida en el arco: gotas que caen a 0,95, 2,0 y 3,05 s (tocan la chapa 0,33 s después) | varilla mal puesta | golpe_metal_seco |
+| t_charco | arco quieto: la chapa se calienta y el charco crece de 0,75 a 3,4 s | cuándo aportar, formar el baño | gas_siseo_loop |
+| t_pegada | la varilla toca la chapa fría (0,9 s) y se queda pegada; tirones a 1,6, 2,4 y 3,2 s | adelantarse con la varilla | golpe_metal_seco |
+| t_dentro | antorcha en sección con argón y varilla que no sale del gas | gas, varilla | gas_siseo_loop |
+| v_oxida | punta de varilla al rojo que se vuelve negra (0,5-2,5 s) | oxidación de la varilla | gas_siseo_loop |
+| v_corta | alicates que cortan la punta negra (1,35 s) | limpieza de la varilla | golpe_metal_seco |
+| g_mojado / g_seco | guante de cuero agarrando la pinza, empapado y goteando / seco | electrocución, EPIs | - |
+| g_charco | botas de trabajo dentro de un charco con ondas | electrocución, seguridad | arco_encendido_zap |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` y `clips15.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` y `clips16t.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

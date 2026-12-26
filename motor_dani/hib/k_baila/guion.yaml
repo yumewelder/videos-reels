@@ -1,0 +1,6 @@
+id: k_baila
+planos:
+- {id: a, voz: ["¿Por qué baila esta antorcha?", "No tiembla. Está apoyada en el tubo."], cola: .7}
+- {id: b, voz: ["La boquilla rueda de un lado a otro, y avanza poquito a poco."], cola: .6}
+- {id: c, voz: ["Así la mano descansa, y el cordón sale siempre igual."], cola: .8}
+- {id: d, voz: ["En tubería se usa mucho. En chapa fina, casi nunca.", "¿Lo has probado?"], cola: 1.1}
