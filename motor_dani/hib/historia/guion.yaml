@@ -1,0 +1,12 @@
+id: medio_historia
+planos:
+- {id: hook, voz: ["Este electrodo no se funde: es de carbón.", "Así se soldaba hace más de ciento cuarenta años."], cola: 0.35}
+- {id: fragua, voz: ["Y antes de eso solo había una manera.", "Meter dos hierros en el fuego y pegarlos a martillazos. Así, durante miles de años."], cola: 0.35}
+- {id: benardos, voz: ["En mil ochocientos ochenta y uno, un inventor llamado Benardos cambió el fuego por la electricidad.", "Llenaba baterías y las descargaba de golpe en un arco."], cola: 0.35}
+- {id: varilla, voz: ["Pero el carbón no aporta metal. Hacía falta una varilla en la otra mano.", "¿Te suena? Es la misma idea que el tig."], cola: 0.35}
+- {id: desnudo, voz: ["Pocos años después, el carbón se cambió por una varilla de hierro que se funde sola."], cola: 0.3}
+- {id: medio, voz: ["Parecía perfecto. Hasta que el cordón se rompía."], cola: 0.4}
+- {id: aire, voz: ["El aire se metía en el metal líquido y lo dejaba lleno de poros."], cola: 0.3}
+- {id: pasta, voz: ["La solución llegó en mil novecientos siete. Un sueco mojó la varilla en una pasta y la dejó secar.", "Al fundirse, esa capa protege el baño."], cola: 0.35}
+- {id: hoy, voz: ["Es el mismo invento que llevas hoy en la caja."], cola: 0.35}
+- {id: cierre, voz: ["Mándaselo al que se queja de su máquina.", "¿Con cuál te atreverías tú?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

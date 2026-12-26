@@ -1,0 +1,5 @@
+src=open("/home/claude/video/hib/portadas7.py").read().split('a,s,c=base("tonelada"')[0]; exec(src)
+import sys; sys.argv=["x"]; sys.path.insert(0,"/home/claude/video/hib")
+_im=cv2.imread("/home/claude/video/b3d/bib/t_k_historia/p000.jpg").astype(np.float32); _S=np.array([[.62,.30,.10],[.22,.66,.14],[.16,.42,.42]],np.float32); _im=np.clip(cv2.transform(_im,_S*.5+np.eye(3,dtype=np.float32)*.5),0,255).astype(np.uint8); z=1.32; _im=cv2.warpAffine(_im,np.float32([[z,0,540-z*520],[0,z,1010-z*1000]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+a,s,c=lienzo(_im); velo(c,0,760,215); velo(c,1920,1500,225); PAP=(240,222,186); TIN=(58,36,18); tx(c,"ASÍ SE SOLDABA",W/2,360,112,WHITE)
+c.save(); c.translate(W/2,520); c.rotate(-2); rr(c,-330,-100,330,124,14,(0,0,0),.5); rr(c,-330,-108,330,112,14,PAP); rr(c,-314,-92,314,96,8,TIN,1,5); ts(c,"EN 1881",0,62,150,TIN,mx=600); c.restore(); pill(c,"¿TE ATREVERÍAS?",W/2,1590,88,YEL,DARK); fin(a,c,"historia")

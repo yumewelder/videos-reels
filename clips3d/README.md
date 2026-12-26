@@ -111,7 +111,14 @@
 | z_fecha | de cerca, el aro del disco con la fecha V 03/2023 | caducidad | clic_contador |
 | z_rpm | etiqueta del disco: MÁX. 12.200 RPM | revoluciones | clic_contador |
 | z_guarda | el disco revienta (0,7 s) y la protección frena los trozos | protección, seguridad | impacto_grave |
+| h_carbon | electrodo de carbón con mango de madera (1881); no se funde | historia, arco de carbón | arco_soldadura_loop |
+| h_varilla | carbón y varilla de aporte aparte, a toques | historia, como el TIG | arco_soldadura_loop |
+| h_ascuas | dos hierros entre ascuas | forja, historia | - |
+| h_fragua | martillo sobre yunque: golpes a 0,75, 1,85 y 2,95 s; los hierros se unen | forja, historia | martillo_yunque |
+| h_baterias | cajón de baterías de vidrio; chispas a 2,0, 2,5 y 3,1 s | historia, electricidad | arco_encendido_zap |
+| h_desnudo | varilla de hierro sin revestir; deja poros | historia, poros | arco_mig_irregular |
+| h_pasta | varillas que bajan a un cubo de pasta (0-1,5 s) y salen revestidas (1,9-3,4 s) | historia, revestimiento | whoosh_metal |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py` y `clips14.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` y `clips15.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
