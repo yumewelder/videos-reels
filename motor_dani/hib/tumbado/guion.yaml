@@ -1,0 +1,10 @@
+id: demasiado_tumbado
+planos:
+- {id: hook, voz: ["Voy a ir tumbando el electrodo poco a poco.", "Fíjate en qué momento se estropea."], cola: 0.3}
+- {id: bien, voz: ["Casi recto, va fino. La escoria se queda detrás y el baño se ve limpio."], cola: 0.3}
+- {id: mal, voz: ["Pasados los veinticinco grados, el arco se alarga.", "Saca el metal del baño y lo llena todo de salpicaduras."], cola: 0.35}
+- {id: medio, voz: ["¿Y si lo inclinas hacia el otro lado?"], cola: 0.35}
+- {id: otro, voz: ["Peor. Empujas la escoria hacia delante, sueldas por encima y se queda dentro."], cola: 0.3}
+- {id: reloj, voz: ["Lo normal es entre cinco y quince grados, hacia donde avanzas.", "Piensa en la aguja de las horas a las doce y media."], cola: 0.35}
+- {id: ojo, voz: ["Ojo, subiendo en vertical es distinto: ahí se empuja un poco."], cola: 0.3}
+- {id: cierre, voz: ["Mándaselo al que suelda medio acostado.", "¿Tú a qué hora lo pones?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

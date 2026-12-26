@@ -1,0 +1,10 @@
+id: poro_tapado
+planos:
+- {id: hook, voz: ["Te sale un poro y sueldas por encima para taparlo.", "Mira lo que queda dentro."], cola: 0.35}
+- {id: dentro, voz: ["El hueco sigue ahí, pero ya no lo ves.", "Y la pieza aguanta menos de lo que parece."], cola: 0.3}
+- {id: quita, voz: ["Un poro no se tapa, se quita. Radial, hasta que no quede ni un punto negro."], cola: 0.3}
+- {id: cuanto, voz: ["Si es uno suelto, limpias esa zona.", "Si hay por todo el cordón, fuera el cordón entero."], cola: 0.3}
+- {id: medio, voz: ["Pero si sueldas otra vez sin más, te vuelve a salir."], cola: 0.35}
+- {id: causa, voz: ["Busca primero la causa: óxido o grasa, electrodo húmedo, o el arco demasiado largo."], cola: 0.3}
+- {id: bien, voz: ["Metal limpio, electrodo seco y arco corto. Ahora sí, suelda."], cola: 0.3}
+- {id: cierre, voz: ["Mándaselo al que lo tapa y dice que no se nota.", "¿Tú lo quitas o lo tapas?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

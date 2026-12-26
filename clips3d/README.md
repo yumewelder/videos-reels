@@ -92,7 +92,18 @@
 | u_dorado | el tungsteno dorado sale de la bandeja y gira | tungsteno dorado, lantano | golpe_metal_seco |
 | u_probetas | tres tubos que se llenan distinto (1 / 1,5 / 2) con negro, dorado y azul | lantano, cantidad | clic_contador |
 | t_falla | el arco TIG enciende y se corta varias veces sobre acero | mal encendido, arco inestable | arco_encendido_zap |
+| d_dos | dos cordones anchos y planos: delante con bolitas y zanjas, detrás limpio | amperios o velocidad, comparar | - |
+| d_bolas | electrodo con amperios de más: las bolitas se pegan alrededor | salpicaduras, exceso de amperios | arco_soldadura_loop |
+| d_zanja | de cerca, la zanja junto al cordón | mordedura | - |
+| d_rapido | va lento y ancho; desde 1,3 s avanza rápido y se estrecha | velocidad de avance | arco_soldadura_loop |
+| p_tapa | un cordón nuevo pasa por encima de otro con poros y los tapa | poros, chapuza | arco_soldadura_loop |
+| p_corte | corte con huecos dentro; una grieta sale de uno (1,9-3,3 s) | poros, defecto interno | golpe_metal_seco |
+| p_radial | radial: primera pasada (0-1,8 s) quedan puntos negros, segunda (2,1-3,9 s) limpio | reparar poros | radial_corte |
+| a_tumba | el electrodo se tumba de 8 a 60 grados; desde 25 salpica (ángulo = 8+52*suavizado(t, 0,35, 3,5)) | ángulo de avance | arco_soldadura_loop |
+| a_bien / a_mal | a 10 grados, limpio / a 48 grados, salpica todo | ángulo de avance | arco_soldadura_loop |
+| a_empuja | inclinado al revés: la escoria va por delante del baño | empujar, escoria | arco_soldadura_loop |
+| a_corte | corte con escoria atrapada | inclusión de escoria | - |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py` y `clips12.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py` y `clips13.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

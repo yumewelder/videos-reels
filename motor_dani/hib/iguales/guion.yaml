@@ -1,0 +1,10 @@
+id: dos_iguales
+planos:
+- {id: hook, voz: ["Estos dos cordones salen iguales: anchos y aplastados.", "Pero el fallo no es el mismo."], cola: 0.3}
+- {id: causa, voz: ["A uno le sobran amperios. En el otro, la mano va demasiado lenta."], cola: 0.3}
+- {id: bolas, voz: ["Primera pista: mira alrededor.", "Si está lleno de bolitas pegadas, sobran amperios."], cola: 0.3}
+- {id: zanja, voz: ["Segunda pista, los bordes. Una zanja al lado del cordón dice lo mismo."], cola: 0.3}
+- {id: rojo, voz: ["Tercera, el electrodo. Si se pone rojo a la mitad, baja la máquina."], cola: 0.3}
+- {id: medio, voz: ["¿Y si no ves ninguna de las tres?"], cola: 0.35}
+- {id: lento, voz: ["Entonces no toques la máquina. Avanza un poco más rápido.", "Si el cordón se estrecha, era eso."], cola: 0.35}
+- {id: cierre, voz: ["Mándaselo al que siempre le echa la culpa a la máquina.", "¿A ti qué te pasa más?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}
