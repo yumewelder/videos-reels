@@ -1,0 +1,11 @@
+id: discos_3d
+planos:
+- {id: hook, voz: ["Este disco de corte acaba de reventar.", "Y no era malo: lo estaban usando de lado."], cola: 0.35}
+- {id: corte, voz: ["Tiene un milímetro de grueso. Trabaja de canto y en línea recta, nada más."], cola: 0.3}
+- {id: desbaste, voz: ["Para comer metal, el de desbaste. Seis milímetros, inclinado unos treinta grados."], cola: 0.3}
+- {id: laminas, voz: ["Y para dejarlo fino, el de láminas, casi plano."], cola: 0.3}
+- {id: medio, voz: ["¿Y si el disco es el correcto, pero lleva años en el cajón?"], cola: 0.35}
+- {id: fecha, voz: ["La resina envejece. Mira la fecha del aro metálico: si ha pasado, a la basura."], cola: 0.3}
+- {id: rpm, voz: ["Y las revoluciones del disco, siempre iguales o más altas que las de tu amoladora."], cola: 0.3}
+- {id: guarda, voz: ["La protección no se quita. Si revienta, es lo que frena los trozos."], cola: 0.35}
+- {id: cierre, voz: ["Mándaselo al que desbasta con el de corte.", "¿Qué disco gastas más?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: 0.4}

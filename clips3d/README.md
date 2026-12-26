@@ -103,7 +103,15 @@
 | a_bien / a_mal | a 10 grados, limpio / a 48 grados, salpica todo | ángulo de avance | arco_soldadura_loop |
 | a_empuja | inclinado al revés: la escoria va por delante del baño | empujar, escoria | arco_soldadura_loop |
 | a_corte | corte con escoria atrapada | inclusión de escoria | - |
+| z_rompe | disco de corte usado de lado; revienta a los 0,8 s y los trozos vuelan a cámara lenta | discos, amoladora, accidente | radial_corte + impacto_grave |
+| z_canto | disco de corte de canto cortando una barra; se separa a los 3,1 s | cortar, amoladora | radial_corte |
+| z_desb | disco de desbaste a 30 grados comiendo un cordón | desbaste, amoladora | radial_corte |
+| z_lam | disco de láminas casi plano repasando la zona | acabado, láminas | radial_corte |
+| z_cajon | un cajón se abre con discos viejos dentro (0-1,3 s) | caducidad, taller | whoosh_metal |
+| z_fecha | de cerca, el aro del disco con la fecha V 03/2023 | caducidad | clic_contador |
+| z_rpm | etiqueta del disco: MÁX. 12.200 RPM | revoluciones | clic_contador |
+| z_guarda | el disco revienta (0,7 s) y la protección frena los trozos | protección, seguridad | impacto_grave |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py` y `clips13.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py` y `clips14.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
