@@ -132,7 +132,11 @@
 | q_gota | cae una gota en cada chapa (0,72 s): arriba se queda, abajo hierve y se va en vapor (hasta 2,8 s) | pieza caliente, quemaduras | gas_siseo_loop |
 | q_enfria | cordón al rojo que se apaga (0-2,7 s) hasta parecer frío | temperatura, quemaduras | - |
 | q_tiza | la tiza escribe QUEMA en la chapa (0,2-2,4 s) | avisar, orden en el taller | - |
+| s_junto | arco TIG sobre la chapa con el Sol enorme detrás | temperatura del arco, datos | arco_soldadura_loop |
+| s_sol | el Sol de cerca, con gránulos y halo | temperatura, datos | - |
+| s_mini | el arco muy de cerca, el Sol pequeño detrás | tamaño del arco | arco_soldadura_loop |
+| s_columnas | tres columnas a escala: 1.500, 5.500 y 10.000 (0,1-2,5 s) | comparar temperaturas | clic_contador |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` y `clips17.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py` y `clips18.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

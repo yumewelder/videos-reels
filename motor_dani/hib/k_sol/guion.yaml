@@ -1,0 +1,6 @@
+id: k_sol
+planos:
+- {id: a, voz: ["Esto está más caliente que la superficie del Sol."], cola: .9}
+- {id: b, voz: ["El Sol, por fuera, está a unos cinco mil quinientos grados."], cola: .6}
+- {id: c, voz: ["El centro de un arco de tig ronda los diez mil. Casi el doble."], cola: .8}
+- {id: d, voz: ["Y mide solo unos milímetros.", "¿Lo sabías?"], cola: 1.2}
