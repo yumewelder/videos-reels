@@ -1,0 +1,10 @@
+id: tonelada2
+planos:
+- {id: a, voz: ["De este centímetro de soldadura vamos a colgar peso.", "Di un número, y a ver si aciertas."], cola: .8}
+- {id: b, voz: ["Cien kilos. Ni se entera."], cola: .4}
+- {id: c, voz: ["Quinientos, lo que pesa un caballo. Ahí sigue."], cola: .5}
+- {id: d, voz: ["Pero ojo, esto solo vale si el metal ha entrado en las dos piezas."], cola: .3}
+- {id: e, voz: ["Si se queda encima, se suelta de un golpe."], cola: .5}
+- {id: f, voz: ["¿Y la que está bien hecha? Casi una tonelada.", "Como colgar un coche pequeño de un centímetro."], cola: .5}
+- {id: g, voz: ["Y ya lleva margen. Pero no cuelgues nada sin calcularlo, que un tirón multiplica la carga."], cola: .3}
+- {id: h, voz: ["Mándaselo a quien se fía de sus cordones.", "¿Habías acertado?", "Tienes la guía gratis en mi perfil, y sígueme para más."], cola: .4}

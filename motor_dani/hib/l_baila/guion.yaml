@@ -1,0 +1,10 @@
+id: l_baila
+planos:
+- {id: a, voz: ["Mira cómo baila esta antorcha. Y no es mal pulso.", "Al final te digo cuándo no hay que hacerlo."], cola: .4}
+- {id: b, voz: ["La boquilla va apoyada en el tubo, y rueda de un lado a otro, como quien mueve un bidón."], cola: .3}
+- {id: c, voz: ["En cada vaivén avanza un poquito, y el arco calienta los dos bordes."], cola: .3}
+- {id: d, voz: ["La varilla casi no se mueve. Va delante, apoyada en la junta."], cola: .3}
+- {id: e, voz: ["Ojo, que esto no sale el primer día. Se practica en frío, con la máquina apagada."], cola: .3}
+- {id: f, voz: ["Y cuando sale, la mano descansa, y el cordón queda igual de ancho de principio a fin."], cola: .4}
+- {id: g, voz: ["¿Y cuándo no? En tubo pequeño, en chapa fina y en aluminio. Ahí, a pulso."], cola: .5}
+- {id: h, voz: ["Mándaselo al que suelda tubería.", "¿Lo has probado?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: .4}

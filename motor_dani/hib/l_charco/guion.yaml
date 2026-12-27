@@ -1,0 +1,10 @@
+id: l_charco
+planos:
+- {id: a, voz: ["¿Cuándo metes la varilla? Avisa cuando toque."], cola: .7}
+- {id: b, voz: ["Aquí no. La chapa está al rojo, pero todavía no se ha fundido."], cola: .3}
+- {id: c, voz: ["Si te adelantas, la varilla se queda pegada, y a tirar de ella."], cola: .5}
+- {id: d, voz: ["Aquí tampoco. Ya hay charco, pero es pequeño."], cola: .5}
+- {id: e, voz: ["Ahora sí. Brilla, y tiene el ancho que quieres."], cola: .5}
+- {id: f, voz: ["¿Y si tarda mucho en salir? Te faltan amperios. ¿Se abre de golpe? Te sobran."], cola: .3}
+- {id: g, voz: ["Y ojo, que cada toque enfría el charco. Espera a que vuelva a brillar antes del siguiente."], cola: .4}
+- {id: h, voz: ["Mándaselo al que va con prisas.", "¿Habías esperado?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: .4}

@@ -1,0 +1,10 @@
+id: l_llueve
+planos:
+- {id: a, voz: ["Está lloviendo metal, y la culpa es de la varilla.", "Se arregla con tres cosas, y la última casi nadie la mira."], cola: .4}
+- {id: b, voz: ["La has metido en el arco. Se funde en el aire, y cae donde quiere."], cola: .3}
+- {id: c, voz: ["Y donde cae, la chapa está fría. La gota se queda encima, sin fundir."], cola: .3}
+- {id: d, voz: ["Primero, baja la varilla, casi tumbada."], cola: .3}
+- {id: e, voz: ["Segundo, no busques el arco, busca el borde del charco. Toca, y retira."], cola: .3}
+- {id: f, voz: ["Ojo, si la metes muy de pie, chocas con el tungsteno, y toca parar a afilar."], cola: .4}
+- {id: g, voz: ["Y tercero, al retirarla, que la punta no salga del gas.", "Si sale, se oxida, y esa suciedad acaba en el cordón."], cola: .4}
+- {id: h, voz: ["Mándaselo al que acaba con la chapa llena de bolitas.", "¿Te ha llovido alguna vez?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: .4}

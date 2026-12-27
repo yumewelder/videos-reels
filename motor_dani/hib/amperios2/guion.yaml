@@ -1,0 +1,9 @@
+id: amperios2
+duracion_max: 48
+planos:
+- {id: hook, voz: ["El electrodo se te ha pegado. Subes la máquina,", "y ahora se pone al rojo."]}
+- {id: promesa, voz: ["Hay una cuenta muy fácil para acertar, y te la enseño al final."]}
+- {id: cordon, voz: ["Primero, el cordón ya te lo está diciendo.", "Si queda alto y estrecho, te falta. Si muerde los bordes, te sobra."]}
+- {id: tabla, voz: ["Segundo, lo pone en la caja. El de dos y medio, de sesenta a noventa.", "El de tres con dos, de noventa a ciento treinta.", "Y el de cuatro, de ciento veinte a ciento ochenta."]}
+- {id: cuenta, voz: ["¿No tienes la caja? Aquí va la cuenta. Multiplica los milímetros por treinta.", "Con uno de tres con dos, empiezas en noventa y seis, y afinas mirando el cordón."]}
+- {id: cierre, voz: ["Guárdalo para tu próximo electrodo.", "¿Qué diámetro usas más?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

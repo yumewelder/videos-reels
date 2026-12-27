@@ -1,0 +1,10 @@
+id: l_sol
+planos:
+- {id: a, voz: ["Esto está más caliente que la superficie del Sol.", "Y la punta que lo aguanta no se derrite. Ahora verás por qué."], cola: .4}
+- {id: b, voz: ["El Sol, por fuera, está a unos cinco mil quinientos grados."], cola: .3}
+- {id: c, voz: ["El centro de un arco de tig ronda los diez mil. Casi el doble."], cola: .5}
+- {id: d, voz: ["Entonces, ¿por qué no se funde el tungsteno?"], cola: .4}
+- {id: e, voz: ["Uno, es el metal que más aguanta. Se funde a más de tres mil cuatrocientos grados."], cola: .3}
+- {id: f, voz: ["Y dos, con la antorcha al negativo, cerca del setenta por ciento del calor se va a la pieza."], cola: .3}
+- {id: g, voz: ["¿Y si la pones al positivo? Mira, la punta se hace una bola."], cola: .6}
+- {id: h, voz: ["Mándaselo al que dice que soldar no tiene misterio.", "¿Lo sabías?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: .4}

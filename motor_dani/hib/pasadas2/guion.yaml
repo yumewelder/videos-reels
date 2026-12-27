@@ -1,0 +1,13 @@
+id: pasadas2
+duracion_max: 47
+planos:
+- {id: hook, voz: ["Esta soldadura no se ha hecho de una vez. Cuenta las pasadas.", "Al final te digo cuántas son."], cola: .3}
+- {id: raiz, voz: ["Se empieza por el fondo. Esta une los dos lados, y se llama raíz."]}
+- {id: relleno, voz: ["Encima va el relleno, que sube capa a capa. No pierdas la cuenta."]}
+- {id: porque, voz: ["¿Y por qué no llenarlo de una vez?", "Porque con tanto metal junto los lados no funden bien, y quedan huecos dentro."]}
+- {id: escoria, voz: ["Ojo, entre pasada y pasada, pica y cepilla.", "Si no, la escoria se queda atrapada."]}
+- {id: peinado, voz: ["Y la última es el peinado, la que se ve."]}
+- {id: opciones, voz: ["¿Cuántas llevas? ¿Una, tres o cinco?"], cola: 1.5}
+- {id: sol, voz: ["Son cinco. Una de raíz, tres de relleno y el peinado."], cola: .4}
+- {id: depende, voz: ["Y no es un número fijo. Cuanto más gruesa la chapa, más pasadas."]}
+- {id: cierre, voz: ["¿Habías acertado?", "Tienes la guía gratis en mi perfil, y sígueme para más."]}

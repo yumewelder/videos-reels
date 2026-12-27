@@ -1,0 +1,9 @@
+id: l_punta
+planos:
+- {id: a, voz: ["Corta esto, antes de volver a soldar.", "Está ensuciando tu cordón, y casi nadie lo mira."], cola: .4}
+- {id: b, voz: ["Al retirar la varilla, la punta sale al rojo.", "Si en ese momento está fuera del gas, el aire la oxida."], cola: .5}
+- {id: c, voz: ["Y en el siguiente toque, esa costra negra va directa al charco."], cola: .4}
+- {id: d, voz: ["Por eso, cuando pares, un corte de alicate, y empiezas con metal limpio."], cola: .3}
+- {id: e, voz: ["¿Y mientras sueldas? Aquí está el truco. Retírala solo un poco, sin que salga nunca del gas."], cola: .5}
+- {id: f, voz: ["Y antes de empezar, pásale un trapo limpio. La grasa de los guantes también acaba dentro."], cola: .3}
+- {id: h, voz: ["Mándaselo al que aprovecha la varilla hasta el final.", "¿Tú la cortas?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: .4}
