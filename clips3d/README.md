@@ -128,7 +128,11 @@
 | v_corta | alicates que cortan la punta negra (1,35 s) | limpieza de la varilla | golpe_metal_seco |
 | g_mojado / g_seco | guante de cuero agarrando la pinza, empapado y goteando / seco | electrocución, EPIs | - |
 | g_charco | botas de trabajo dentro de un charco con ondas | electrocución, seguridad | arco_encendido_zap |
+| q_dos | dos chapas soldadas idénticas, una encima de otra | comparar A o B | - |
+| q_gota | cae una gota en cada chapa (0,72 s): arriba se queda, abajo hierve y se va en vapor (hasta 2,8 s) | pieza caliente, quemaduras | gas_siseo_loop |
+| q_enfria | cordón al rojo que se apaga (0-2,7 s) hasta parecer frío | temperatura, quemaduras | - |
+| q_tiza | la tiza escribe QUEMA en la chapa (0,2-2,4 s) | avisar, orden en el taller | - |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` y `clips16t.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` y `clips17.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

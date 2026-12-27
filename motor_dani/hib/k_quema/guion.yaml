@@ -1,0 +1,6 @@
+id: k_quema
+planos:
+- {id: a, voz: ["Una de estas dos piezas te quema.", "¿La de arriba, o la de abajo?"], cola: 1.2}
+- {id: b, voz: ["La de abajo. Acaba de salir de soldar, y parece fría."], cola: .8}
+- {id: c, voz: ["El acero deja de brillar a unos quinientos grados, y a trescientos sigue quemando."], cola: .5}
+- {id: d, voz: ["Escríbelo con tiza, y nadie la toca.", "¿Te has quemado así?"], cola: 1.1}
