@@ -136,7 +136,18 @@
 | s_sol | el Sol de cerca, con gránulos y halo | temperatura, datos | - |
 | s_mini | el arco muy de cerca, el Sol pequeño detrás | tamaño del arco | arco_soldadura_loop |
 | s_columnas | tres columnas a escala: 1.500, 5.500 y 10.000 (0,1-2,5 s) | comparar temperaturas | clic_contador |
+| r_oxida | cordón de inox limpio, cae agua salada y solo se oxida el cordón (0,8-3,6 s) | corrosión, varilla equivocada | impacto_grave |
+| r_mar | barandilla de inox junto al mar con el cordón oxidado y chorretones | corrosión, inox 316 | - |
+| r_iman | un imán baja sobre dos chapas de inox y no se pega | 304 y 316 | - |
+| r_gota | gota de reactivo en dos chapas: la derecha se oscurece (2-3,5 s) | molibdeno, 304 y 316 | - |
+| r_parejas | tres uniones de inox con su varilla, llegan a 0, 0,95 y 1,9 s; la tercera con hierro | tabla de varillas | golpe_metal_seco |
+| c_caja | la caja vuelca y caen doce electrodos revueltos (0-1,3 s) | electrodos mezclados | golpe_metal_seco |
+| c_marca | cuatro electrodos con su número: E 6013, E 7018, E 6010 y ENi-CI | tabla de electrodos | - |
+| c_reja | reja de tubo fino soldada con electrodo | 6013, chapa fina | arco_soldadura_loop |
+| c_oxido | electrodo entrando en chapa muy oxidada | 6010, óxido | arco_soldadura_loop |
+| c_grieta | carcasa de fundición con una grieta | fundición | - |
+| c_niquel | tres cordones cortos de níquel tapan la grieta (0,3, 1,4 y 2,5 s) | fundición, enfriar | arco_soldadura_loop |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py` y `clips18.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py`, `clips18.py` y `clips19.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

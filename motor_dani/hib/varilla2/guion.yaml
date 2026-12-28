@@ -1,0 +1,9 @@
+id: varilla2
+planos:
+- {id: a, voz: ["Este cordón de inox quedó perfecto, y a los meses se ha oxidado.", "La chapa sigue brillante, solo ha caído el cordón."], cola: .3}
+- {id: b, voz: ["Al final te digo qué varilla va para cada inox."], cola: .3}
+- {id: c, voz: ["Mira, el trescientos cuatro y el trescientos dieciséis son iguales a la vista.", "Y el imán no ayuda, normalmente no se pega a ninguno."], cola: .3}
+- {id: d, voz: ["Lo que cambia es el molibdeno, que protege de la sal.", "Esta chapa lo llevaba. La varilla, no."], cola: .3}
+- {id: e, voz: ["¿Y cómo sabes cuál tienes?", "Pones una gota de reactivo, y si se oscurece, lleva molibdeno."], cola: .3}
+- {id: f, voz: ["Para el trescientos cuatro, varilla trescientos ocho ele.", "Para el trescientos dieciséis, trescientos dieciséis ele.", "Y para inox y hierro, trescientos nueve ele."], cola: .5}
+- {id: h, voz: ["Mándaselo a quien suelda todo el inox usando la misma varilla.", "¿Tú cuál gastas más?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: .5}
