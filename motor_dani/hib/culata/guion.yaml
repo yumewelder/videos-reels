@@ -1,0 +1,11 @@
+id: culata
+planos:
+- {id: a, voz: ["Esta culata de coche se ha rajado justo entre las dos válvulas.", "Es de aluminio y se puede soldar, pero al final hay una prueba que no todas pasan."], cola: .3}
+- {id: b, voz: ["Primero se quitan los asientos y se abre la grieta, hasta que no queda ni rastro."], cola: .3}
+- {id: c, voz: ["Luego se calienta la pieza entera en el horno."], cola: .3}
+- {id: d, voz: ["Y mira lo que pasa. Suda el aceite que tenía dentro, y hay que limpiarla otra vez."], cola: .3}
+- {id: e, voz: ["Ahora sí se suelda, en tig y en corriente alterna, rellenando poco a poco."], cola: .4}
+- {id: f, voz: ["Ya está soldada, y todavía no sirve.", "El calor la ha doblado, y la regla ya no asienta."], cola: .3}
+- {id: g, voz: ["Se fresa la cara hasta dejarla plana."], cola: .3}
+- {id: i, voz: ["Y llega la prueba. Aire a presión, bajo el agua.", "Si salen burbujas, sigue rajada. Si no sale ninguna, vuelve al coche."], cola: .4}
+- {id: h, voz: ["Mándaselo a quien tiraría la culata sin pensarlo.", "¿Tú la soldarías, o la cambiarías?", "Tienes la chuleta gratis en mi perfil, y sígueme para más."], cola: .5}
