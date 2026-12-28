@@ -1,5 +1,5 @@
 import sys; sys.path.insert(0,"/home/claude/video/hib"); from planos import *
-D="/home/claude/video/hib/culata"; CU,AB,AC,HO,TI,RE,FR,BU,LI=[Clip("r_"+x) for x in("culata","abre","aceite","horno","tigalu","regla","fresa","burb","lista")]
+D="/home/claude/video/hib/culata"; CU,AB,AC,HO,TI,RE,FR,BU,LI=[Clip("rc_"+x) for x in("culata","abre","aceite","horno","tigalu","regla","fresa","burb","lista")]
 PL=dict(
 a=plano([(0,CU,.0,.85,1.03,.012,.5,.5),("#1",CU,3.0,.12,1.12,.02,.48,.5),("prueba",BU,.3,1.,1.05,.01,.5,.5)],[(0,"SE HA RAJADO",WHITE),("#1","¿SE SALVA?",YEL),("prueba","LA PRUEBA FINAL",RED)],[("válvulas","ENTRE LAS VÁLVULAS",1400,"r"),("aluminio","ES ALUMINIO",1400,"n")]),
 b=plano([(0,AB,.1,.76,1.04,.012,.5,.5)],[(0,"FUERA LA GRIETA",YEL)],[("asientos","SIN LOS ASIENTOS",1400,"n"),("rastro","ENTERA",1400,"v")]),

@@ -147,16 +147,16 @@
 | c_oxido | electrodo entrando en chapa muy oxidada | 6010, óxido | arco_soldadura_loop |
 | c_grieta | carcasa de fundición con una grieta | fundición | - |
 | c_niquel | tres cordones cortos de níquel tapan la grieta (0,3, 1,4 y 2,5 s) | fundición, enfriar | arco_soldadura_loop |
-| r_culata | culata de aluminio: la cámara entra hasta la grieta entre asientos | automoción, aluminio | impacto_grave |
-| r_abre | fresa de carburo abriendo la grieta, asientos fuera (0,2-3,2 s) | preparar grieta | radial_corte |
-| r_aceite | el aluminio caliente suda aceite por los poros (0,2-3,4 s) | aluminio fundido, limpieza | - |
-| r_horno | la culata en un horno con resistencias | precalentar | - |
-| r_tigalu | tig en alterna rellena la ranura (0,1-3,5 s) y queda el cordón | tig aluminio, reparar | arco_soldadura_loop |
-| r_regla | regla que cojea y deja pasar luz | deformación | - |
-| r_fresa | plato de fresar dejando la cara plana (0-3,4 s) | mecanizar | radial_corte |
-| r_burb | prueba bajo el agua: burbujas por la grieta | prueba de presión, fugas | - |
-| r_lista | culata terminada, cámara lateral | resultado | - |
+| rc_culata | culata de aluminio: la cámara entra hasta la grieta entre asientos | automoción, aluminio | impacto_grave |
+| rc_abre | fresa de carburo abriendo la grieta, asientos fuera (0,2-3,2 s) | preparar grieta | radial_corte |
+| rc_aceite | el aluminio caliente suda aceite por los poros (0,2-3,4 s) | aluminio fundido, limpieza | - |
+| rc_horno | la culata en un horno con resistencias | precalentar | - |
+| rc_tigalu | tig en alterna rellena la ranura (0,1-3,5 s) y queda el cordón | tig aluminio, reparar | arco_soldadura_loop |
+| rc_regla | regla que cojea y deja pasar luz | deformación | - |
+| rc_fresa | plato de fresar dejando la cara plana (0-3,4 s) | mecanizar | radial_corte |
+| rc_burb | prueba bajo el agua: burbujas por la grieta | prueba de presión, fugas | - |
+| rc_lista | culata terminada, cámara lateral | resultado | - |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py`, `clips18.py`, `clips19.py` y `clips20.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py`, `clips18.py`, `clips19.py` y `clips21.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
