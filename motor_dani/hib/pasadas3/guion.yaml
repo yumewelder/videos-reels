@@ -7,4 +7,4 @@ planos:
 - {id: escoria, voz: ["Entre pasada y pasada, pica y cepilla.", "Si no, la escoria se queda atrapada."], cola: .2}
 - {id: peinado, voz: ["Y la última es el peinado, la que se ve."], cola: .2}
 - {id: opciones, voz: ["¿Cuántas llevas? ¿Una, tres o cinco?"], cola: 1.4}
-- {id: sol, voz: ["Son cinco. Una de raíz, tres de relleno y el peinado.", "Mándaselo a quien haya dicho tres, y sígueme para más."], cola: .5}
+- {id: sol, voz: ["Son cinco. Una de raíz, tres de relleno y el peinado.", "Mándaselo a quien lo hace todo de una pasada, y sígueme para más."], cola: .5}
