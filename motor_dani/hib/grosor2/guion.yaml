@@ -1,0 +1,11 @@
+id: grosor2
+planos:
+- {id: a, voz: ["Ochenta amperios en una chapa de uno.", "Y ya no hay chapa."], cola: .2}
+- {id: b, voz: ["Ochenta son para una de dos. En tig, unos cuarenta por milímetro, como mucho."], cola: .3}
+- {id: uno, voz: ["En uno, de treinta a cuarenta.", "Y varilla de uno."], cola: .3}
+- {id: dos, voz: ["En dos, de sesenta a ochenta.", "Y varilla de uno seis."], cola: .3}
+- {id: reto, voz: ["¿Y en tres? Haz la cuenta."], cola: 1.2}
+- {id: tres, voz: ["De noventa a ciento veinte.", "Y varilla de dos cuatro."], cola: .3}
+- {id: varilla, voz: ["Si la varilla es muy gorda, enfría el baño, y se queda pegada."], cola: .3}
+- {id: inox, voz: ["Y en inox baja un poco, porque guarda más el calor."], cola: .3}
+- {id: fin, voz: ["Mándaselo a quien pone los mismos amperios a todo, y sígueme para más."], cola: .8}

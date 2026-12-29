@@ -1,0 +1,7 @@
+id: cual3
+planos:
+- {id: a, voz: ["Se te han mezclado los electrodos.", "Este es el sesenta trece. Arranca fácil, y va bien en chapa fina, rejas y tubo."], cola: .3}
+- {id: d, voz: ["El setenta dieciocho es para lo que aguanta peso, como vigas y soportes.", "Pero tiene que estar seco."], cola: .3}
+- {id: e, voz: ["El sesenta diez entra a fondo aunque quede algo de óxido.", "Ojo, que no todas las máquinas pueden usarlo."], cola: .3}
+- {id: f, voz: ["¿Y si se te raja una carcasa de fundición?", "Ninguno de los tres es para eso.", "Se usa uno de níquel, en cordones cortos y dejando enfriar."], cola: .4}
+- {id: g, voz: ["Chapa fina, estructura, óxido y fundición.", "Mándaselo a quien usa el mismo para todo, y sígueme para más."], cola: .6}

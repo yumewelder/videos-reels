@@ -1,0 +1,10 @@
+id: pasadas3
+planos:
+- {id: hook, voz: ["Esto no se ha soldado de una vez.", "¿Cuántas pasadas cuentas?"], cola: .2}
+- {id: raiz, voz: ["La del fondo une los dos lados. Es la raíz."], cola: .2}
+- {id: relleno, voz: ["Encima va el relleno, que sube capa a capa. No pierdas la cuenta."], cola: .2}
+- {id: porque, voz: ["¿Y por qué no llenarlo de una vez?", "Porque con tanto metal junto los lados no funden bien, y quedan huecos dentro."], cola: .2}
+- {id: escoria, voz: ["Entre pasada y pasada, pica y cepilla.", "Si no, la escoria se queda atrapada."], cola: .2}
+- {id: peinado, voz: ["Y la última es el peinado, la que se ve."], cola: .2}
+- {id: opciones, voz: ["¿Cuántas llevas? ¿Una, tres o cinco?"], cola: 1.4}
+- {id: sol, voz: ["Son cinco. Una de raíz, tres de relleno y el peinado.", "Mándaselo a quien haya dicho tres, y sígueme para más."], cola: .5}
