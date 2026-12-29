@@ -1,0 +1,9 @@
+id: mixta2
+planos:
+- {id: a, voz: ["Inox con hierro. Quedó perfecto, y al enfriar se rajó.", "No es la mano, es la varilla."], cola: .2}
+- {id: b, voz: ["Al fundirse, los dos metales se mezclan dentro del cordón.", "Y si eliges mal la varilla, esa mezcla sale dura, y se parte."], cola: .2}
+- {id: c, voz: ["La del hierro, fuera.", "La tres cero ocho, la del inox de siempre, a veces aguanta y a veces no.", "La que va aquí es la trescientos nueve L."], cola: .2}
+- {id: d, voz: ["Lleva más cromo y más níquel.", "Por eso aguanta aunque se le mezcle hierro."], cola: .3}
+- {id: e, voz: ["Aun así, mete poco calor.", "Cuanto más hierro fundes, más se estropea la mezcla."], cola: .2}
+- {id: f, voz: ["Y ojo, el lado del hierro se va a oxidar igual.", "Límpialo, y píntalo al terminar."], cola: .2}
+- {id: fin, voz: ["Aquí tienes qué varilla va en cada caso.", "Mándaselo a quien suelda con la que tiene a mano, y sígueme para más."], cola: .5}

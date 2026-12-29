@@ -162,7 +162,14 @@
 | g_gatillo | reloj de litros a cero; se abre el gas (1,5 s) y sube a 8 L/min | caudal | gas_siseo_loop |
 | g_dos | los dos relojes de frente: 120 bar y 8 L/min | comparar | - |
 | g_medidor | medidor de bola en la boquilla TIG: marca 5 | fugas, caudal real | gas_siseo_loop |
+| mq_corta | electrodo soldando; el arco se corta a 0,95 s y el metal se enfría | parada de la máquina | arco_soldadura_loop |
+| mq_para | soldadora de frente: a 0,7 s salta el piloto TEMP y la pantalla pasa de 200 A a tres rayas | sobrecalentamiento, ciclo de trabajo | impacto_grave |
+| mq_vent | ventilador trasero girando; el interior pasa de naranja a oscuro | refrigeración | gas_siseo_loop |
+| mq_placa | placa de características: 60 % a 200 A y 100 % a 155 A; cambia de columna a los 2-3 s | ciclo de trabajo | - |
+| mq_dos | dos soldadoras que marcan 200 A; la pequeña se para a 1,2 s | comparar máquinas | impacto_grave |
+| j_raja | unión de inox y hierro: el cordón se raja a tirones (0,5 / 1,1 / 1,7 s) | varilla equivocada, grieta | golpe_metal_seco |
+| j_varillas | la unión y tres varillas: la cobriza (1,0 s) y la segunda (1,9 s) ruedan fuera; la tercera se acerca al cordón (2,6-3,4 s) | elegir varilla, 309L | whoosh_metal |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py`, `clips18.py`, `clips19.py`, `clips21.py`, `clips22.py` y `clips23.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py`, `clips18.py`, `clips19.py`, `clips21.py`, `clips22.py`, `clips23.py`, `clips24.py` y `clips25.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

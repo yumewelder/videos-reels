@@ -1,0 +1,8 @@
+id: maquina
+planos:
+- {id: a, voz: ["Se te ha cortado el arco a mitad de cordón.", "Y la máquina sigue encendida."], cola: .2}
+- {id: b, voz: ["Mira el piloto: está demasiado caliente, y se ha parado para no quemarse."], cola: .2}
+- {id: c, voz: ["No la apagues todavía.", "El ventilador la está enfriando, y en unos minutos vuelve sola."], cola: .2}
+- {id: d, voz: ["¿Cuánto aguanta? Lo pone en su placa.", "A doscientos amperios, sesenta por ciento: seis minutos soldando y cuatro parada.", "A ciento cincuenta y cinco, puede soldar sin parar."], cola: .2}
+- {id: e, voz: ["Ojo al comprar. Las dos dicen doscientos amperios.", "Pero la pequeña, al veinte por ciento: sueldas dos minutos y esperas ocho."], cola: .2}
+- {id: fin, voz: ["Mira la tuya antes de echarle la culpa.", "Mándaselo a quien está mirando máquinas, y sígueme para más."], cola: .5}
