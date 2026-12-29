@@ -8,11 +8,11 @@ def mins(c,n,y,t,k,col=ORANGE):
         x=W/2+(i-4.5)*92; c.save(); c.translate(x,y); c.scale(q,q); rr(c,-40,-46,40,50,16,(0,0,0),.5); rr(c,-40,-50,40,46,16,col if i<n else (74,130,214)); f=F(48); s=str(i+1); c.drawString(s,-f.measureText(s)/2,15,f,PT(DARK if i<n else WHITE)); c.restore()
 def dx(c,t,P,C,ct,kw):
     a,b=cu(P,"seis"),cu(P,"#2")
-    if t<b: mins(c,6,1304,t,a)
-    else: mins(c,10,1304,t,b+.3)
+    if t<b: mins(c,6,1284,t,a)
+    else: mins(c,10,1284,t,b+.3)
 def ex(c,t,P,C,ct,kw):
     b=cu(P,"#1")
-    if t>b: pill(c,"60 %",300,620,84,GREEN,DARK,pop(t,b)); pill(c,"20 %",800,690,84,RED,WHITE,pop(t,cu(P,"veinte"))); mins(c,2,1304,t,cu(P,"dos@2"),RED)
+    if t>b: pill(c,"60 %",300,620,84,GREEN,DARK,pop(t,b)); pill(c,"20 %",800,690,84,RED,WHITE,pop(t,cu(P,"veinte"))); mins(c,2,1284,t,cu(P,"dos@2"),RED)
 def fx(c,t,P,C,ct,kw):
     t2=P["fr"][1]["t"]
     tabla(c,t+.2,430,("PONE","SUELDAS","PARADA"),(("20 %","2 min","8 min"),("40 %","4 min","6 min"),("60 %","6 min","4 min"),("100 %","sin parar","-")),(230,540,850),h=128,hl=-1)

@@ -16,7 +16,7 @@ def fx(c,t,P,C,ct,kw):
 PL=dict(
 a=plano([(0,RJ,.0,.15,1.02,.02,.5,.5),("rajó+-.05",RJ,.50,.85,1.10,.02,.5,.5)],[(0,"INOX CON HIERRO",WHITE),("rajó","SE HA RAJADO",RED),("#1","ES LA VARILLA",YEL)],[],lad),
 b=plano([(0,J2,.2,.7,1.05,.03,.5,.55),("#1",RJ,1.3,.6,1.38,.02,.5,.48)],[(0,"SE MEZCLAN",YEL),("#1","MALA VARILLA",WHITE)],[("cordón","LOS DOS METALES",1400,"o"),("dura","SALE DURA",1400,"r"),("parte","Y SE PARTE",1400,"r")]),
-c=plano([(0,VA,.45,.85,1.0,.0,.5,.5),("#1",VA,1.72,.03,1.0,.008,.5,.5),("no",VA,1.88,.8,1.02,.0,.5,.5),("#2",VA,2.55,.55,1.0,.0,.5,.5)],[(0,"LA DEL HIERRO",WHITE),("#1","LA 308L",WHITE),("#2","LA 309L",GREEN)],[("fuera","FUERA",1400,"r"),("siempre","LA DEL INOX DE SIEMPRE",1400,"n"),("aguanta","A VECES AGUANTA",1400,"a"),("no","A VECES NO",1400,"r"),("trescientos","ESTA SÍ",1400,"v")]),
+c=plano([(0,VA,.45,.85,1.0,.0,.5,.5),("#1",VA,1.72,.03,1.0,.008,.5,.5),("no",VA,1.88,.8,1.02,.0,.5,.5),("#2",VA,2.55,.55,1.0,.0,.5,.5)],[(0,"LA DEL HIERRO",WHITE),("#1","LA 308L",WHITE),("#2","LA 309L",GREEN)],[("fuera","FUERA",1400,"r"),("#1+.1","LA DEL INOX DE SIEMPRE",1400,"n"),("aguanta","A VECES AGUANTA",1400,"a"),("no","A VECES NO",1400,"r"),("#2+.1","ESTA SÍ",1400,"v")]),
 d=plano([(0,VA,3.4,.12,1.5,.02,.5,.45)],[(0,"LLEVA MÁS",GREEN)],[("aguanta","AGUANTA LA MEZCLA",1400,"v")],barras,osc=.35),
 e=plano([(0,J2,1.4,.5,1.12,.02,.5,.55)],[(0,"POCO CALOR",YEL)],[("#1","MÁS HIERRO FUNDIDO, PEOR",1400,"r")]),
 f=plano([(0,JM,.4,.4,1.5,.03,.5,.36)],[(0,"SE OXIDA IGUAL",WHITE),("#1","AL TERMINAR",YEL)],[("límpialo","LIMPIA",1270,"n"),("píntalo","Y PINTA",1400,"v")]),
