@@ -157,7 +157,12 @@
 | rc_burb | prueba bajo el agua: burbujas por la grieta | prueba de presión, fugas | - |
 | rc_lista | culata terminada, cámara lateral | resultado | - |
 | t_agujero | TIG con amperios de más en chapa fina: el baño se hunde y se abre el agujero (1,85 s) | amperios de más, chapa fina, gancho | impacto_grave |
+| g_bares | regulador de dos relojes con números: 20 bar y 0 L/min; la cámara entra al de bares | presión y caudal, botella | - |
+| g_vacia | la aguja de la botella baja de 200 a 20 bar (0,5-3,6 s) | botella vacía | - |
+| g_gatillo | reloj de litros a cero; se abre el gas (1,5 s) y sube a 8 L/min | caudal | gas_siseo_loop |
+| g_dos | los dos relojes de frente: 120 bar y 8 L/min | comparar | - |
+| g_medidor | medidor de bola en la boquilla TIG: marca 5 | fugas, caudal real | gas_siseo_loop |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py`, `clips18.py`, `clips19.py`, `clips21.py` y `clips22.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py`, `clips18.py`, `clips19.py`, `clips21.py`, `clips22.py` y `clips23.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

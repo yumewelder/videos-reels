@@ -1,0 +1,9 @@
+id: reloj
+planos:
+- {id: a, voz: ["Tu reloj marca veinte, y no son veinte litros.", "Son bares, y te queda muy poca botella."], cola: .3}
+- {id: b, voz: ["Este reloj es lo que hay dentro. Llena, marca unos doscientos, y va bajando hasta que te quedas sin gas."], cola: .3}
+- {id: c, voz: ["Los litros son este otro. Pero con la antorcha cerrada, no te dice nada.", "Abre el gas, y míralo mientras sale."], cola: .4}
+- {id: d, voz: ["Marca ocho litros. ¿Seguro que llegan ocho a la tobera?"], cola: .7}
+- {id: e, voz: ["Aquí llegan cinco. Busca una fuga en la manguera.", "Se comprueba así, poniendo un medidor en la boquilla."], cola: .3}
+- {id: f, voz: ["Y ojo, si en los dos relojes pone bar, el tuyo no mide litros."], cola: .3}
+- {id: fin, voz: ["Bares, lo que queda. Litros, lo que sale.", "Mándaselo a quien se ha quedado sin gas a medias, y sígueme para más."], cola: .6}
