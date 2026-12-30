@@ -9,7 +9,7 @@ def placa(i,a0,a1,var,pv):
     def f(t,P):
         t2=P["fr"][1]["t"]-.05; ct=clamp(.3+1.1*i+.30*t,0,3.95); p=tops(ct,i); z=2.05+.04*t; im=TG.frame(ct,zoom=z,cx=min(max(p[0]/W,.0),1.),cy=(p[1]-40)/H)
         def ov(c):
-            velo(c); cab(c,"%d mm"%(i+1),t+1,350,170,YEL); q=lerp((a0-20)/140 if i==0 else (a0-30)/140,(a0+a1)/2/140,eo((t-.2)/.8)); dial(c,220,620,q,t,pop(t,.0),150); pill(c,"%d – %d A"%(a0,a1),650,620,104,GREEN,DARK,pop(t,.35)); pill(c,"VARILLA "+var+" mm",W/2,1390,86,(214,120,62),WHITE,pop(t,t2+.1))
+            velo(c); cab(c,"%d mm"%(i+1),t+1,350,170,YEL); q=lerp((a0-20)/140 if i==0 else (a0-30)/140,(a0+a1)/2/140,eo((t-.2)/.8)); dial(c,220,620,q,t,pop(t,.0),150); pill(c,"%d – %d A"%(a0,a1),650,620,104,GREEN,DARK,pop(t,.35)); pill(c,"VARILLA "+var+" mm",W/2,1290,86,(214,120,62),WHITE,pop(t,t2+.1)); pill(c,{"1,0":'0,040"',"1,6":'1/16"',"2,4":'3/32"'}[var],W/2,1404,72,WHITE,DARK,pop(t,t2+.3))
         return im,ov
     return f
 def varilla(t,P):
@@ -26,9 +26,13 @@ def reto(t,P):
         velo(c); cab(c,"¿Y EN 3 mm?",t+1,350,150,YEL); pill(c,"3 × 40 = ¿?",W/2,620,110,WHITE,DARK,pop(t,cuando(P,"haz")-.1)); x=t-tq; n=2-int(x/.45) if x>0 else 0
         if x>0 and n>0: fr=(x/.45)%1; c.save(); c.translate(W/2,1330); c.drawCircle(0,0,100,PT((18,24,42),.92)); q=skia.Path(); q.addArc(skia.Rect(-100,-100,100,100),-90,360*(1-fr)); c.drawPath(q,PT(ORANGE,1,stroke=16)); f=F(130); s=str(n); c.drawString(s,-f.measureText(s)/2,46,f,PT(WHITE)); c.restore()
     return im,ov
+def pulg(c,t):
+    for i,(a_,b_) in enumerate((('0,040"','0,040"'),('5/64"','1/16"'),('1/8"','3/32"'))):
+        q=eo((t-.12-.10*(i+1)-.15)/.25); y=390+160*(i+1)
+        if q>0: [ts(c,s,x,y+133,42,(150,74,20),a=q) for s,x in((a_,200),(b_,860))]
 def fin(t,P):
     ts=cuando(P,"sígueme")-.1
-    def ov(c): cab(c,"TIG EN ACERO",t+1,310,124,YEL); tabla(c,t+.45,390,("GROSOR","AMPERIOS","VARILLA"),(("1 mm","30–40","1,0"),("2 mm","60–80","1,6"),("3 mm","90–120","2,4")),(200,535,860),h=145); tx(c,"orientativo: ajusta mirando el baño",W/2,1050,44,(205,214,232),eo((t-.5)/.3)); pill(c,"MÁNDASELO",330,1185,66,YEL,DARK,pop(t,.35)*(1+.03*math.sin(t*6))); pill(c,"Chuleta gratis en mi perfil",400,1295,52,ORANGE,DARK,pop(t,1.2)); pill(c,"SÍGUEME",400,1400,60,WHITE,DARK,pop(t,ts)); sticker(c,"asentir",t,915,1475+560*(1-eo((t-.5)/.4)),.60,face=-1)
+    def ov(c): cab(c,"TIG EN ACERO",t+1,310,124,YEL); tabla(c,t+.45,390,("GROSOR","AMPERIOS","VARILLA"),(("1 mm","30–40","1,0"),("2 mm","60–80","1,6"),("3 mm","90–120","2,4")),(200,535,860),h=160); pulg(c,t+.45); tx(c,"orientativo: ajusta mirando el baño",W/2,1078,44,(205,214,232),eo((t-.5)/.3)); pill(c,"MÁNDASELO",330,1185,66,YEL,DARK,pop(t,.35)*(1+.03*math.sin(t*6))); pill(c,"Chuleta gratis en mi perfil",400,1295,52,ORANGE,DARK,pop(t,1.2)); pill(c,"SÍGUEME",400,1400,60,WHITE,DARK,pop(t,ts)); sticker(c,"asentir",t,915,1475+560*(1-eo((t-.5)/.4)),.60,face=-1)
     return oscuro(TG.frame(clamp(2.6+.12*t,0,3.95)),.35),ov
 M=Montaje(D,dict(a=a,b=b,uno=placa(0,30,40,"1,0",1),dos=placa(1,60,80,"1,6",1.6),reto=reto,tres=placa(2,90,120,"2,4",2.4),varilla=varilla,inox=inox,fin=fin)); T0={x["id"]:x["t0"] for x in M.TL}; Q={x["id"]:x for x in M.TL}; f2=lambda i,n=1:T0[i]+Q[i]["fr"][n]["t"]; w=lambda i,s,n=0:T0[i]+cuando(Q[i],s,n)
 if __name__=="__main__":
