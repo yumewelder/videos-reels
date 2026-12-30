@@ -29,7 +29,7 @@ def reto(t,P):
 def pulg(c,t):
     for i,(a_,b_) in enumerate((('0,040"','0,040"'),('5/64"','1/16"'),('1/8"','3/32"'))):
         q=eo((t-.12-.10*(i+1)-.15)/.25); y=390+160*(i+1)
-        if q>0: [ts(c,s,x,y+133,42,(150,74,20),a=q) for s,x in((a_,200),(b_,860))]
+        if q>0: [ts(c,s,x,y+135,34,(150,74,20),a=q) for s,x in((a_,200),(b_,860))]
 def fin(t,P):
     ts=cuando(P,"sígueme")-.1
     def ov(c): cab(c,"TIG EN ACERO",t+1,310,124,YEL); tabla(c,t+.45,390,("GROSOR","AMPERIOS","VARILLA"),(("1 mm","30–40","1,0"),("2 mm","60–80","1,6"),("3 mm","90–120","2,4")),(200,535,860),h=160); pulg(c,t+.45); tx(c,"orientativo: ajusta mirando el baño",W/2,1078,44,(205,214,232),eo((t-.5)/.3)); pill(c,"MÁNDASELO",330,1185,66,YEL,DARK,pop(t,.35)*(1+.03*math.sin(t*6))); pill(c,"Chuleta gratis en mi perfil",400,1295,52,ORANGE,DARK,pop(t,1.2)); pill(c,"SÍGUEME",400,1400,60,WHITE,DARK,pop(t,ts)); sticker(c,"asentir",t,915,1475+560*(1-eo((t-.5)/.4)),.60,face=-1)
