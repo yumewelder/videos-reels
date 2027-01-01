@@ -169,7 +169,24 @@
 | mq_dos | dos soldadoras que marcan 200 A; la pequeña se para a 1,2 s | comparar máquinas | impacto_grave |
 | j_raja | unión de inox y hierro: el cordón se raja a tirones (0,5 / 1,1 / 1,7 s) | varilla equivocada, grieta | golpe_metal_seco |
 | j_varillas | la unión y tres varillas: la cobriza (1,0 s) y la segunda (1,9 s) ruedan fuera; la tercera se acerca al cordón (2,6-3,4 s) | elegir varilla, 309L | whoosh_metal |
+| t_compas | TIG con ritmo: toca, avanza y para cada 0,8 s; salen monedas iguales | monedas, ritmo | arco_soldadura_loop |
+| t_churro | TIG sin ritmo: toques a destiempo, cordón a bultos | monedas mal hechas | arco_soldadura_loop |
+| t_par | dos cordones de inox terminados: delante monedas, detrás a bultos | comparar | - |
+| t_liso | cordón de inox terminado y liso | varilla continua, comparar | - |
+| t_abierto | cordón que pasa de estrecho y dorado a ancho y gris | arco largo, falta de gas | - |
+| e_recto | electrodo en línea recta, cordón estrecho | movimientos | arco_soldadura_loop |
+| e_luna | electrodo en media luna corta | movimientos | arco_soldadura_loop |
+| e_ancho | electrodo de lado a lado, demasiado, con escoria atrapada | movimientos, escoria | arco_soldadura_loop |
+| e_tres | tres cordones terminados: recto, media luna y demasiado ancho (de delante a atrás) | comparar | - |
+| t_pulso | TIG pulsado, 1 pulso por segundo (arriba de 0,02 a 0,38 s de cada segundo) | pulsado | arco_soldadura_loop |
+| t_sube | la antorcha se separa (0,45-2,6 s) y el cordón se ensancha | arco largo | arco_soldadura_loop |
+| t_justo | punta de cerca, a la distancia de su grosor | distancia de arco | arco_soldadura_loop |
+| t_derrite | solape: la chapa fina se derrite y se retira | fina con gruesa mal | arco_soldadura_loop |
+| t_flota | solape: arco en la gruesa y toque a la fina cada segundo (0,70-0,98) | fina con gruesa bien | arco_soldadura_loop |
+| m_golpea | MIG con demasiado hilo: golpea y empuja la pistola | ajuste MIG | arco_soldadura_loop |
+| m_funde | MIG con demasiado voltaje: arco largo, hilo que se funde arriba | ajuste MIG | arco_soldadura_loop |
+| m_tres | tres cordones MIG: a bultos, bueno y plano (de delante a atrás) | comparar | - |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py`, `clips18.py`, `clips19.py`, `clips21.py`, `clips22.py`, `clips23.py`, `clips24.py` y `clips25.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py`, `clips18.py`, `clips19.py`, `clips21.py`, `clips22.py`, `clips23.py`, `clips24.py`, `clips25.py` y `clips26.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

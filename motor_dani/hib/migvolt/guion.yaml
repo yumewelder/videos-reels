@@ -1,0 +1,8 @@
+id: migvolt
+planos:
+- {id: a, voz: ["El hilo golpea la chapa y te empuja la pistola.", "No es la mano. Le sobra hilo."], cola: 0.1}
+- {id: b, voz: ["Aquí pasa al revés. El hilo se funde antes de llegar, y el cordón queda ancho y plano.", "Le sobra voltaje."], cola: 0.15}
+- {id: c, voz: ["Y cuando se igualan, el arco es corto y suena parejo, como si frieras algo."], cola: 0.15}
+- {id: d, voz: ["Míralos juntos. Alto y a bultos, sobra hilo. Plano, sobra voltaje.", "El bueno es el del medio."], cola: 0.2}
+- {id: e, voz: ["Para encontrarlo, baja el voltaje hasta que el hilo empuje. Súbelo hasta que el arco se alargue. Y quédate en medio."], cola: 0.2}
+- {id: fin, voz: ["Con hilo de cero ocho, empieza por aquí.", "Mándaselo a quien acaba de estrenar máquina, y sígueme para más."], cola: 0.5}

@@ -1,0 +1,9 @@
+id: pulso
+planos:
+- {id: a, voz: ["El arco sube y baja él solo, y esta chapa fina no se ha agujereado.", "Es el pulsado."], cola: 0.1}
+- {id: b, voz: ["Arriba funde, y entra la varilla. Abajo el baño se enfría, pero el arco no se apaga."], cola: 0.15}
+- {id: c, voz: ["Aquí la corriente va fija. El calor se acumula, el baño se hunde, y se abre."], cola: 0.25}
+- {id: d, voz: ["Empieza en un pulso por segundo.", "Tiempo arriba, un treinta por ciento.", "Y abajo, la cuarta parte de los amperios. Si arriba pones ochenta, abajo veinte."], cola: 0.2}
+- {id: e, voz: ["Ojo. Entre tres y treinta pulsos por segundo, el parpadeo molesta bastante a la vista."], cola: 0.2}
+- {id: f, voz: ["Y la varilla, siempre cuando sube. Un pulso, una moneda."], cola: 0.15}
+- {id: fin, voz: ["Copia estos números para empezar.", "Mándaselo a quien tiene esa función y no la usa, y sígueme para más."], cola: 0.5}

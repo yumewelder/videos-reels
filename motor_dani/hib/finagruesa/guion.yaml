@@ -1,0 +1,9 @@
+id: finagruesa
+planos:
+- {id: a, voz: ["La chapa fina se ha derretido, y la gruesa ni se ha enterado."], cola: 0.1}
+- {id: b, voz: ["El arco iba entre las dos. La fina se calienta enseguida, se encoge y se separa."], cola: 0.15}
+- {id: c, voz: ["Apunta a la gruesa. Y cada poco, un toque rápido a la fina. Ida y vuelta.", "De diez segundos, ocho en la gruesa y dos en la fina."], cola: 0.15}
+- {id: d, voz: ["¿Y los amperios? Pon los de la gruesa, porque casi todo el arco se lo lleva ella."], cola: 0.15}
+- {id: e, voz: ["¿Ves que la fina se pone roja? Mete más varilla, que enfría el baño."], cola: 0.15}
+- {id: f, voz: ["Y si aun así se abre, pon cobre debajo. Se lleva el calor y no se pega."], cola: 0.2}
+- {id: fin, voz: ["Busca lo que te pasa a ti.", "Mándaselo a quien está peleando con una así, y sígueme para más."], cola: 0.5}

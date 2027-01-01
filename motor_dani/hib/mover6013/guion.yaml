@@ -1,0 +1,8 @@
+id: mover6013
+planos:
+- {id: a, voz: ["Mismo electrodo y misma chapa. Solo ha cambiado la mano.", "Y el de arriba tiene escoria dentro."], cola: 0.1}
+- {id: b, voz: ["En línea recta, el cordón sale estrecho y parejo.", "En chapa de hasta seis milímetros, casi siempre basta con esto."], cola: 0.15}
+- {id: c, voz: ["¿Lo quieres más ancho? Abre un poco, en media luna, y para un instante en cada lado."], cola: 0.15}
+- {id: d, voz: ["Ahora fíjate en qué momento se estropea.", "Ha abierto demasiado. Mientras va a un lado, el otro se enfría, y la escoria se queda atrapada."], cola: 0.15}
+- {id: e, voz: ["El límite es dos veces el grosor del alambre. Si es de dos y medio, cinco milímetros.", "¿Necesitas más? Haz otro cordón al lado."], cola: 0.2}
+- {id: fin, voz: ["Aquí tienes el máximo de cada uno.", "Mándaselo a quien suelda haciendo círculos, y sígueme para más."], cola: 0.5}

@@ -1,0 +1,8 @@
+id: arcolargo
+planos:
+- {id: a, voz: ["Se ha estropeado el cordón, y nadie ha tocado la máquina.", "Solo ha subido la mano."], cola: 0.1}
+- {id: b, voz: ["El arco se abre y el calor se reparte. El cordón sale más ancho, pero penetra menos.", "Y el gas ya no lo tapa bien, así que se pone gris."], cola: 0.2}
+- {id: c, voz: ["¿A qué distancia va la punta? Al grosor de tu tungsteno.", "Si es de dos coma cuatro, unos dos milímetros y medio."], cola: 0.2}
+- {id: d, voz: ["Ojo, tampoco te pegues. Si tocas el baño, la punta se ensucia, y toca volver a afilar."], cola: 0.2}
+- {id: e, voz: ["La mano suele subir sola, porque el cable pesa y tira. Apóyala, y mira la punta, no la luz."], cola: 0.2}
+- {id: fin, voz: ["Aquí tienes la tuya.", "Mándaselo a quien le sale el cordón gris, y sígueme para más."], cola: 0.5}

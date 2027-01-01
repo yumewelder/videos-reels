@@ -1,0 +1,8 @@
+id: monedas
+planos:
+- {id: a, voz: ["El cordón de arriba ha salido a bultos, y el de abajo, en monedas iguales.", "Misma máquina y misma varilla."], cola: 0.1}
+- {id: b, voz: ["Mira la mano. Toca el baño, avanza un poco y para. Toca, avanza y para.", "Cada parada deja una moneda."], cola: 0.15}
+- {id: c, voz: ["Aquí va sin ritmo. Unas veces corre y otras tarda, y cada moneda sale de un tamaño."], cola: 0.15}
+- {id: d, voz: ["La varilla entra siempre igual, el paso mide lo mismo, y la punta no sale del gas."], cola: 0.15}
+- {id: e, voz: ["¿Y aguanta más? No por ser bonito. Un cordón liso puede aguantar lo mismo, si ha fundido bien por dentro."], cola: 0.2}
+- {id: fin, voz: ["Busca aquí el tuyo.", "Mándaselo a quien está practicando tig, y sígueme para más."], cola: 0.5}
