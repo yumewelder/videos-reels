@@ -1,0 +1,9 @@
+id: huecogrande
+planos:
+- {id: a, voz: ["El hueco era más ancho que el electrodo, y se ha cerrado."], cola: 0.1}
+- {id: b, voz: ["Por el medio no se puede. El metal no tiene dónde agarrarse, y se cae."], cola: 0.15}
+- {id: c, voz: ["Empieza por un borde. Un cordón encima, y luego el otro lado.", "Cada pasada deja el hueco más estrecho."], cola: 0.15}
+- {id: d, voz: ["Entre una y otra, pica la escoria y deja que se enfríe."], cola: 0.15}
+- {id: e, voz: ["¿Cuándo pasas por el medio? Cuando el hueco ya es como el alambre del electrodo."], cola: 0.15}
+- {id: f, voz: ["Ojo, si te cabe el dedo, no lo rellenes. Corta una tira de chapa, y suéldala por los dos lados.", "Y si aguanta peso, repite la pieza."], cola: 0.2}
+- {id: fin, voz: ["Guarda la tabla.", "Mándaselo a quien corta siempre corto, y sígueme para más."], cola: 0.5}

@@ -1,0 +1,9 @@
+id: tapon7018
+planos:
+- {id: a, voz: ["Hace un minuto soldaba bien. Ahora toca la chapa, y no salta nada."], cola: 0.1}
+- {id: b, voz: ["Mira la punta por dentro. El alambre se ha quedado metido, y la escoria lo tapa.", "Por ahí no pasa la corriente."], cola: 0.15}
+- {id: c, voz: ["Frótala en una lima, un par de pasadas. Salta el tapón, y vuelves a ver el metal."], cola: 0.15}
+- {id: d, voz: ["Ahora ráscala como una cerilla, y enciende."], cola: 0.15}
+- {id: e, voz: ["¿Sin lima? Un golpe seco contra el suelo de cemento. Pero sin pasarte."], cola: 0.15}
+- {id: f, voz: ["Si se rompe el revestimiento, como en el de arriba, esa parte suelda sin protección."], cola: 0.2}
+- {id: fin, voz: ["Mira cómo está la tuya.", "Mándaselo a quien tira los electrodos a medias, y sígueme para más."], cola: 0.5}

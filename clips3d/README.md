@@ -186,7 +186,18 @@
 | m_golpea | MIG con demasiado hilo: golpea y empuja la pistola | ajuste MIG | arco_soldadura_loop |
 | m_funde | MIG con demasiado voltaje: arco largo, hilo que se funde arriba | ajuste MIG | arco_soldadura_loop |
 | m_tres | tres cordones MIG: a bultos, bueno y plano (de delante a atrás) | comparar | - |
+| e_bulto | cordón terminado con un bulto en el empalme | empalme mal | - |
+| e_unido | cordón terminado, empalme invisible | empalme bien | - |
+| e_encima | reenciende encima del final y el metal se amontona (0,2-2,2 s) | empalme mal | arco_soldadura_loop |
+| e_reinicio | enciende por delante, vuelve al cráter (1,5 s), lo rodea y sigue (2,3 s) | empalme bien | arco_soldadura_loop |
+| h_unta | acelerado: cuatro cordones por los bordes estrechan un hueco (uno por segundo) | hueco grande | arco_soldadura_loop |
+| h_une | el último cordón cierra el hueco por el medio | hueco grande | arco_soldadura_loop |
+| h_tira | tira de chapa en el hueco, soldada por los dos lados | hueco grande | - |
+| n_toca | electrodo tapado toca la chapa (0,55 / 1,55 / 2,55 s) y no enciende | reencender | golpe_metal_seco |
+| n_corte | electrodo partido: alma metida y tapón de escoria | 7018, partes | - |
+| n_golpe | punta contra una lima: salta el tapón (1,25 s) y enseña el metal (3,0 s) | 7018 | golpe_metal_seco |
+| n_tres | tres puntas: tapada, limpia y con el revestimiento roto (de delante a atrás) | comparar | - |
 
 Uso: `clip3d.py` (velocidad, espejo, zoom, tono y rótulos anclados con `punto`/`arco`). No repetir el mismo clip con el mismo encuadre en vídeos seguidos.
 Nota: `espejo` cambia el sentido de avance; vale para todos porque no llevan texto.
-Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py`, `clips18.py`, `clips19.py`, `clips21.py`, `clips22.py`, `clips23.py`, `clips24.py`, `clips25.py` y `clips26.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).
+Regenerar o crear otro: `motor_dani/b3d/clips.py`, `clips2.py`, `clips3.py` , `clips4.py`, `clips5.py` `clips6.py`, `clips7.py`, `clips7b.py` , `clips8.py`, `clips9.py` `clips10.py`, `clips11.py`, `clips12.py`, `clips13.py`, `clips14.py` `clips15.py`, `clips16.py` `clips16t.py` `clips17.py`, `clips18.py`, `clips19.py`, `clips21.py`, `clips22.py`, `clips23.py`, `clips24.py`, `clips25.py`, `clips26.py` y `clips27.py` + `clipost.py` (con 55 % y 3 spp, sin light tree: igual a la vista que 60/5; unos 8 min de render por clip de 4 s).

@@ -1,0 +1,9 @@
+id: empalme
+planos:
+- {id: a, voz: ["Has cambiado de electrodo, y justo ahí ha quedado un bulto."], cola: 0.1}
+- {id: b, voz: ["Ha encendido encima del final. El metal estaba frío, así que no se extiende, se amontona."], cola: 0.15}
+- {id: c, voz: ["Primero, quita la escoria del final."], cola: 0.15}
+- {id: d, voz: ["Enciende un centímetro por delante. Vuelve atrás, rodea el hoyo, y cuando brille entero, sigue."], cola: 0.15}
+- {id: e, voz: ["Al pasar por encima, borras el sitio donde has encendido. Y el empalme ya no se ve."], cola: 0.2}
+- {id: f, voz: ["¿Y si queda un hoyo? Has salido demasiado pronto."], cola: 0.2}
+- {id: fin, voz: ["Mira cómo queda el tuyo.", "Mándaselo a quien deja un bulto en cada cambio, y sígueme para más."], cola: 0.5}
